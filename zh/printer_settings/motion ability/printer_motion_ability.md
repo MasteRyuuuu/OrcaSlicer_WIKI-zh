@@ -19,8 +19,10 @@
 {{M2}}
 通过降低外墙速度来避开打印机的共振区间，从而避免模型表面出现振纹。
 
+处于该范围内的外墙速度，如果在下半段就降到最小值，在上半段就升到最大值；高于最大值的速度不会改变。如果耗材的[最大体积流量]({{L1}})或[最大外部体积流量]({{L2}})使某圈墙的速度低于最大值，它会改为降到最小值，从而不会以超过该限制的速度打印。
+
 > [!TIP]
-> 参阅 [VFA 校准]({{L1}})。
+> 参阅 [VFA 校准]({{L3}})。
 
 ### 输入整形
 
@@ -32,7 +34,7 @@
 > 如果你的打印机有加速度计，建议优先使用它：结果更准确、耗时更短，而且通常会自动保存到打印机固件中。
 
 > [!TIP]
-> 一般建议每年做一次[输入整形校准]({{L2}})；在发生任何机械或结构变化后也应重新校准，例如搬动位置、更换放置台面、换新皮带、电机、框架等。
+> 一般建议每年做一次[输入整形校准]({{L4}})；在发生任何机械或结构变化后也应重新校准，例如搬动位置、更换放置台面、换新皮带、电机、框架等。
 
 > [!IMPORTANT]
 > **RepRap** 只能为 X 和 Y 两轴设置同一个频率，所以你需要选一个对两轴都效果不错的频率。
@@ -60,7 +62,7 @@
 
 ##### 版本对照表
 
-| 类型 | 名称 | [Klipper]({{L3}}) | [RepRap]({{L4}}) | [Marlin 2]({{L5}}) |
+| 类型 | 名称 | [Klipper]({{L5}}) | [RepRap]({{L6}}) | [Marlin 2]({{L7}}) |
 | --- | --- | --- | --- | --- |
 | MZV | Modified Zero Vibration（改进零振动） | >=0.9.0 | >=3.4 | - |
 | ZV | Zero Vibration（零振动） | >=0.9.0 | = 3.5 | >2.1.2 |
@@ -70,12 +72,12 @@
 | EI | Extra Insensitive（超不敏感） | >=0.9.0 | - | - |
 | 2HUMP_EI / EI2 | Two-Hump Extra Insensitive（双峰超不敏感） | >=0.9.0 | >=3.4 | - |
 | 3HUMP_EI / EI3 | Three-Hump Extra Insensitive（三峰超不敏感） | >=0.9.0 | >=3.4 | - |
-| [FT_MOTION]({{L6}}) | Fixed-Time Motion（固定时间运动） | - | - | >2.1.3 |
+| [FT_MOTION]({{L8}}) | Fixed-Time Motion（固定时间运动） | - | - | >2.1.3 |
 | DAA | Damped Anti-Resonance（阻尼抗共振） | - | < 3.4 | - |
 
 ###### 固定时间运动
 
-待完成：这项校准测试目前正在开发中。更多信息请参阅 [Marlin 文档]({{L7}})。
+待完成：这项校准测试目前正在开发中。更多信息请参阅 [Marlin 文档]({{L9}})。
 
 ## 速度限制
 
@@ -85,8 +87,8 @@
 ## 加速度限制
 
 {{M5}}
-`简单` [变量]({{L8}})：`machine_max_acceleration_x`、`machine_max_acceleration_y`、`machine_max_acceleration_z`、`machine_max_acceleration_e`、`machine_max_acceleration_extruding`、`machine_max_acceleration_retracting`。  
-`高级` [变量]({{L9}})：`machine_max_acceleration_travel`。  
+`简单` [变量]({{L10}})：`machine_max_acceleration_x`、`machine_max_acceleration_y`、`machine_max_acceleration_z`、`machine_max_acceleration_e`、`machine_max_acceleration_extruding`、`machine_max_acceleration_retracting`。  
+`高级` [变量]({{L11}})：`machine_max_acceleration_travel`。  
 {{M6}}
 为各轴设定最大加速度的安全上限。
 如果工艺设定的加速度超过这些值，会被限制在这些值以内。
@@ -96,14 +98,14 @@
 为各轴设定最大抖动的安全上限。
 
 > [!TIP]
-> 参阅[转角校准]({{L10}})。
+> 参阅[转角校准]({{L12}})。
 
 ### 最大抖动
 
 {{M7}}
-各轴的最大[抖动]({{L11}})（M205 X、Y、Z、E；对于 Marlin 2 固件，仅在 JD = 0 时生效）
+各轴的最大[抖动]({{L13}})（M205 X、Y、Z、E；对于 Marlin 2 固件，仅在 JD = 0 时生效）
 
 ### 最大结点偏差
 
 {{M8}}
-最大[结点偏差]({{L12}})（M205 J；对于 Marlin 固件，仅在 JD > 0 时生效。如果你的 Marlin 2 打印机使用经典抖动，请把这个值设为 0。）
+最大[结点偏差]({{L14}})（M205 J；对于 Marlin 固件，仅在 JD > 0 时生效。如果你的 Marlin 2 打印机使用经典抖动，请把这个值设为 0。）

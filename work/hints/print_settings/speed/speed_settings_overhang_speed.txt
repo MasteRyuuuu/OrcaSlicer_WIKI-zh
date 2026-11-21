@@ -1,6 +1,7 @@
 H slow down for curled perimeters = 翘边降速
 H overhang speed = 悬垂速度
 H speed = 速度
+G volumetric speed = 体积流量
 G outer wall = 外墙
 G inner wall = 内墙
 G overhang = 悬垂

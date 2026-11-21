@@ -26,23 +26,33 @@ After the first build you can rebuild one suite instead of everything:
 
 Add `--no-configure` to skip the configure step when only sources changed. Opening the generated solution in Visual Studio and building the test project works too.
 
+After linking each test executable, the build runs it to list its tests for CTest. `libslic3r_tests` has more than 1,700 tests and takes about 14 s for that, and a change to libslic3r relinks almost every suite. To leave the listing to `ctest`, add this to `cacheVariables` in [the preset file]({{L4}}):
+
+{{C3}}
+
+Or set it once in an existing build directory:
+
+{{C4}}
+
+That saved 13 s in a build after a libslic3r change. The first `ctest` after a rebuild does the listing instead, which took 22 s for all suites, and later runs start at once.
+
 ### Running Tests on Windows
 
 `--run-tests` builds the suites and runs them:
 
-{{C3}}
+{{C5}}
 
 The run ends by printing the `ctest` line for that build directory, so you can re-run without rebuilding. Visual Studio and Ninja Multi-Config are multi-configuration generators, so `ctest` needs `-C` to know which configuration you mean. Without it you get no tests found.
 
-{{C4}}
+{{C6}}
 
 For a specific set, point at its directory:
 
-{{C5}}
+{{C7}}
 
 The executables land in `tests/<suite>/<config>/` inside the build directory. Running one directly is the easiest way to use Catch2's own filtering:
 
-{{C6}}
+{{C8}}
 
 ## macOS
 
@@ -50,7 +60,7 @@ The executables land in `tests/<suite>/<config>/` inside the build directory. Ru
 
 Pass `-T` to the build script, with the architecture you're building for:
 
-{{C7}}
+{{C9}}
 
 `-T` builds the tests and then runs them. Set `ORCA_TESTS_BUILD_ONLY=1` to build them without running. `-s` skips the dependency build, and `-c` chooses the configuration if you want something other than Release.
 
@@ -60,7 +70,7 @@ The build directory is `build/<arch>`, so `build/arm64` or `build/x86_64`, with 
 
 Rebuild one suite against the existing build directory:
 
-{{C8}}
+{{C10}}
 
 Passing `-b` to the build script rebuilds without reconfiguring CMake.
 
@@ -68,15 +78,15 @@ Passing `-b` to the build script rebuilds without reconfiguring CMake.
 
 The default generator is Xcode, which is multi-configuration, so `ctest` needs `-C` to know which configuration you mean. Add `-x` at build time if you would rather use Ninja Multi-Config.
 
-{{C9}}
+{{C11}}
 
 For a specific set, point at its directory:
 
-{{C10}}
+{{C12}}
 
 The executables land in `tests/<suite>/<config>/`. Running one directly is the easiest way to use Catch2's own filtering:
 
-{{C11}}
+{{C13}}
 
 ## Linux
 
@@ -84,7 +94,7 @@ The executables land in `tests/<suite>/<config>/`. Running one directly is the e
 
 Pass `-t` to the build script:
 
-{{C12}}
+{{C14}}
 
 (or `-ter` or `-stb` etc).
 
@@ -96,27 +106,27 @@ Test binaries will then appear under `build/tests` or `build-dbginfo/tests` or `
 
 `build_linux.sh` builds the tests with one cmake command, and you can run the same one yourself against an existing build directory:
 
-{{C13}}
+{{C15}}
 
 The directory and the configuration go together. `build` with `Release`, `build-dbginfo` with `RelWithDebInfo`, and `build-dbg` with `Debug`.
 
 Point `--target` at a single suite when that's all you need:
 
-{{C14}}
+{{C16}}
 
 Ninja re-runs CMake itself when a `CMakeLists.txt` changes, so adding a new source file doesn't need a separate configure step.
 
 ### Running Tests on Linux
 
-{{C15}}
+{{C17}}
 
 For a specific set, point at its directory:
 
-{{C16}}
+{{C18}}
 
 The executables land in `tests/<suite>/<config>/`. Running one directly is the easiest way to use Catch2's own filtering:
 
-{{C17}}
+{{C19}}
 
 ## The Test Suites
 
@@ -162,7 +172,7 @@ Most suites add a local harness on top of that:
 
 A whole test looks like this:
 
-{{C18}}
+{{C20}}
 
 Save it as `test_<subsystem>.cpp` in the suite it belongs to, list it in that suite's `CMakeLists.txt`, then build and run it as above.
 
@@ -170,7 +180,7 @@ Save it as `test_<subsystem>.cpp` in the suite it belongs to, list it in that su
 
 Name the test case as a plain sentence about the behavior, in the present tense, rather than prefixing it with the subsystem:
 
-{{C19}}
+{{C21}}
 
 Every test carries a subsystem tag naming what it covers, matching its file. That's the one you can count on being there, and it's what people filter on. Use PascalCase for new ones, though the older tags aren't consistent about it.
 
@@ -192,19 +202,19 @@ A test should fail when the behavior it names breaks, and not otherwise. Most of
 
 **Set the values you depend on.** If a number in your assertion comes from a config key, set that key. Otherwise the test is also testing the default.
 
-{{C20}}
+{{C22}}
 
 **Assert the property, not an incidental number.** Byte counts, coordinates and extrusion amounts move whenever anything upstream is refactored, and none of them are what the test is named for.
 
-{{C21}}
+{{C23}}
 
 **Match the token you care about.** A whole G-code line carries speeds, coordinates and comment wording that have nothing to do with your test.
 
-{{C22}}
+{{C24}}
 
 **Compare floats with a tolerance.**
 
-{{C23}}
+{{C25}}
 
 **A few more.**
 
@@ -216,7 +226,7 @@ A test should fail when the behavior it names breaks, and not otherwise. Most of
 
 Create `tests/<suite>/` holding a `<suite>_tests.cpp` and a `CMakeLists.txt`. Every suite has the same shape, so the shortest route is copying the nearest one:
 
-{{C24}}
+{{C26}}
 
 `_TEST_NAME` is taken from the directory name, which is where the `<suite>_tests` target gets its name. `orcaslicer_copy_test_dlls()` puts the runtime DLLs beside the executable on Windows and does nothing elsewhere. `orcaslicer_discover_tests()` registers every Catch2 case with CTest and turns the tags into CTest labels, which is what makes `ctest -L` work.
 
@@ -224,8 +234,8 @@ Link what the suite actually needs rather than copying the line above blindly. M
 
 Then register the directory in `tests/CMakeLists.txt`:
 
-{{C25}}
+{{C27}}
 
 If one source needs an optional dependency, guard that source rather than the whole suite, the way `test_hollowing` is:
 
-{{C26}}
+{{C28}}

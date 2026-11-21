@@ -45,13 +45,23 @@ OrcaSlicer 在 Windows、Linux 和 macOS 上都支持 [ccache]({{L1}}) 和 [scca
 
 ccache 必须位于 IDE 进程的 `PATH` 中。由于这些预设本来就编译到 `build_win.bat` 所用的同一批目录中，IDE 和脚本就会复用彼此的工作成果，而不会相互覆盖重新配置。
 
+### Depend 模式
+
+缓存未命中时，ccache 会在编译文件之前先对它运行一次预处理器，以便同时用预处理结果在缓存中查找。Depend 模式跳过这一次运行，改为从编译器的 `/showIncludes` 输出中获取头文件列表。把它添加到 `ccache --show-config` 所列出的文件中：
+
+{{C5}}
+
+在用 clang-cl 构建的六个大型 OrcaSlicer 文件上，默认情况下 ccache 让一次未命中的耗时增加了 12%，Depend 模式下只增加 5%。命中时的行为不变。ccache 仍会把头文件列表传给 Ninja，所以修改头文件后，包含它的文件仍会重新构建。
+
+代价是失去那些只有预处理结果才能找到的命中，例如只修改了头文件中的注释之后。在一个日常使用的缓存中，这类命中占查找次数的 1.8%。
+
 ## Linux
 
 从包管理器安装 ccache，例如 `apt install ccache` 或 `pacman -S ccache`。
 
 只要 `PATH` 中有可用的工具，[`build_linux.sh`]({{L6}}) 就会自行启用缓存，优先使用 sccache 而不是 ccache。用 `CMAKE_CCACHE` 指定你想用的工具：
 
-{{C5}}
+{{C6}}
 
 对于 ccache，脚本还会设置让它能够缓存使用预编译头的编译的选项，所以预编译头保持开启。这样一来，修改预编译头所涵盖的某个头文件，会让所有使用预编译头的编译都无法命中缓存。`-p` 会关闭预编译头，这样的修改就只会让包含该头文件的文件无法命中，代价是未命中时编译更慢。
 
@@ -61,7 +71,7 @@ ccache 必须位于 IDE 进程的 `PATH` 中。由于这些预设本来就编译
 
 只要 `PATH` 中有可用的工具，[`build_release_macos.sh`]({{L7}}) 就会自行启用缓存，优先使用 sccache 而不是 ccache。已经在 `CMAKE_CXX_COMPILER_LAUNCHER` 或 `CMAKE_C_COMPILER_LAUNCHER` 中设置的启动器优先于自动选择，而 `CMAKE_CCACHE` 又优先于两者。用 `CMAKE_CCACHE` 指定你想用的工具，或者把它设为 `none` 以不使用缓存编译：
 
-{{C6}}
+{{C7}}
 
 每次运行都会把自己的选择应用到编译目录。不带 `CMAKE_CCACHE` 的运行会重新选择，替换之前某次运行指定的工具；找不到任何工具的运行则会关闭缓存。
 
@@ -73,7 +83,7 @@ ccache 必须位于 IDE 进程的 `PATH` 中。由于这些预设本来就编译
 
 由脚本生成的项目，在 Xcode 应用中编译时仍然会经过 ccache，但没有脚本设置的环境，所以 ccache 只能依靠它的配置文件。`ccache -sv` 会以 `Config file` 的名称列出该文件。添加：
 
-{{C7}}
+{{C8}}
 
 Xcode 在编译 Debug 和 RelWithDebInfo（不开启优化编译的配置）时会同时建立索引，并在每次编译时传入 `-index-store-path`。没有 `clang_index_store` 时，ccache 会拒绝所有这些编译。有了它，缓存命中时不会更新 Xcode 中该文件的索引。
 
@@ -81,7 +91,7 @@ Xcode 在编译 Debug 和 RelWithDebInfo（不开启优化编译的配置）时�
 
 缓存满了之后，两种工具都会淘汰最久未使用的内容，所以上限设得太小会丢弃你仍然需要的编译结果。ccache 默认上限为 5 GB，而 OrcaSlicer 的一次完整编译会占用其中的 1 到 2 GB，所以请按你想保留的编译数量大致提高上限：
 
-{{C8}}
+{{C9}}
 
 这里的"一次编译"指一个检出目录的一种配置。Debug 和 Release 分别计算，另一个工作树中的同一提交也单独计算。
 
@@ -97,7 +107,7 @@ Xcode 在编译 Debug 和 RelWithDebInfo（不开启优化编译的配置）时�
 
 `ccache --show-config` 会输出它读取的是哪个文件。添加：
 
-{{C9}}
+{{C10}}
 
 `base_dir` 必须是源代码、各编译目录**以及**依赖库前缀目录的共同上级目录。如果它只涵盖其中一部分，ccache 只会改写每条编译命令的一部分，其余部分仍然不同。
 
@@ -108,7 +118,7 @@ Xcode 在编译 Debug 和 RelWithDebInfo（不开启优化编译的配置）时�
 
 ## 检查是否生效
 
-{{C10}}
+{{C11}}
 
 `Cacheable calls` 是 ccache 看到的编译次数，`Hits` 是它无需编译就直接提供结果的次数。第一次编译大多是未命中。把同一个提交编译到一个新目录中，这些文件应当会作为命中返回，并且几乎全部是直接命中。
 

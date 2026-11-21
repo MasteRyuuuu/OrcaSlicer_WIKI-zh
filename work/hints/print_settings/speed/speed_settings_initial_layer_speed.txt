@@ -1,4 +1,5 @@
 H number of slow layers = 慢速层数量
+G volumetric speed = 体积流量
 G sparse infill = 稀疏填充
 G layer = 层
 G travel = 空驶

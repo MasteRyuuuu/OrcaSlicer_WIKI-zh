@@ -44,12 +44,44 @@
 "target": "cli_mode#setting-overrides",
 "value": "`--filament-max-volumetric-speed=1`."
 }
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
+"label": "Variable",
+"target": "built_in_placeholders_variables",
+"value": "`filament_max_external_volumetric_speed`."
+},
+{
+"label": "Type",
+"target": "option_type#list-types",
+"value": "`Float list`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--filament-max-external-volumetric-speed=1`."
+}
 ]
 ],
 "toc": [],
 "img": [],
 "link": [
 "speed_settings_other_layers_speed",
+"volumetric_speed_calib",
+"speed_settings_other_layers_speed#volumetric-speeds",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"#max-volumetric-speed",
+"speed_settings_other_layers_speed#outer-wall",
+"speed_settings_overhang_speed#bridge-speed",
+"speed_settings_other_layers_speed#top-surface",
+"quality_settings_ironing#type",
+"#max-volumetric-speed",
+"speed_settings_other_layers_speed#volumetric-speeds",
 "volumetric_speed_calib"
 ],
 "url": [],
@@ -74,6 +106,13 @@
 "raw": "Max volumetric speed",
 "id": "max-volumetric-speed",
 "alt": "max-volumetric-speed"
+},
+{
+"level": 2,
+"en": "Max external volumetric speed",
+"raw": "Max external volumetric speed",
+"id": "max-external-volumetric-speed",
+"alt": "max-external-volumetric-speed"
 }
 ],
 "src": "material_settings/filament/material_volumetric_speed_limitation.md"

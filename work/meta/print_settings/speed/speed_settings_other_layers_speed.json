@@ -10,17 +10,17 @@
 {
 "label": "Variable",
 "target": "built_in_placeholders_variables",
-"value": "`outer_wall_speed`."
+"value": "`enable_volumetric_speeds`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type#boolean",
+"value": "`Boolean`."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--outer-wall-speed=1`."
+"value": "`--enable-volumetric-speeds=1`."
 }
 ],
 [
@@ -30,19 +30,41 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`inner_wall_speed`."
+"value": "`outer_wall_speed`, `outer_wall_volumetric_flow`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type",
+"value": "`outer_wall_speed` (Float list), `outer_wall_volumetric_flow` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--inner-wall-speed=1`."
+"value": "`--outer-wall-speed=1` (`outer_wall_speed` shown; other variables above follow their own type)."
+}
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
+"label": "Variables",
+"target": "built_in_placeholders_variables",
+"value": "`inner_wall_speed`, `inner_wall_volumetric_flow`."
+},
+{
+"label": "Type",
+"target": "option_type",
+"value": "`inner_wall_speed` (Float list), `inner_wall_volumetric_flow` (Float or Percentage list)."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--inner-wall-speed=1` (`inner_wall_speed` shown; other variables above follow their own type)."
 }
 ],
 [
@@ -96,19 +118,19 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`sparse_infill_speed`."
+"value": "`sparse_infill_speed`, `sparse_infill_volumetric_flow`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type",
+"value": "`sparse_infill_speed` (Float list), `sparse_infill_volumetric_flow` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--sparse-infill-speed=1`."
+"value": "`--sparse-infill-speed=1` (`sparse_infill_speed` shown; other variables above follow their own type)."
 }
 ],
 [
@@ -118,19 +140,19 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`internal_solid_infill_speed`."
+"value": "`internal_solid_infill_speed`, `internal_solid_infill_volumetric_flow`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type",
+"value": "`internal_solid_infill_speed` (Float list), `internal_solid_infill_volumetric_flow` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--internal-solid-infill-speed=1`."
+"value": "`--internal-solid-infill-speed=1` (`internal_solid_infill_speed` shown; other variables above follow their own type)."
 }
 ],
 [
@@ -140,19 +162,19 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`top_surface_speed`."
+"value": "`top_surface_speed`, `top_surface_volumetric_flow`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type",
+"value": "`top_surface_speed` (Float list), `top_surface_volumetric_flow` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--top-surface-speed=1`."
+"value": "`--top-surface-speed=1` (`top_surface_speed` shown; other variables above follow their own type)."
 }
 ],
 [
@@ -162,19 +184,19 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`gap_infill_speed`."
+"value": "`gap_infill_speed`, `gap_infill_volumetric_flow`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type",
+"value": "`gap_infill_speed` (Float list), `gap_infill_volumetric_flow` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--gap-infill-speed=1`."
+"value": "`--gap-infill-speed=1` (`gap_infill_speed` shown; other variables above follow their own type)."
 }
 ],
 [
@@ -206,19 +228,19 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`support_speed`."
+"value": "`support_speed`, `support_volumetric_flow`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type",
+"value": "`support_speed` (Float list), `support_volumetric_flow` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--support-speed=1`."
+"value": "`--support-speed=1` (`support_speed` shown; other variables above follow their own type)."
 }
 ],
 [
@@ -228,19 +250,19 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`support_interface_speed`."
+"value": "`support_interface_speed`, `support_interface_volumetric_flow`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type",
+"value": "`support_interface_speed` (Float list), `support_interface_volumetric_flow` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--support-interface-speed=1`."
+"value": "`--support-interface-speed=1` (`support_interface_speed` shown; other variables above follow their own type)."
 }
 ],
 [
@@ -294,6 +316,26 @@
 "indent": 0,
 "anchor": "speed-limitations",
 "en": "Speed limitations"
+},
+{
+"indent": 0,
+"anchor": "volumetric-speeds",
+"en": "Volumetric speeds"
+},
+{
+"indent": 4,
+"anchor": "how-the-speed-of-each-line-is-calculated",
+"en": "How the speed of each line is calculated"
+},
+{
+"indent": 4,
+"anchor": "why-use-volumetric-speeds",
+"en": "Why use volumetric speeds"
+},
+{
+"indent": 4,
+"anchor": "speeds-that-are-not-replaced",
+"en": "Speeds that are not replaced"
 },
 {
 "indent": 0,
@@ -365,16 +407,42 @@
 "img": [],
 "link": [
 "volumetric_speed_calib",
+"material_volumetric_speed_limitation#max-external-volumetric-speed",
 "speed_settings_acceleration",
 "speed_settings_jerk_xy",
 "material_cooling#slow-printing-down-for-better-layer-cooling",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"material_volumetric_speed_limitation#max-volumetric-speed",
+"speed_settings_initial_layer_speed",
+"speed_settings_overhang_speed#bridge-speed",
+"quality_settings_line_width",
+"quality_settings_layer_height",
+"material_flow_ratio_and_pressure_advance#flow-ratio",
+"quality_settings_layer_height",
+"material_volumetric_speed_limitation#max-volumetric-speed",
+"material_volumetric_speed_limitation#max-external-volumetric-speed",
+"material_volumetric_speed_limitation#max-volumetric-speed",
+"material_volumetric_speed_limitation#max-external-volumetric-speed",
+"#small-perimeters",
+"#small-tree-support-perimeters",
+"speed_settings_overhang_speed#speed",
+"quality_settings_seam#scarf-joint-speed",
+"#ironing-speed",
+"speed_settings_travel",
+"others_settings_skirt#speed",
 "#inner-wall",
 "vfa_calib",
+"material_volumetric_speed_limitation#max-external-volumetric-speed",
+"printer_motion_ability#resonance-avoidance",
+"material_volumetric_speed_limitation#max-volumetric-speed",
 "material_cooling#slow-printing-down-for-better-layer-cooling",
 "material_cooling#dont-slow-down-outer-walls",
+"#volumetric-speeds",
 "volumetric_speed_calib",
+"#volumetric-speeds",
 "#small-perimeters-threshold",
 "#outer-wall",
+"#volumetric-speeds",
 "#outer-wall",
 "#small-perimeters",
 "#small-perimeters",
@@ -382,20 +450,29 @@
 "strength_settings_infill",
 "strength_settings_infill",
 "#outer-wall",
+"#volumetric-speeds",
 "#top-surface",
 "strength_settings_infill#internal-solid-infill",
+"#volumetric-speeds",
 "strength_settings_top_bottom_shells",
 "#outer-wall",
+"quality_settings_ironing#type",
+"material_volumetric_speed_limitation#max-external-volumetric-speed",
+"#volumetric-speeds",
 "strength_settings_infill#apply-gap-fill",
+"#volumetric-speeds",
 "quality_settings_ironing",
 "support_settings_ironing",
 "material_setting_overrides#ironing",
 "support_settings_support",
+"#volumetric-speeds",
 "#support",
+"#volumetric-speeds",
 "#small-perimeters",
 "#small-tree-support-perimeters-threshold",
 "#support",
 "#support-interface",
+"#volumetric-speeds",
 "#support",
 "#support-interface",
 "#small-tree-support-perimeters",
@@ -416,6 +493,34 @@
 "raw": "Speed limitations",
 "id": "speed-limitations",
 "alt": "speed-limitations"
+},
+{
+"level": 2,
+"en": "Volumetric speeds",
+"raw": "Volumetric speeds",
+"id": "volumetric-speeds",
+"alt": "volumetric-speeds"
+},
+{
+"level": 3,
+"en": "How the speed of each line is calculated",
+"raw": "How the speed of each line is calculated",
+"id": "how-the-speed-of-each-line-is-calculated",
+"alt": "how-the-speed-of-each-line-is-calculated"
+},
+{
+"level": 3,
+"en": "Why use volumetric speeds",
+"raw": "Why use volumetric speeds",
+"id": "why-use-volumetric-speeds",
+"alt": "why-use-volumetric-speeds"
+},
+{
+"level": 3,
+"en": "Speeds that are not replaced",
+"raw": "Speeds that are not replaced",
+"id": "speeds-that-are-not-replaced",
+"alt": "speeds-that-are-not-replaced"
 },
 {
 "level": 2,

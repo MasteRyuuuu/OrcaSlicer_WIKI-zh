@@ -188,6 +188,28 @@
 "target": "cli_mode#setting-overrides",
 "value": "`--wipe-before-external-loop=1`."
 }
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Developer`."
+},
+{
+"label": "Variable",
+"target": "built_in_placeholders_variables",
+"value": "`retract_after_outer_wall`."
+},
+{
+"label": "Type",
+"target": "option_type#boolean",
+"value": "`Boolean`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--retract-after-outer-wall=1`."
+}
 ]
 ],
 "toc": [
@@ -318,6 +340,11 @@
 "en": "Wipe Before External"
 },
 {
+"indent": 4,
+"anchor": "retract-after-outer-wall",
+"en": "Retract after outer wall"
+},
+{
 "indent": 0,
 "anchor": "tips",
 "en": "Tips"
@@ -377,6 +404,7 @@
 "#role-based-wipe-speed",
 "strength_settings_walls#wall-loops",
 "#wipe-on-loop-inward-movement",
+"#retract-after-outer-wall",
 "printer_extruder_retraction#wipe-while-retracting",
 "printer_extruder_retraction#wipe-distance",
 "quality_settings_wall_and_surfaces#outerinner",
@@ -385,7 +413,17 @@
 "pressure_advance_calib",
 "retraction_calib",
 "quality_settings_wall_and_surfaces#outerinner",
-"quality_settings_wall_and_surfaces#innerouterinner"
+"quality_settings_wall_and_surfaces#innerouterinner",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"printer_extruder_retraction#travel-distance-threshold",
+"printer_extruder_retraction#length",
+"printer_extruder_retraction#wipe-while-retracting",
+"printer_extruder_z_hop",
+"#wipe-inward",
+"quality_settings_overhangs#extra-perimeters-on-overhangs",
+"option_mode",
+"pressure_advance_calib",
+"retraction_calib"
 ],
 "url": [],
 "headings": [
@@ -570,6 +608,13 @@
 "raw": "Wipe Before External",
 "id": "wipe-before-external",
 "alt": "wipe-before-external"
+},
+{
+"level": 3,
+"en": "Retract after outer wall",
+"raw": "Retract after outer wall",
+"id": "retract-after-outer-wall",
+"alt": "retract-after-outer-wall"
 },
 {
 "level": 2,

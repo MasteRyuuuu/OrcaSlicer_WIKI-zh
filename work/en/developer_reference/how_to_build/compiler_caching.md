@@ -45,13 +45,23 @@ Neither reads the build script, so the same settings need added to [the preset f
 
 ccache has to be on `PATH` for the IDE process. Because those presets already build into the same directories `build_win.bat` uses, the IDE and the script then reuse each other's work instead of reconfiguring over it.
 
+### Depend Mode
+
+On a miss, ccache runs the preprocessor over the file before it compiles it, so that it can also look the preprocessed result up in the cache. Depend mode skips that run and takes the list of headers from the compiler's `/showIncludes` output instead. Add it to the file `ccache --show-config` names:
+
+{{C5}}
+
+On six large OrcaSlicer files built with clang-cl, ccache added 12% to the time of a miss by default and 5% in depend mode. Hits work as before. ccache still passes the header list on to Ninja, so changing a header still rebuilds the files that include it.
+
+What you give up are the hits that only the preprocessed result finds, for example after a change to a comment in a header. In one cache used for everyday work, those were 1.8% of lookups.
+
 ## Linux
 
 Install ccache from the package manager, for example `apt install ccache` or `pacman -S ccache`.
 
 [`build_linux.sh`]({{L6}}) enables caching by itself once a tool is on `PATH`, preferring sccache over ccache. Name the one you want with `CMAKE_CCACHE`:
 
-{{C5}}
+{{C6}}
 
 For ccache the script also sets the options that let it cache compiles using the precompiled header, so the header stays on. A change to a header the precompiled header covers then misses every compile that uses it. `-p` turns the precompiled header off, so such a change misses only the files that include that header, at the cost of slower misses.
 
@@ -61,7 +71,7 @@ Install ccache with `brew install ccache`.
 
 [`build_release_macos.sh`]({{L7}}) enables caching by itself once a tool is on `PATH`, preferring sccache over ccache. A launcher already set in `CMAKE_CXX_COMPILER_LAUNCHER` or `CMAKE_C_COMPILER_LAUNCHER` takes precedence over that, and `CMAKE_CCACHE` over both. Name the tool you want with `CMAKE_CCACHE`, or set it to `none` to build without one:
 
-{{C6}}
+{{C7}}
 
 Each run applies its own choice to the build directory. A run without `CMAKE_CCACHE` picks again, replacing a tool an earlier run named, and a run that finds no tool turns caching off.
 
@@ -73,7 +83,7 @@ Caching works with both the default Xcode generator, through Xcode's Compiler La
 
 A project the script generated still compiles through ccache when you build it from the Xcode app, but without the script's environment, so ccache has only its configuration file to go on. `ccache -sv` names that file as `Config file`. Add:
 
-{{C7}}
+{{C8}}
 
 Xcode indexes while it builds Debug and RelWithDebInfo, the configurations compiled without optimisation, and passes `-index-store-path` on each of those compiles. Without `clang_index_store` ccache refuses all of them. With it, a cache hit does not update Xcode's index for that file.
 
@@ -81,7 +91,7 @@ Xcode indexes while it builds Debug and RelWithDebInfo, the configurations compi
 
 Once the cache is full, both tools evict whatever was used least recently, so too small a limit discards builds you still want. ccache defaults to 5 GB and one full build of OrcaSlicer occupies 1 to 2 GB of it, so raise the limit by roughly how many builds you want kept:
 
-{{C8}}
+{{C9}}
 
 A build here means one configuration of one checkout. Debug and Release count separately, as does the same commit in a second worktree.
 
@@ -97,7 +107,7 @@ By default an object records the directory it was compiled in, so a second build
 
 `ccache --show-config` prints which file it reads. Add:
 
-{{C9}}
+{{C10}}
 
 `base_dir` has to be an ancestor of the sources, the build directories **and** the dependency prefix. If it covers only some of them, ccache rewrites part of each compile line and the rest still differs.
 
@@ -108,7 +118,7 @@ The build option is `SLIC3R_RELATIVE_DEBUG_PATHS`, which records `.` as the comp
 
 ## Checking It Works
 
-{{C10}}
+{{C11}}
 
 `Cacheable calls` is how many compiles ccache saw and `Hits` how many it served without compiling. A first build is mostly misses. Build the same commit into a fresh directory and those files should come back as hits, nearly all of them direct.
 

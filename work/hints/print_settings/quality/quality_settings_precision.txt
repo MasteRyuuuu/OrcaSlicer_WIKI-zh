@@ -46,6 +46,7 @@ G grid = 网格
   use 3mf instead of g-code = 使用 3MF 代替 G-code
   elephant foot compensation layers = 象脚补偿层数
   convert holes to polyholes = 将圆孔转换为多边形孔
+  sparse infill smooth factor = 稀疏填充平滑系数
   sparse infill only = 仅稀疏填充
   extrusion rate smoothing = 平滑挤出率
   walls and surfaces = 墙和表面

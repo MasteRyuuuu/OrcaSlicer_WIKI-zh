@@ -8,19 +8,19 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`initial_layer_speed`."
+"value": "`initial_layer_speed`, `initial_layer_volumetric_flow`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type",
+"value": "`initial_layer_speed` (Float list), `initial_layer_volumetric_flow` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--initial-layer-speed=1`."
+"value": "`--initial-layer-speed=1` (`initial_layer_speed` shown; other variables above follow their own type)."
 }
 ],
 [
@@ -30,19 +30,19 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`initial_layer_infill_speed`."
+"value": "`initial_layer_infill_speed`, `initial_layer_infill_volumetric_flow`."
 },
 {
 "label": "Type",
-"target": "option_type#list-types",
-"value": "`Float list`."
+"target": "option_type",
+"value": "`initial_layer_infill_speed` (Float list), `initial_layer_infill_volumetric_flow` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--initial-layer-infill-speed=1`."
+"value": "`--initial-layer-infill-speed=1` (`initial_layer_infill_speed` shown; other variables above follow their own type)."
 }
 ],
 [
@@ -100,7 +100,9 @@
 "strength_settings_infill",
 "strength_settings_top_bottom_shells#shell-layers",
 "#initial-layer-infill",
+"speed_settings_other_layers_speed#volumetric-speeds",
 "strength_settings_top_bottom_shells#shell-layers",
+"speed_settings_other_layers_speed#volumetric-speeds",
 "speed_settings_travel",
 "speed_settings_travel"
 ],

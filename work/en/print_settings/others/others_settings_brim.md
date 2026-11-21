@@ -1,6 +1,7 @@
 # Brim
 
-Brim is a flat layer printed around a model's base to improve adhesion to the print bed. It is useful for models with small footprints or those prone to warping.
+Brim is a flat layer printed around a model's base to improve adhesion to the print bed. It is useful for models with small footprints or those prone to warping.  
+On a multi-material printer, the filament the brim prints with is set in [Filament for Features]({{L1}}).
 
 {{I1}}
 
@@ -35,7 +36,7 @@ The computed brim width is capped at 18 mm and at 1.5× the thermal length. If t
 
 ### Painted
 
-Generates a brim only on areas that [have been painted in the Prepare tab]({{L1}}).
+Generates a brim only on areas that [have been painted in the Prepare tab]({{L2}}).
 
 ### Outer
 
@@ -59,7 +60,7 @@ This approach combines the **disadvantages** of both brim types: it is more diff
 {{I4}}
 
 > [!TIP]
-> Consider using a [raft]({{L2}}) on complex models/materials.
+> Consider using a [raft]({{L3}}) on complex models/materials.
 
 ### Mouse Ears
 
@@ -91,9 +92,9 @@ Useful as a per-object setting to skip the brim on parts that don't need one. Th
 
 ### Leading edge only
 
-Available only on [belt printers]({{L3}}). Generates a brim at and ahead of the object's first contact with the belt, without extending along the rest of the object.
+Available only on [belt printers]({{L4}}). Generates a brim at and ahead of the object's first contact with the belt, without extending along the rest of the object.
 
-Use it with [Leading length]({{L4}}) to anchor the leading edge without printing a brim along the entire part. The extension gives the brim material more time to adhere to the belt before the object begins printing. On printers without a belt, this type is printed as an [Outer]({{L5}}) brim.
+Use it with [Leading length]({{L5}}) to anchor the leading edge without printing a brim along the entire part. The extension gives the brim material more time to adhere to the belt before the object begins printing. On printers without a belt, this type is printed as an [Outer]({{L6}}) brim.
 
 ## Brim ears outer only
 
@@ -109,9 +110,9 @@ This setting is available for both the **Mouse Ears** and **Painted** brim types
 Distance between the model and the outermost brim line.  
 Increasing this value widens the brim, which can improve adhesion but increases material usage.
 
-On a [belt printer]({{L6}}), the width is measured on the belt surface and applies to every brim type.
+On a [belt printer]({{L7}}), the width is measured on the belt surface and applies to every brim type.
 
-When **Brim type** is set to **Mouse ear**, this setting is labeled **Brim ear radius**. Its value sets the radius of each automatically generated ear. When **Brim type** is set to **Painted**, the size of brim ears is controlled in the [Brim ears Painting tool]({{L7}}).
+When **Brim type** is set to **Mouse ear**, this setting is labeled **Brim ear radius**. Its value sets the radius of each automatically generated ear. When **Brim type** is set to **Painted**, the size of brim ears is controlled in the [Brim ears Painting tool]({{L8}}).
 
 ## Leading length
 
@@ -121,13 +122,13 @@ Available only on belt printers. Extends the brim along the belt ahead of every 
 
 This extension, called an apron, is printed before the object's leading edge, providing an anchor already attached to the belt.
 
-The length is measured on the belt surface and is added to the [Width]({{L8}}): the brim extends `Brim-object gap + Leading length + Width` ahead of the object. Set the [Brim-Object Gap]({{L9}}) to 0 so the apron touches the edge it anchors.
+The length is measured on the belt surface and is added to the [Width]({{L9}}): the brim extends `Brim-object gap + Leading length + Width` ahead of the object. Set the [Brim-Object Gap]({{L10}}) to 0 so the apron touches the edge it anchors.
 
 > [!NOTE]
-> On a tilted belt, each layer contributes one strip of the brim. The resulting sheet's thickness is determined by flow rather than layer height. Use the [Brim Flow Ratio]({{L10}}) to adjust this thickness.
+> On a tilted belt, each layer contributes one strip of the brim. The resulting sheet's thickness is determined by flow rather than layer height. Use the [Brim Flow Ratio]({{L11}}) to adjust this thickness.
 
 > [!WARNING]
-> [Auto arrange]({{L11}}) does not reserve space for the leading brim. Leave enough room between objects along the belt for this extension.
+> [Auto arrange]({{L12}}) does not reserve space for the leading brim. Leave enough room between objects along the belt for this extension.
 
 Set to 0 to disable.
 
@@ -135,9 +136,9 @@ Set to 0 to disable.
 
 {{M7}}
 
-Available only on belt printers. Widens the brim across the belt without extending it farther ahead of or behind the object. Use it when a part needs more adhesion along its length than the [Width]({{L12}}) setting alone provides.
+Available only on belt printers. Widens the brim across the belt without extending it farther ahead of or behind the object. Use it when a part needs more adhesion along its length than the [Width]({{L13}}) setting alone provides.
 
-The value is measured on the belt surface and is added to the [Width]({{L13}}): the brim extends `Brim-object gap + Width + Extra width` to each side of the object. To extend the brim ahead of the object instead, use [Leading length]({{L14}}).
+The value is measured on the belt surface and is added to the [Width]({{L14}}): the brim extends `Brim-object gap + Width + Extra width` to each side of the object. To extend the brim ahead of the object instead, use [Leading length]({{L15}}).
 
 Set to 0 to disable.
 
@@ -150,18 +151,18 @@ Increasing the gap makes the brim easier to remove but reduces its adhesion bene
 ### Brim Flow Ratio
 
 {{M9}}
-This factor affects the amount of material for [brims]({{L15}}).
+This factor affects the amount of material for [brims]({{L16}}).
 Setting this value slightly above 1.0 can help the brim hold the print on the plate, but it can also make brims harder to remove.
-The actual brim [flow]({{L16}}) used is calculated by multiplying this value by the [filament flow ratio]({{L17}}), and if set, the object's flow ratio.
+The actual brim [flow]({{L17}}) used is calculated by multiplying this value by the [filament flow ratio]({{L18}}), and if set, the object's flow ratio.
 
 > [!NOTE]
-> The resulting value will not be affected by the [first-layer flow ratio]({{L18}}).
+> The resulting value will not be affected by the [first-layer flow ratio]({{L19}}).
 
 ### Brim use EFC outline
 
 {{M10}}
-When enabled, the brim is aligned with the first-layer perimeter geometry after [Elephant Foot Compensation]({{L19}}) is applied.  
-This option is intended for cases where [Elephant Foot Compensation]({{L20}}) significantly alters the first-layer footprint.
+When enabled, the brim is aligned with the first-layer perimeter geometry after [Elephant Foot Compensation]({{L20}}) is applied.  
+This option is intended for cases where [Elephant Foot Compensation]({{L21}}) significantly alters the first-layer footprint.
 
 If your current setup already works well, enabling it may be unnecessary and can cause the brim to fuse with upper layers.
 
@@ -185,14 +186,14 @@ Combine adjacent brims into a single continuous brim when they touch.
 
 ## Brim on belt printers
 
-On a [belt printer]({{L21}}), an object touches the belt along a narrow strip in each layer, so the entire brim cannot be printed in the first layer. Instead, the brim is printed on the tilted belt surface one strip at a time, across all layers that reach the belt.
+On a [belt printer]({{L22}}), an object touches the belt along a narrow strip in each layer, so the entire brim cannot be printed in the first layer. Instead, the brim is printed on the tilted belt surface one strip at a time, across all layers that reach the belt.
 
 This changes how the settings on this page behave:
 
-- [Outer]({{L22}}), [Inner]({{L23}}), [Outer and Inner]({{L24}}) and [Leading edge only]({{L25}}) work as described.
-- [Auto]({{L26}}), [Mouse Ears]({{L27}}) and [Painted]({{L28}}) are printed as an Outer brim using the [Width]({{L29}}) setting.
-- [Leading length]({{L30}}) and [Extra width]({{L31}}) become available.
-- [Brim use EFC outline]({{L32}}) and [Combine brims]({{L33}}) are disabled because both apply only to a flat first layer.
-- A brim cannot be combined with [Spiral vase]({{L34}}).
+- [Outer]({{L23}}), [Inner]({{L24}}), [Outer and Inner]({{L25}}) and [Leading edge only]({{L26}}) work as described.
+- [Auto]({{L27}}), [Mouse Ears]({{L28}}) and [Painted]({{L29}}) are printed as an Outer brim using the [Width]({{L30}}) setting.
+- [Leading length]({{L31}}) and [Extra width]({{L32}}) become available.
+- [Brim use EFC outline]({{L33}}) and [Combine brims]({{L34}}) are disabled because both apply only to a flat first layer.
+- A brim cannot be combined with [Spiral vase]({{L35}}).
 
-A brim is only generated when the [belt tilt]({{L35}}) is between 1° and 85°.
+A brim is only generated when the [belt tilt]({{L36}}) is between 1° and 85°.

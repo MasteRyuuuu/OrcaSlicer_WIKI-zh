@@ -7,18 +7,20 @@ Printing the first layer slower than the rest of the print is a widely recommend
 {{M1}}
 This setting determines the printing speed of the [outer/inner walls]({{L1}}) and the brim on the first layer.  
 All other first layer extrusions, such as [solid infill]({{L2}}) and the [sparse infill]({{L3}}) printed when [bottom layers]({{L4}}) is set to 0, use the [First layer infill]({{L5}}) speed.  
-Adjusting this speed helps ensure proper adhesion and print quality for the initial layer.
+Adjusting this speed helps ensure proper adhesion and print quality for the initial layer.  
+With [Volumetric speeds]({{L6}}) enabled, it is set as a volumetric speed instead, 25% by default.
 
 ## Initial layer infill
 
 {{M2}}
-Defines the speed used for everything on the first layer except walls and brim, mainly the [solid infill]({{L6}}) regions. These areas require more precise and consistent extrusion to create a flat and stable surface for subsequent layers. Printing this section too fast may result in high internal stresses (increased risk of warping), poor layer uniformity, or adhesion failures.
+Defines the speed used for everything on the first layer except walls and brim, mainly the [solid infill]({{L7}}) regions. These areas require more precise and consistent extrusion to create a flat and stable surface for subsequent layers. Printing this section too fast may result in high internal stresses (increased risk of warping), poor layer uniformity, or adhesion failures.  
+With [Volumetric speeds]({{L8}}) enabled, it is set as a volumetric speed instead, 50% by default.
 
 ## Initial layer travel speed
 
 {{M3}}
-Sets the travel (non-printing movement) speed for the first layer. This doesn't affect print quality and can be set as a percentage of the [travel speed]({{L7}}).  
-Usually, this is set to 100% of the [travel speed]({{L8}}), but it can be reduced if you want to minimize vibrations or if your printer has issues with high-speed travel movements.
+Sets the travel (non-printing movement) speed for the first layer. This doesn't affect print quality and can be set as a percentage of the [travel speed]({{L9}}).  
+Usually, this is set to 100% of the [travel speed]({{L10}}), but it can be reduced if you want to minimize vibrations or if your printer has issues with high-speed travel movements.
 
 ## Number of slow layers
 

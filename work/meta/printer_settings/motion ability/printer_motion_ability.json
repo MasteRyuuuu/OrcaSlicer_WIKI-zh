@@ -231,6 +231,8 @@
 "![inputshaping_printer](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/InputShaping/inputshaping_printer.png?raw=true)"
 ],
 "link": [
+"material_volumetric_speed_limitation#max-volumetric-speed",
+"material_volumetric_speed_limitation#max-external-volumetric-speed",
 "vfa_calib",
 "input_shaping_calib",
 "https://www.klipper3d.org/Resonance_Compensation.html#technical-details",

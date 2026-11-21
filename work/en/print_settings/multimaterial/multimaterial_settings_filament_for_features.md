@@ -3,7 +3,7 @@
 These settings allow you to specify which filament to use for different features of the print, such as walls, infill, and the wipe tower.
 
 <div class="orca-video-embed">
-  <a class="orca-video-poster-link" href="{{L7}}" aria-label="Watch filament for features video">
+  <a class="orca-video-poster-link" href="{{L10}}" aria-label="Watch filament for features video">
     {{I1}}
   </a>
 </div>
@@ -49,7 +49,19 @@ Filament to print bottom surfaces.
 You can use a different filament for the bottom surfaces, such as a more adhesive one to improve bed adhesion.  
 When using a [mixed nozzle size setup]({{L6}}), you can use a larger nozzle for bottom surfaces to speed up printing while maintaining good layer adhesion.
 
-## Wipe Tower
+## Brim
 
 {{M7}}
+
+> [!IMPORTANT]
+> NEW FEATURE: **Brim filament**  
+> Available in: [Nightly builds]({{L7}}) or Releases greater than **2.5.1**.
+
+Filament to print the [brim]({{L8}}). Set to `Default` to print it with the first filament that prints the object on the first layer.  
+The chosen filament prints the brim even when it prints nothing else on the object, so you can use a cheaper filament, or one that peels off more easily, for the brim alone.  
+Brims with different chosen filaments are never merged by [Combine brims]({{L9}}).
+
+## Wipe Tower
+
+{{M8}}
 Filament to print the perimeter of the wipe tower. Set to `Default` to use any available filament, preferring a non-soluble one.

@@ -334,6 +334,7 @@
 "link": [
 "material_setting_overrides#retraction",
 "retraction_calib",
+"quality_settings_seam#retract-after-outer-wall",
 "#retract-amount-before-wipe"
 ],
 "url": [],

@@ -359,3 +359,10 @@ Visual Studio、VS Code 和 `cmake --preset` 都读取同一个 CMake 预设文�
 > ```pwsh
 > build_win.bat -d -l -x -t dep_TBB
 > ```
+
+### VS Code 中构建缓慢
+
+> [!TIP]
+> 如果在 VS Code 打开仓库时，构建的最后几步要花好几分钟，请在任务管理器里查看是否有几十个 `rg.exe` 进程。随 Python 扩展一起安装的 **Python Environments** 扩展（`ms-python.vscode-python-envs`）每当有 Python 文件被创建或删除时，都会搜索整个仓库，包括构建目录和依赖目录。把 Python 运行时复制到构建目录会生成数百个 Python 文件。在 12 线程处理器上使用 1.42 版时，最多有 182 个这样的搜索同时运行，让所有核心满载好几分钟，拖慢了复制之后的链接和测试步骤。
+>
+> 这个扩展没有能阻止此行为的设置。请改为在当前工作区中禁用它：在 **Extensions（扩展）** 视图中打开 **Python Environments** 的齿轮菜单，选择 **Disable (Workspace)（禁用（工作区））**。

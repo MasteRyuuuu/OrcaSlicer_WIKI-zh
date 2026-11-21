@@ -63,43 +63,69 @@ In the [infill analysis]({{L9}}), more lines usually printed faster:
 - Curved and angular patterns gain the most: [Gyroid]({{L10}}), [TPMS-D]({{L11}}), [TPMS-FK]({{L12}}), [Honeycomb]({{L13}}), [3D Honeycomb]({{L14}}) and [Hilbert Curve]({{L15}}) printed 15-21% faster with 2 lines and 23-32% faster with 3.
 - The other patterns whose lines do not cross printed 3-26% faster.
 - Patterns whose lines cross take longer: the [Non-Crossing]({{L16}}) paths of [Grid]({{L17}}), [Triangles]({{L18}}), [Tri-hexagon]({{L19}}), [Cubic]({{L20}}), [Quarter Cubic]({{L21}}), [Adaptive Cubic]({{L22}}) and [Support Cubic]({{L23}}) turn at every crossing instead of running straight across. They took 21-87% longer than with 1 line, and [Concentric]({{L24}}) 16-22% longer.
+- With the [Crossing]({{L25}}) strategy, those patterns keep their straight lines: [Grid]({{L26}}), [Triangles]({{L27}}), [Tri-hexagon]({{L28}}), [Cubic]({{L29}}) and [Quarter Cubic]({{L30}}) printed 2 and 3 lines within 2% of the time of 1 line, [Adaptive Cubic]({{L31}}) and [Support Cubic]({{L32}}) 7-35% slower.
 
-Each pattern's 2 and 3 lines entries in the [Patterns section]({{L25}}) show its own print time over a single line.
+Each pattern's 2 and 3 lines entries in the [Patterns section]({{L33}}) show its own print time over a single line.
 
 > [!TIP]
 > Three other settings cut the time of the sparse infill, with or without multiline:
 >
-> - [Reduce Infill Retraction]({{L26}}) skips the retraction, wipe and Z-hop of travels that stay inside the infill, where oozing can't be seen. Each skipped retraction saves tens of milliseconds, which add up over the thousands of infill travels of a large print.
-> - [Infill Combination]({{L27}}) prints the sparse infill of several layers as one thicker layer, while the walls keep the original layer height. Fewer, thicker layers mean fewer infill moves for the same volume.
-> - [Sparse Infill Smooth Factor]({{L28}}) rounds the corners of the sparse infill path, so the toolhead keeps more of its speed through the turns. At `100%` it shortened the infill print time of the patterns that support it by 4-25% (see [how much for each pattern]({{L29}})), at the cost of a larger G-code file, which its [vertex budget]({{L30}}) keeps in check.
+> - [Reduce Infill Retraction]({{L34}}) skips the retraction, wipe and Z-hop of travels that stay inside the infill, where oozing can't be seen. Each skipped retraction saves tens of milliseconds, which add up over the thousands of infill travels of a large print.
+> - [Infill Combination]({{L35}}) prints the sparse infill of several layers as one thicker layer, while the walls keep the original layer height. Fewer, thicker layers mean fewer infill moves for the same volume.
+> - [Sparse Infill Smooth Factor]({{L36}}) rounds the corners of the sparse infill path, so the toolhead keeps more of its speed through the turns. At `100%` it shortened the infill print time of the patterns that support it by 4-25% (see [how much for each pattern]({{L37}})), at the cost of a larger G-code file, which [grows with a finer resolution]({{L38}}).
 
 ### Strategy
 
+{{M3}}
+
+> [!IMPORTANT]
+> NEW FEATURE: **Sparse infill strategy**  
+> Available in: [Nightly builds]({{L39}}) or Releases greater than **2.5.1**.
+
 The way multiple lines are generated depends on the selected infill pattern.  
-The following describes possible strategies for infill generation.
+The lines of [Grid]({{L40}}), [Triangles]({{L41}}), [Tri-hexagon]({{L42}}), [Cubic]({{L43}}), [Quarter Cubic]({{L44}}), [Adaptive Cubic]({{L45}}) and [Support Cubic]({{L46}}) cross each other, and this setting chooses what they do where they meet. It is hidden for the other patterns, which lay out their lines in only one way.
+
+- **Default:** [Crossing]({{L47}}) with a single line, [Non-Crossing]({{L48}}) with more than one line.
+- **Crossing:** the lines run straight across each other, also with more than one line (see [Crossing Strategy]({{L49}})). The lines of two walls overlap at every crossing, which over-extrudes there.
+- **Non-Crossing:** the lines turn back where they meet instead of crossing, also with a single line, so the walls touch without overlapping (see [Non-Crossing Strategy]({{L50}})).
+
+Each strategy has its own advantages:
+
+- **Non-Crossing with a single line** lets the [Sparse Infill Smooth Factor]({{L51}}) round [Grid]({{L52}}), [Triangles]({{L53}}), [Tri-hexagon]({{L54}}), [Cubic]({{L55}}) and [Quarter Cubic]({{L56}}), whose straight crossing lines have no corner to round. On [Tri-hexagon]({{L57}}), the rounded paths make a pattern of circles.
+  The paths turn at every crossing, so they print slower than crossing lines: in the [infill analysis]({{L58}}) they took 2 to 2.3 times as long without smoothing. With the smooth factor at `100%` they took 6-18% less time, still 1.4 to 2 times as long as crossing lines (see [Print time and material]({{L59}})). Their many short moves also make the infill G-code 5 to 14 times as large.
+- **Crossing with more than one line** keeps every wall straight and continuous across the crossings, which prints faster and makes a stronger infill. In the [infill analysis]({{L60}}), [Grid]({{L61}}), [Triangles]({{L62}}), [Tri-hexagon]({{L63}}), [Cubic]({{L64}}) and [Quarter Cubic]({{L65}}) printed 2 and 3 lines in about the same time as a single line, 19-45% less time than with Non-Crossing, and [Adaptive Cubic]({{L66}}) and [Support Cubic]({{L67}}) in 21-28% less time than with Non-Crossing. Their infill G-code is a third to half the size, and the overlaps at the crossings take 1-6% more material.
 
 #### Classic Strategy
 
-For most self-intersecting infills (e.g. [Gyroid]({{L31}})) multiline will generate closed loops to avoid overlapping lines. This may lead to some increased print time.  
+For most self-intersecting infills (e.g. [Gyroid]({{L68}})) multiline will generate closed loops to avoid overlapping lines. This may lead to some increased print time.  
 
-In this example of a pattern of crossing lines and the [Gyroid]({{L32}}) pattern, you can see (in purple) the closed loops generated to avoid overlapping lines.
+In this example of a pattern of crossing lines and the [Gyroid]({{L69}}) pattern, you can see (in purple) the closed loops generated to avoid overlapping lines.
 
 {{I3}}
 
+#### Crossing Strategy
+
+With the Crossing [Strategy]({{L70}}), [Grid]({{L71}}), [Triangles]({{L72}}), [Tri-hexagon]({{L73}}), [Cubic]({{L74}}), [Quarter Cubic]({{L75}}), [Adaptive Cubic]({{L76}}) and [Support Cubic]({{L77}}) keep the straight lines of their single-line pattern. With more than one line, each wall is printed as that many parallel copies of its line, a line width apart, running straight across the other walls.  
+The lines of two walls overlap at every crossing, so the crossings are over-extruded.
+
+> [!WARNING]
+> With more than 3 lines, the walls overlap over a large area at every crossing, which can over-extrude there and make the nozzle scrape the infill. OrcaSlicer warns about it when it slices. Use the [Non-Crossing]({{L78}}) strategy or fewer lines.
+
 #### Non-Crossing Strategy
 
-[Grid]({{L33}}), [Triangles]({{L34}}), [Tri-hexagon]({{L35}}), [Cubic]({{L36}}), [Quarter Cubic]({{L37}}), [Adaptive Cubic]({{L38}}) & [Support Cubic]({{L39}}) patterns use a Non-crossing multiline strategy.
+[Grid]({{L79}}), [Triangles]({{L80}}), [Tri-hexagon]({{L81}}), [Cubic]({{L82}}), [Quarter Cubic]({{L83}}), [Adaptive Cubic]({{L84}}) & [Support Cubic]({{L85}}) patterns use a Non-crossing multiline strategy by default, or with any number of lines when [Strategy]({{L86}}) is set to Non-Crossing.
 For these infill patterns, an alternative approach is used, generating trapezoidal trajectories designed to avoid self-intersections of the infill lines. In each layer, the pattern rotates to ensure isotropic strength.  
 This strategy improves printing times by avoiding closed loops in favor of continuous printing paths.  
-[3D Honeycomb]({{L40}}) is also non-crossing: it draws its multiline copies itself as parallel waves that never cross.  
+With a single line, each path is printed as it is: one line that turns back at every crossing, a line width from the line it meets.  
+[3D Honeycomb]({{L87}}) is also non-crossing: it draws its multiline copies itself as parallel waves that never cross.  
 
 > [!IMPORTANT]
 > NEW FEATURE: **Non-Crossing Quarter Cubic**  
-> Available in: [Nightly builds]({{L41}}) or Releases greater than **2.5.0**.
+> Available in: [Nightly builds]({{L88}}) or Releases greater than **2.5.0**.
 
-- [Cubic]({{L42}}) paths follow the same lines as its single-line pattern, so they still shift with the layer height: most layers look like [Tri-hexagon]({{L43}}), and the layers where the three line directions meet look like [Triangles]({{L44}}).
-- [Quarter Cubic]({{L45}}) paths also follow the same lines as its single-line pattern. Parallel lines still come together until their walls touch, and where they are too close for a path to turn, it runs straight from one to the other.
-- [Adaptive Cubic]({{L46}}) and [Support Cubic]({{L47}}) paths follow their lines of every cube size. Where a finer line ends on a coarser one, its path stops against the path of the coarser line.
+- [Cubic]({{L89}}) paths follow the same lines as its single-line pattern, so they still shift with the layer height: most layers look like [Tri-hexagon]({{L90}}), and the layers where the three line directions meet look like [Triangles]({{L91}}).
+- [Quarter Cubic]({{L92}}) paths also follow the same lines as its single-line pattern. Parallel lines still come together until their walls touch, and where they are too close for a path to turn, it runs straight from one to the other.
+- [Adaptive Cubic]({{L93}}) and [Support Cubic]({{L94}}) paths follow their lines of every cube size. Where a finer line ends on a coarser one, its path stops against the path of the coarser line.
 
 {{I4}}
 
@@ -109,19 +135,19 @@ These settings control the orientation of the sparse and solid infill lines to o
 
 ### Direction
 
-{{M3}}
+{{M4}}
 Controls the direction of the infill lines to optimize or strengthen the print.
 
-[Adaptive Cubic]({{L48}}) and [Support Cubic]({{L49}}) do not support rotation, so the sparse infill direction and the sparse infill [rotation template]({{L50}}) are disabled for them. The solid infill direction and rotation template are not affected.
+[Adaptive Cubic]({{L95}}) and [Support Cubic]({{L96}}) do not support rotation, so the sparse infill direction and the sparse infill [rotation template]({{L97}}) are disabled for them. The solid infill direction and rotation template are not affected.
 
 {{I5}}
 
 > [!TIP]
-> Enable [Align directions to model]({{L51}}) to make this direction follow the model's orientation on the build plate.
+> Enable [Align directions to model]({{L98}}) to make this direction follow the model's orientation on the build plate.
 
 ### Rotation
 
-This parameter sets the sparse (or solid) infill direction for each layer according to the specified template. When a template is set, the matching [Direction]({{L52}}) setting is ignored.  
+This parameter sets the sparse (or solid) infill direction for each layer according to the specified template. When a template is set, the matching [Direction]({{L99}}) setting is ignored.  
 The template is a comma-separated list of angles in degrees.
 
 For example:
@@ -142,18 +168,18 @@ Other examples:
 > If there are more layers than angles, the sequence repeats.
 
 > [!TIP]
-> You can use [Template Metalanguage for infill rotation]({{L53}}) to create more complex patterns.
+> You can use [Template Metalanguage for infill rotation]({{L100}}) to create more complex patterns.
 
 > [!IMPORTANT]
-> Not all sparse [patterns]({{L54}}) support rotation.
+> Not all sparse [patterns]({{L101}}) support rotation.
 
 ### Symmetric infill Y axis
 
-{{M4}}
+{{M5}}
 When enabled, the infill pattern is mirrored about an axis parallel to the Y axis that passes through the center of the object. This can help achieve more uniform strength distribution in certain geometries.
 
 > [!IMPORTANT]
-> This setting is only available for the [Zig Zag]({{L55}}), [Cross Zag]({{L56}}) and [Locked Zag]({{L57}}) patterns.
+> This setting is only available for the [Zig Zag]({{L102}}), [Cross Zag]({{L103}}) and [Locked Zag]({{L104}}) patterns.
 
 You can apply this setting with multiple objects or using modifiers to control infill orientation for different parts of your print.  
 For example, you might want to mirror the infill pattern of symmetric components, like airplane wings or boat hulls, to enhance their structural integrity without needing a 45° rotation.
@@ -162,8 +188,8 @@ For example, you might want to mirror the infill pattern of symmetric components
 
 ## Infill Wall Overlap
 
-{{M5}}
-Infill area is enlarged slightly to overlap with wall for better bonding. The percentage value is approximately relative to the inner wall line width. More precisely, it is relative to half the inner wall line spacing plus half the internal solid infill line spacing with the [Classic]({{L58}}) wall generator, and to the inner wall line spacing with [Arachne]({{L59}}) (the outer wall line spacing in both cases where only one wall is printed). Set this value to ~10-15% to minimize potential over-extrusion and accumulation of material resulting in rough surfaces.
+{{M6}}
+Infill area is enlarged slightly to overlap with wall for better bonding. The percentage value is approximately relative to the inner wall line width. More precisely, it is relative to half the inner wall line spacing plus half the internal solid infill line spacing with the [Classic]({{L105}}) wall generator, and to the inner wall line spacing with [Arachne]({{L106}}) (the outer wall line spacing in both cases where only one wall is printed). Set this value to ~10-15% to minimize potential over-extrusion and accumulation of material resulting in rough surfaces.
 
 - **Infill Wall Overlap Off**
 
@@ -175,39 +201,39 @@ Infill area is enlarged slightly to overlap with wall for better bonding. The pe
 
 ## Apply gap fill
 
-{{M6}}
+{{M7}}
 Enables gap fill for the selected solid surfaces.  
-The minimum gap length that will be filled can be controlled with the [Filter out tiny gaps]({{L60}}) option.
+The minimum gap length that will be filled can be controlled with the [Filter out tiny gaps]({{L107}}) option.
 
 1. **Everywhere:** Applies gap fill to top, bottom and internal solid surfaces for maximum strength.
 2. **Top and bottom surfaces:** Applies gap fill to top and bottom surfaces only, balancing print speed, reducing potential over-extrusion in the solid infill and making sure the top and bottom surfaces have no pinhole gaps.
 3. **Nowhere:** Disables gap fill for all solid infill areas.
 
-Note that if using the [classic perimeter generator]({{L61}}), gap fill may also be generated between perimeters, if a full width line cannot fit between them.
+Note that if using the [classic perimeter generator]({{L108}}), gap fill may also be generated between perimeters, if a full width line cannot fit between them.
 That perimeter gap fill is not controlled by this setting.
 
 If you would like all gap fill, including the classic perimeter generated one, removed, set the Filter out tiny gaps value to a large number, like 999999.
 
-However, this is not advised, as gap fill between perimeters contributes to the model's strength. For models where excessive gap fill is generated between perimeters, a better option would be to switch to the [Arachne wall generator]({{L62}}) and use this option to control whether the cosmetic top and bottom surface gap fill is generated.
+However, this is not advised, as gap fill between perimeters contributes to the model's strength. For models where excessive gap fill is generated between perimeters, a better option would be to switch to the [Arachne wall generator]({{L109}}) and use this option to control whether the cosmetic top and bottom surface gap fill is generated.
 
 ## Filter out tiny gaps
 
-{{M7}}
+{{M8}}
 Don't print gap fill with a length smaller than the specified threshold (in mm).  
-This setting applies to top, bottom and solid infill and, if using the [classic perimeter generator]({{L63}}), to wall gap fill.
+This setting applies to top, bottom and solid infill and, if using the [classic perimeter generator]({{L110}}), to wall gap fill.
 
 ## Anchor
 
-{{M8}}
+{{M9}}
 Connect an infill line to an internal perimeter with a short segment of an additional perimeter. If expressed as a percentage (example: 15%), it is calculated over the infill extrusion width.
 OrcaSlicer tries to connect two close infill lines to a short perimeter segment. If no such perimeter segment shorter than the Maximum length of the infill anchor is found, the infill line is connected to a perimeter segment at just one side and the length of the perimeter segment taken is limited to the Sparse infill anchor length, but no longer than the Maximum length of the infill anchor. If the Maximum length of the infill anchor is set to 0, the old algorithm for infill connection is used, which should create the same result as 1000 & 0.
 
-When a line end cannot be connected to its neighbor, its anchor runs along the wall toward the nearest free line end, where the next infill path usually starts. Two line ends whose anchors would meet are connected instead. With [multiline]({{L64}}) infill, an anchor stops short of the other lines of its group instead of printing over them.
+When a line end cannot be connected to its neighbor, its anchor runs along the wall toward the nearest free line end, where the next infill path usually starts. Two line ends whose anchors would meet are connected instead. With [multiline]({{L111}}) infill, an anchor stops short of the other lines of its group instead of printing over them.
 
 Line ends left next to each other, about two line widths apart or closer, are joined with a short straight segment so they print as one path, also when the Maximum length of the infill anchor is `0`.
 
-[Concentric]({{L65}}) loops follow the outline of the infill area instead of ending at the walls, so there is nothing to anchor and both settings are hidden for that pattern.  
-With the [Line]({{L66}}) pattern both settings are disabled, and the Sparse infill anchor length is also disabled whenever the Maximum length of the infill anchor is `0`.
+[Concentric]({{L112}}) loops follow the outline of the infill area instead of ending at the walls, so there is nothing to anchor and both settings are hidden for that pattern.  
+With the [Line]({{L113}}) pattern both settings are disabled, and the Sparse infill anchor length is also disabled whenever the Maximum length of the infill anchor is `0`.
 
 - **Anchor Off**
 
@@ -219,12 +245,12 @@ With the [Line]({{L66}}) pattern both settings are disabled, and the Sparse infi
 
 ## Internal Solid Infill
 
-{{M9}}
-Line pattern of internal solid infill. If [Detect narrow internal solid infill]({{L67}}) is enabled, the [Concentric pattern]({{L68}}) will be used for small areas.
+{{M10}}
+Line pattern of internal solid infill. If [Detect narrow internal solid infill]({{L114}}) is enabled, the [Concentric pattern]({{L115}}) will be used for small areas.
 
 ## Extra Solid Infill
 
-{{M10}}
+{{M11}}
 Insert extra solid infills at specific layers to add strength at critical points in your print. This feature allows you to strategically reinforce your part without changing the overall sparse infill density.
 
 {{I12}}
@@ -267,20 +293,20 @@ Specify exact layer numbers (1-based) using comma-separated values. Each entry m
 
 ## Sparse Infill Pattern
 
-{{M11}}
+{{M12}}
 > [!TIP]
-> See [Infill Patterns Wiki List]({{L69}}) with **detailed specifications**, including their strengths and weaknesses.
+> See [Infill Patterns Wiki List]({{L116}}) with **detailed specifications**, including their strengths and weaknesses.
 
 ## Sparse Infill Smooth Factor
 
-{{M12}}
+{{M13}}
 
 Rounds the corners of the sparse infill path, replacing each sharp direction change with a curve that joins the two straight legs meeting at it. The curvature of the curve grows from zero at both legs, so the nozzle eases into and out of the turn instead of snapping into it.  
 `0%` keeps the original sharp path, while `100%` produces the largest possible curves between adjacent infill lines. A curve never consumes more than half of the shorter leg on each side of a corner, so the curves of two neighboring corners meet at most at the midpoint of the segment they share and never overlap.
 
 Smoothing the corners reduces plastic shrinkage at each turn and helps keep the nozzle from scratching the infill during travel moves made with little or no Z-hop. It also lets the toolhead keep more of its speed through the turns instead of decelerating into every corner.
 
-Example with the [Octagram Spiral]({{L70}}) pattern:
+Example with the [Octagram Spiral]({{L117}}) pattern:
 
 - **0%:** the original sharp path.
 
@@ -298,90 +324,97 @@ Example with the [Octagram Spiral]({{L70}}) pattern:
 
 A curve is printed as straight moves, and the printer slows down at each junction between two moves by how much it turns there. A rounded corner is therefore printed as the polygon of the curve's tangents taken at equal steps of direction, so every one of its vertices turns by the same angle.
 
-How many vertices a corner gets follows the [G-code resolution]({{L71}}), like every other path: the fewest that keep the polygon within the resolution of the curve. It depends only on the shape of the corner and the resolution, not on the printer, and a larger curve takes more vertices.
+How many vertices a corner gets follows the [G-code resolution]({{L118}}), like every other path: the fewest that keep the polygon within the resolution of the curve. It depends only on the shape of the corner and the resolution, not on the printer, and a larger curve takes more vertices.
+
+Corners are never split more finely than at a resolution of 0.005 mm, even when the resolution is finer. G-code coordinates are rounded to 0.001 mm, which makes the turns of a more finely split corner uneven, so it prints no faster. Its moves also come so close together that the printer may not process them as fast as it prints them: at a resolution of 0.001 mm and 10,000 mm/s², a Klipper printer has to plan about 1,100 moves per second through the curves, and when it falls behind it stops in the middle of the infill, pauses that the preview does not show.
 
 The vertices are what make a rounded corner fast: each one is a slowdown, and the gentler its turn, the less it slows the toolhead. A curve split into a few vertices saves little, and can even print slower than the sharp corner, as the short moves between its vertices leave no room to accelerate.
 
-A curve is only as fast as its sharpest vertex. On a Klipper printer with a square corner velocity of 9 mm/s and 10,000 mm/s² acceleration, a vertex turning by 13.6 degrees allows about 69 mm/s, and one turning by 9 degrees about 104 mm/s. At `100%` the curves of neighboring corners meet on patterns like [Hilbert Curve]({{L72}}), so the whole infill path is curves and runs at that speed rather than at the sparse infill speed. That is why the [G-code resolution]({{L73}}), which sets how finely a curve is split, matters most on those patterns.
+A curve is only as fast as its sharpest vertex. On a Klipper printer with a square corner velocity of 9 mm/s and 10,000 mm/s² acceleration, a vertex turning by 13.6 degrees allows about 69 mm/s, and one turning by 9 degrees about 104 mm/s. At `100%` the curves of neighboring corners meet on patterns like [Hilbert Curve]({{L119}}), so the whole infill path is curves and runs at that speed rather than at the sparse infill speed. That is why the [G-code resolution]({{L120}}), which sets how finely a curve is split, matters most on those patterns.
 
 ### Print time and material
 
-Rounded corners let the toolhead keep more of its speed through the turns, so the infill prints faster. This is how much shorter the print time of the sparse infill was than with `0%`, counting the travel between its lines, in the setup of the [infill analysis]({{L74}}) (the mean of a 100 mm cube, a 3DBenchy and the Stanford bunny at 5, 15, 30 and 50% density, on a Klipper printer):
+Rounded corners let the toolhead keep more of its speed through the turns, so the infill prints faster. This is how much shorter the print time of the sparse infill was than with `0%`, counting the travel between its lines, in the setup of the [infill analysis]({{L121}}) (the mean of a 100 mm cube, a 3DBenchy and the Stanford bunny at 5, 15, 30 and 50% density, on a Klipper printer). The rows with lines use the [Non-Crossing]({{L122}}) [Strategy]({{L123}}), the only one with corners to round:
 
 | Pattern | 25% | 50% | 75% | 100% |
 | :-- | --: | --: | --: | --: |
-| [Octagram Spiral]({{L75}}) | 9% | 17% | 23% | 29% |
-| [3D Honeycomb]({{L76}}) | 3% | 10% | 14% | 21% |
-| [Honeycomb]({{L77}}) | 2% | 9% | 13% | 19% |
-| [Hilbert Curve]({{L78}}) | 1% | 5% | 9% | 18% |
-| [Tri-hexagon]({{L79}}), 3 lines | 4% | 8% | 12% | 16% |
-| [Tri-hexagon]({{L80}}), 2 lines | 6% | 11% | 11% | 16% |
-| [Cubic]({{L81}}), 3 lines | 3% | 6% | 10% | 13% |
-| [Cubic]({{L82}}), 2 lines | 4% | 8% | 9% | 13% |
-| [Cross Hatch]({{L83}}) | 2% | 5% | 8% | 12% |
-| [Grid]({{L84}}), 3 lines | 1% | 5% | 5% | 10% |
-| [Quarter Cubic]({{L85}}), 3 lines | 1% | 5% | 7% | 10% |
-| [Quarter Cubic]({{L86}}), 2 lines | 2% | 5% | 8% | 9% |
-| [Grid]({{L87}}), 2 lines | 2% | 3% | 9% | 8% |
-| [Triangles]({{L88}}), 2 lines | 0% | 1% | 2% | 5% |
-| [Concentric]({{L89}}) | 1% | 2% | 3% | 4% |
-| [Lightning]({{L90}}) | 1% | 2% | 2% | 3% |
-| [Triangles]({{L91}}), 3 lines | -1% | 0% | 3% | 2% |
+| [Octagram Spiral]({{L124}}) | 9% | 17% | 23% | 29% |
+| [3D Honeycomb]({{L125}}) | 3% | 10% | 14% | 21% |
+| [Honeycomb]({{L126}}) | 2% | 9% | 13% | 19% |
+| [Hilbert Curve]({{L127}}) | 1% | 5% | 9% | 18% |
+| [Tri-hexagon]({{L128}}), 1 line Non-Crossing | 0% | 8% | 10% | 18% |
+| [Tri-hexagon]({{L129}}), 3 lines | 4% | 8% | 12% | 16% |
+| [Tri-hexagon]({{L130}}), 2 lines | 6% | 11% | 11% | 16% |
+| [Cubic]({{L131}}), 3 lines | 3% | 6% | 10% | 13% |
+| [Cubic]({{L132}}), 2 lines | 4% | 8% | 9% | 13% |
+| [Cubic]({{L133}}), 1 line Non-Crossing | 0% | 5% | 8% | 13% |
+| [Cross Hatch]({{L134}}) | 2% | 5% | 8% | 12% |
+| [Grid]({{L135}}), 3 lines | 1% | 5% | 5% | 10% |
+| [Quarter Cubic]({{L136}}), 3 lines | 1% | 5% | 7% | 10% |
+| [Quarter Cubic]({{L137}}), 2 lines | 2% | 5% | 8% | 9% |
+| [Grid]({{L138}}), 2 lines | 2% | 3% | 9% | 8% |
+| [Quarter Cubic]({{L139}}), 1 line Non-Crossing | 0% | 6% | 6% | 8% |
+| [Grid]({{L140}}), 1 line Non-Crossing | 0% | 8% | 7% | 6% |
+| [Triangles]({{L141}}), 1 line Non-Crossing | 0% | 2% | 1% | 6% |
+| [Triangles]({{L142}}), 2 lines | 0% | 1% | 2% | 5% |
+| [Concentric]({{L143}}) | 1% | 2% | 3% | 4% |
+| [Lightning]({{L144}}) | 1% | 2% | 2% | 3% |
+| [Triangles]({{L145}}), 3 lines | -1% | 0% | 3% | 2% |
 
-[Octagram Spiral]({{L92}}), [Hilbert Curve]({{L93}}) and [Honeycomb]({{L94}}) cut their corners deeply enough to print 29%, 15% and 7% less material at `100%`, which is part of their time saving. The other patterns keep their material within 4%, so their saving comes from speed.
+[Octagram Spiral]({{L146}}), [Hilbert Curve]({{L147}}) and [Honeycomb]({{L148}}) cut their corners deeply enough to print 29%, 15% and 7% less material at `100%`, which is part of their time saving. The other patterns keep their material within 4%, so their saving comes from speed.
 
 > [!NOTE]
-> A rounded corner takes several moves instead of one, so the G-code file gets larger as the smooth factor goes up. At `100%` the infill G-code is about 1.5 to 3 times that of the sharp path for most patterns, about 5 times for [Honeycomb]({{L95}}), 6 times for [Hilbert Curve]({{L96}}) and 8 times for [Octagram Spiral]({{L97}}), whose sharp path has very few vertices.
+> A rounded corner takes several moves instead of one, so the G-code file gets larger as the smooth factor goes up. At `100%` the infill G-code is about 1.5 to 3 times that of the sharp path for most patterns, about 5 times for [Honeycomb]({{L149}}), 6 times for [Hilbert Curve]({{L150}}) and 8 times for [Octagram Spiral]({{L151}}), whose sharp path has very few vertices.
 
 ### Best smooth factor for speed
 
-- **`100%` prints fastest** for almost every pattern and density in the analysis: the largest curves get the most vertices and the gentlest turns. The exceptions are close: [Grid]({{L98}}) with 2 lines and [Triangles]({{L99}}) with 3 lines print about one point faster at `75%`.
-- **Lower factors save less.** On average `50%` saves about half of what `100%` saves, and [Triangles]({{L100}}) saves almost nothing below `75%`. Use them for the look of the infill, not for speed.
-- **A finer [G-code resolution]({{L101}}) prints faster.** It splits every corner into more and gentler turns: on the 100 mm cube at `100%`, going from 0.012 to 0.006 mm raised the mean saving from 16% to 22%, for about 1.5 times the infill G-code. The resolution applies to the whole print, walls included.
+- **`100%` prints fastest** for almost every pattern and density in the analysis: the largest curves get the most vertices and the gentlest turns. The exceptions are close: [Grid]({{L152}}) with 2 lines and [Triangles]({{L153}}) with 3 lines print about one point faster at `75%`, and [Grid]({{L154}}) with 1 Non-Crossing line two points faster at `50%`.
+- **Lower factors save less.** On average `50%` saves about half of what `100%` saves, and [Triangles]({{L155}}) saves almost nothing below `75%`. Use them for the look of the infill, not for speed.
+- **A finer [G-code resolution]({{L156}}) prints faster.** It splits every corner into more and gentler turns: on the 100 mm cube at `100%`, going from 0.012 to 0.006 mm raised the mean saving from 16% to 22%, for about 1.5 times the infill G-code. Below 0.005 mm the corners [stay as they are at 0.005 mm]({{L157}}). The resolution applies to the whole print, walls included.
 
 ### Supported patterns
 
-The setting only affects **sparse infill**, and only the [patterns]({{L102}}) that implement it. It is hidden in the GUI when the selected pattern is not one of them.
+The setting only affects **sparse infill**, and only the [patterns]({{L158}}) that implement it. It is hidden in the GUI when the selected pattern is not one of them.
 
-- [Hilbert Curve]({{L103}})
-- [Octagram Spiral]({{L104}})
-- [Lightning]({{L105}})
-- [Honeycomb]({{L106}})
-- [3D Honeycomb]({{L107}})
-- [Concentric]({{L108}})
-- [Cross Hatch]({{L109}})
-- With [Fill Multiline]({{L110}}) set to more than one line only:
-    - [Grid]({{L111}})
-    - [Triangles]({{L112}})
-    - [Tri-hexagon]({{L113}})
-    - [Cubic]({{L114}})
-    - [Quarter Cubic]({{L115}})
+- [Hilbert Curve]({{L159}})
+- [Octagram Spiral]({{L160}})
+- [Lightning]({{L161}})
+- [Honeycomb]({{L162}})
+- [3D Honeycomb]({{L163}})
+- [Concentric]({{L164}})
+- [Cross Hatch]({{L165}})
+- With the [Non-Crossing]({{L166}}) [Strategy]({{L167}}) only, which the default uses with more than one line:
+    - [Grid]({{L168}})
+    - [Triangles]({{L169}})
+    - [Tri-hexagon]({{L170}})
+    - [Cubic]({{L171}})
+    - [Quarter Cubic]({{L172}})
 
 > [!NOTE]
-> [Grid]({{L116}}), [Triangles]({{L117}}), [Tri-hexagon]({{L118}}), [Cubic]({{L119}}) and [Quarter Cubic]({{L120}}) are only rounded in their trapezoidal, [Non-Crossing]({{L121}}) form, which needs more than one line per infill wall. With a single line they are plain crossing lines with no corner to round.
+> [Grid]({{L173}}), [Triangles]({{L174}}), [Tri-hexagon]({{L175}}), [Cubic]({{L176}}) and [Quarter Cubic]({{L177}}) are only rounded in their trapezoidal, [Non-Crossing]({{L178}}) form, which the default [Strategy]({{L179}}) uses with more than one line per infill wall. Set the Strategy to Non-Crossing to round them with a single line too. Crossing lines are straight, with no corner to round.
 
 ### Corners left sharp
 
 Not every vertex of a supported pattern can be rounded, so some parts of the path stay as they are:
 
-- **Hairpins.** A turn that doubles back on itself (a direction change sharper than about 154 degrees) would collapse into a degenerate loop instead of a curve, so it is left sharp. This is what keeps the tips of the [Lightning]({{L122}}) branches pointed.
-- **Straight layers.** Layers where a pattern degenerates into straight lines have no corner to round — the flat layers of [3D Honeycomb]({{L123}}), the repeat layers of [Cross Hatch]({{L124}}) and the straight base lines of the [Triangles]({{L125}}) family.
-- **[Concentric]({{L126}}) corners that would leave the fill region.** Its loops are offsets of the region rather than a path clipped to it, and rounding always cuts toward the inside of the turn. Around a hole, at a concave feature or across a thin region that cut falls outside the fill and would put the extrusion over a wall, so those corners keep their original shape. The reach is also capped at half the distance between two loops, since a loop is as long as the object rather than as long as one cell of a pattern.
-- **[Lightning]({{L127}}) turns are capped as well.** Cutting a corner moves the whole branch, so the reach is limited to half the distance between two branches — or, with [Fill Multiline]({{L128}}), to half the printed branch width, which keeps the outlines drawn around merging branches from breaking up into separate loops.
+- **Hairpins.** A turn that doubles back on itself (a direction change sharper than about 154 degrees) would collapse into a degenerate loop instead of a curve, so it is left sharp. This is what keeps the tips of the [Lightning]({{L180}}) branches pointed.
+- **Straight layers.** Layers where a pattern degenerates into straight lines have no corner to round — the flat layers of [3D Honeycomb]({{L181}}), the repeat layers of [Cross Hatch]({{L182}}) and the straight base lines of the [Triangles]({{L183}}) family.
+- **[Concentric]({{L184}}) corners that would leave the fill region.** Its loops are offsets of the region rather than a path clipped to it, and rounding always cuts toward the inside of the turn. Around a hole, at a concave feature or across a thin region that cut falls outside the fill and would put the extrusion over a wall, so those corners keep their original shape. The reach is also capped at half the distance between two loops, since a loop is as long as the object rather than as long as one cell of a pattern.
+- **[Lightning]({{L185}}) turns are capped as well.** Cutting a corner moves the whole branch, so the reach is limited to half the distance between two branches — or, with [Fill Multiline]({{L186}}), to half the printed branch width, which keeps the outlines drawn around merging branches from breaking up into separate loops.
 
 ## Top-Bottom Direction
 
-{{M13}}
+{{M14}}
 
 Fixed angle (in degrees) for the top and bottom surface lines.  
 {{I16}}
 
 The top angle also applies to ironing lines.  
-Set to `-1` to follow the default solid infill [direction]({{L129}}).
+Set to `-1` to follow the default solid infill [direction]({{L187}}).
 
 ## Separated Infills
 
-{{M14}}
+{{M15}}
 
 Centers the internal infill of each part on itself, as if it were sliced on its own, instead of on the whole assembly.  
 By default the entire assembly is treated as a single whole, so a centered or rotated infill pattern is referenced to one common center and rotates around it. When enabled, each part is centered on its own full 3D bounding box — producing the same pattern you would get by slicing that part on its own.
@@ -400,14 +433,14 @@ Useful when an assembly groups several objects that should each keep a consisten
 > [!NOTE]
 > The main disadvantage is that, for complex and large slices, centering each part independently can increase slicing time.
 
-Applies to sparse infill, internal solid infill and bridges. Top and bottom surfaces are not affected; see [Center Surface Pattern On]({{L130}}) for those.  
-The option is shown for the [sparse infill patterns]({{L131}}) it can center:
+Applies to sparse infill, internal solid infill and bridges. Top and bottom surfaces are not affected; see [Center Surface Pattern On]({{L188}}) for those.  
+The option is shown for the [sparse infill patterns]({{L189}}) it can center:
 
-- **Line and grid patterns:** Rectilinear, Aligned Rectilinear, Zig Zag, Cross Zag, Locked Zag, Line, Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Lateral Lattice, Lateral Honeycomb, Hilbert Curve, Archimedean Chords and Octagram Spiral are phased through each part's bounding-box center, and [rotated]({{L132}}) infill turns around it.
-- **Patterns laid out from the object origin:** [Honeycomb]({{L133}}), [3D Honeycomb]({{L134}}), [Cross Hatch]({{L135}}), [Gyroid]({{L136}}), [TPMS-D]({{L137}}) and [TPMS-FK]({{L138}}) are moved onto each part's bounding-box center.
+- **Line and grid patterns:** Rectilinear, Aligned Rectilinear, Zig Zag, Cross Zag, Locked Zag, Line, Grid, Triangles, Tri-hexagon, Cubic, Quarter Cubic, Lateral Lattice, Lateral Honeycomb, Hilbert Curve, Archimedean Chords and Octagram Spiral are phased through each part's bounding-box center, and [rotated]({{L190}}) infill turns around it.
+- **Patterns laid out from the object origin:** [Honeycomb]({{L191}}), [3D Honeycomb]({{L192}}), [Cross Hatch]({{L193}}), [Gyroid]({{L194}}), [TPMS-D]({{L195}}) and [TPMS-FK]({{L196}}) are moved onto each part's bounding-box center.
 
-[Adaptive Cubic]({{L139}}) and [Support Cubic]({{L140}}) always fill each part on its own, with cubes refined only near that part's surfaces, so the option is not shown for them.  
-[Lightning]({{L141}}) is generated for the whole object and is unaffected, and [Concentric]({{L142}}) already follows the outline of each part.
+[Adaptive Cubic]({{L197}}) and [Support Cubic]({{L198}}) always fill each part on its own, with cubes refined only near that part's surfaces, so the option is not shown for them.  
+[Lightning]({{L199}}) is generated for the whole object and is unaffected, and [Concentric]({{L200}}) already follows the outline of each part.
 
 - **Separated Infills Off:** the assembly is treated as a single whole, so the infill of every object is referenced to one common center.
 
@@ -419,5 +452,5 @@ The option is shown for the [sparse infill patterns]({{L131}}) it can center:
 
 ## Credits
 
-- **[Fill Multiline]({{L143}}) implementation** - [@RF47]({{L144}})
-- **Wiki page:** [IanAlexis]({{L145}}).
+- **[Fill Multiline]({{L201}}) implementation** - [@RF47]({{L202}})
+- **Wiki page:** [IanAlexis]({{L203}}).

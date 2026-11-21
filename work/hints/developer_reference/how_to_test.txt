@@ -4,6 +4,7 @@ G plugin = 插件
 G line = 线 / 直线
 G top = 顶部 / 俯视
 G support = 支撑
+G preset = 预设
 G part = 零件
   slicing state = 切片状态
   slicing pipeline = 切片流水线

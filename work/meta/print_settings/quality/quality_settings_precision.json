@@ -361,6 +361,7 @@
 "![PolyHoles](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Precision/PolyHoles.png?raw=true)"
 ],
 "link": [
+"strength_settings_infill#how-rounded-corners-are-printed",
 "https://marlinfw.org/docs/gcode/G002-G003.html",
 "strength_settings_infill#sparse-infill-smooth-factor",
 "#resolution",

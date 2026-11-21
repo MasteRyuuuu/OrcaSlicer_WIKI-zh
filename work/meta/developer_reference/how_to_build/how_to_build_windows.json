@@ -298,6 +298,11 @@
 "indent": 4,
 "anchor": "clang-cl",
 "en": "clang-cl"
+},
+{
+"indent": 4,
+"anchor": "slow-builds-in-vs-code",
+"en": "Slow Builds in VS Code"
 }
 ]
 ],
@@ -439,6 +444,13 @@
 "raw": "clang-cl",
 "id": "clang-cl",
 "alt": "clang-cl"
+},
+{
+"level": 3,
+"en": "Slow Builds in VS Code",
+"raw": "Slow Builds in VS Code",
+"id": "slow-builds-in-vs-code",
+"alt": "slow-builds-in-vs-code"
 }
 ],
 "src": "developer_reference/how_to_build/how_to_build_windows.md"

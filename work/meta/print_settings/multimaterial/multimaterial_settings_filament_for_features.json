@@ -142,6 +142,28 @@
 {
 "label": "Variable",
 "target": "built_in_placeholders_variables",
+"value": "`brim_filament_id`."
+},
+{
+"label": "Type",
+"target": "option_type#integer-float-percentage",
+"value": "`Integer`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--brim-filament-id=1`."
+}
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
+"label": "Variable",
+"target": "built_in_placeholders_variables",
 "value": "`wipe_tower_filament`."
 },
 {
@@ -168,6 +190,9 @@
 "mixed_nozzle_sizes",
 "mixed_nozzle_sizes",
 "mixed_nozzle_sizes",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"others_settings_brim",
+"others_settings_brim#combine-brims",
 "https://www.youtube.com/watch?v=hcuQw55OzjU"
 ],
 "url": [],
@@ -220,6 +245,13 @@
 "raw": "Bottom Surface",
 "id": "bottom-surface",
 "alt": "bottom-surface"
+},
+{
+"level": 2,
+"en": "Brim",
+"raw": "Brim",
+"id": "brim",
+"alt": "brim"
 },
 {
 "level": 2,

@@ -25,6 +25,11 @@
 "```"
 ],
 [
+"```text",
+"depend_mode = true",
+"```"
+],
+[
 "```bash",
 "CMAKE_CCACHE=ccache ./build_linux.sh -s",
 "```"
@@ -136,6 +141,13 @@
 "raw": "Visual Studio and VS Code",
 "id": "visual-studio-and-vs-code",
 "alt": "visual-studio-and-vs-code"
+},
+{
+"level": 3,
+"en": "Depend Mode",
+"raw": "Depend Mode",
+"id": "depend-mode",
+"alt": "depend-mode"
 },
 {
 "level": 2,

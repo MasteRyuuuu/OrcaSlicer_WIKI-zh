@@ -66,6 +66,28 @@
 "target": "cli_mode#setting-overrides",
 "value": "`--overhang-1-4-speed=20%` (same pattern for the other variables above)."
 }
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
+"label": "Variables",
+"target": "built_in_placeholders_variables",
+"value": "`bridge_speed`, `internal_bridge_speed`, `bridge_volumetric_flow`, `internal_bridge_volumetric_flow`."
+},
+{
+"label": "Type",
+"target": "option_type",
+"value": "`bridge_speed` (Float list), `internal_bridge_speed` (Float or Percentage list), `bridge_volumetric_flow` (Float or Percentage list), `internal_bridge_volumetric_flow` (Float or Percentage list)."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--bridge-speed=1` (`bridge_speed` shown; other variables above follow their own type)."
+}
 ]
 ],
 "toc": [
@@ -102,6 +124,8 @@
 "quality_settings_line_width",
 "speed_settings_other_layers_speed#outer-wall",
 "speed_settings_other_layers_speed#inner-wall",
+"speed_settings_other_layers_speed#volumetric-speeds",
+"material_volumetric_speed_limitation#max-external-volumetric-speed",
 "#slow-down-for-overhang",
 "#slow-down-for-curled-perimeters",
 "#speed"

@@ -11,6 +11,16 @@
 "```"
 ],
 [
+"```json",
+"\"CMAKE_CATCH_DISCOVER_TESTS_DISCOVERY_MODE\": \"PRE_TEST\"",
+"```"
+],
+[
+"```pwsh",
+"cmake -D CMAKE_CATCH_DISCOVER_TESTS_DISCOVERY_MODE=PRE_TEST build-clang",
+"```"
+],
+[
 "```pwsh",
 "build_win.bat -s --run-tests",
 "```"
@@ -279,7 +289,8 @@
 "link": [
 "https://github.com/catchorg/Catch2",
 "https://github.com/catchorg/Catch2/blob/devel/docs/Readme.md",
-"how_to_build_windows#the-build-script"
+"how_to_build_windows#the-build-script",
+"how_to_build_windows#the-preset-file"
 ],
 "url": [],
 "headings": [

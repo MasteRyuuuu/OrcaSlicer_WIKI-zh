@@ -165,17 +165,17 @@ Shifts the wipe that follows an external wall away from the outer surface and on
 
 It applies only to external walls, including the walls around holes. On an outer contour the wipe moves inwards; around a hole it moves outwards, away from the hole and into the surrounding material. Inner walls, infill and supports keep their regular wipe.
 
-The inward wipe runs at the end of the external loop, after the [Wipe on loop]({{L19}}) move if that option is enabled, and without retracting filament, so a short travel to the next wall still will not force a retraction or Z hop.
+The inward wipe runs at the end of the external loop, after the [Wipe on loop]({{L19}}) move if that option is enabled. Like the regular wipe, it runs only when the travel off the wall retracts and never adds a retraction by itself. With [Retract after outer wall]({{L20}}) on, the default, that travel always retracts, so the inward wipe also runs before a short travel to the next wall.
 
 For the option to take effect:
 
-- [Wipe while retracting]({{L20}}) must be enabled for the filament in use, and the length of the move is limited by the [Wipe distance]({{L21}}).
-- An inner wall beside the seam must already be on the plate when the wipe runs, so the region needs more than one wall and a wall order that prints the inner walls first. With [Outer/Inner]({{L22}}) order the inner wall has not been printed yet, so the regular wipe is kept.
+- [Wipe while retracting]({{L21}}) must be enabled for the filament in use, and the length of the move is limited by the [Wipe distance]({{L22}}).
+- An inner wall beside the seam must already be on the plate when the wipe runs, so the region needs more than one wall and a wall order that prints the inner walls first. With [Outer/Inner]({{L23}}) order the inner wall has not been printed yet, so the regular wipe is kept.
 
-Orca keeps the regular wipe path whenever no supported inward path exists: single wall areas, places where the inner wall is locally missing, tight corners, narrow features or a wide [seam gap]({{L23}}). The fallback is silent and only affects the loops concerned. Both the classic and Arachne wall generators are supported, and the real width of each path is used, so automatic [line widths]({{L24}}) and Arachne's variable widths are taken into account.
+Orca keeps the regular wipe path whenever no supported inward path exists: single wall areas, places where the inner wall is locally missing, tight corners, narrow features or a wide [seam gap]({{L24}}). The fallback is silent and only affects the loops concerned. Both the classic and Arachne wall generators are supported, and the real width of each path is used, so automatic [line widths]({{L25}}) and Arachne's variable widths are taken into account.
 
 > [!NOTE]
-> Inward wiping is switched off automatically during the [Pressure Advance]({{L25}}) and [Retraction]({{L26}}) calibrations so that it cannot mask the behavior being measured.
+> Inward wiping is switched off automatically during the [Pressure Advance]({{L26}}) and [Retraction]({{L27}}) calibrations so that it cannot mask the behavior being measured.
 
 #### Wipe inward distance
 
@@ -190,7 +190,30 @@ This option is only shown when *Wipe inward* is enabled.
 {{M9}}
 To minimize the visibility of potential over-extrusion at the start of an external perimeter, the de-retraction move is performed slightly inside the model, next to the start of the external perimeter. That way, any potential over-extrusion is hidden from the outside surface.
 
-This is useful when printing with [Outer/Inner]({{L27}}) or [Inner/Outer/Inner]({{L28}}) wall print order, as in these modes it is more likely that an external perimeter is printed immediately after a de-retraction move, which would cause slight extrusion variance at the start of a seam.
+This is useful when printing with [Outer/Inner]({{L28}}) or [Inner/Outer/Inner]({{L29}}) wall print order, as in these modes it is more likely that an external perimeter is printed immediately after a de-retraction move, which would cause slight extrusion variance at the start of a seam.
+
+### Retract after outer wall
+
+{{M10}}
+
+> [!IMPORTANT]
+> NEW FEATURE: **Retract after outer wall**  
+> Available in: [Nightly builds]({{L30}}) or Releases greater than **2.5.1**.
+
+Always retracts when the nozzle leaves an outer wall, even if the travel is shorter than the [Travel distance threshold]({{L31}}).
+
+Without a retraction, the nozzle leaves the end of the outer wall still under pressure. When the next feature starts right next to the seam, as gap infill often does inside thin walls, the short travel drags the molten end of the wall inward. Layer after layer, this forms a dent along the seam.
+
+The retraction is the same as after a long travel: it uses your [retraction length]({{L32}}), [wipe]({{L33}}) and [Z-hop]({{L34}}) settings, and runs the [inward wipe]({{L35}}) if that option is enabled. With firmware retraction it emits `G10`/`G11`; with a retraction length of 0, only the wipe is added.
+
+Only the travel off the outer wall ignores the threshold, whether or not the wall overhangs, and including the walls around holes. Every other travel keeps it, including the short travel from an inner wall to the outer wall, so the start of the seam is not affected. [Extra perimeters on overhangs]({{L36}}) do not count as an outer wall.
+
+Lowering the Travel distance threshold also removes the dent, but adds retractions everywhere: on the roof and chimney of a 3DBenchy, lowering it from 1 mm to 0.3 mm tripled the retractions, while this option added 3%. On a full 3DBenchy it adds about 1.5–5% more retractions and about 1% more print time.
+
+The option is on by default. To turn it off, enable [Developer mode]({{L37}}).
+
+> [!NOTE]
+> Retract after outer wall is switched off automatically during the [Pressure Advance]({{L38}}) and [Retraction]({{L39}}) calibrations.
 
 ## Tips
 

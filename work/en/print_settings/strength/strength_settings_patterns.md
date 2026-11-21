@@ -52,11 +52,12 @@ The size of each run's G-code file. Patterns made of many short moves give large
 
 ### Multiline
 
-The patterns that support [Fill Multiline]({{L3}}) are also rated with 2 and 3 lines. **Print Time** is rated like the pattern's own, against the other patterns printed with one line, followed by how much faster or slower it is than the same pattern printed with one line on the same model and density.
+The patterns that support [Fill Multiline]({{L3}}) are also rated with 2 and 3 lines. **Print Time** is rated like the pattern's own, against the other patterns printed with one line, followed by how much faster or slower it is than the same pattern printed with one line on the same model and density.  
+The patterns with a [Strategy]({{L4}}) are also rated with the strategies their default does not use: Non-Crossing with 1 line, and Crossing with 2 and 3 lines. All of them are compared with the default single line, which is Crossing.
 
 ## Monotonic
 
-[Rectilinear]({{L4}}) in a uniform direction for a smoother visual surface.
+[Rectilinear]({{L5}}) in a uniform direction for a smoother visual surface.
 
 - **Strength**
     - **Horizontal (X-Y):** Normal {{I2}}
@@ -69,18 +70,18 @@ The patterns that support [Fill Multiline]({{L3}}) are also rated with 2 and 3 l
     - **Slicing Time:** Low {{I7}}
     - **G-code Size:** Extra-Low {{I8}}
 - **Extra:**
-    - **[Multiline]({{L5}}):** N/A
-    - **[Symmetric infill Y axis]({{L6}}):** N/A
-    - **[Smooth Factor]({{L7}}):** N/A
+    - **[Multiline]({{L6}}):** N/A
+    - **[Symmetric infill Y axis]({{L7}}):** N/A
+    - **[Smooth Factor]({{L8}}):** N/A
 - **Applies to:**
-    - **[Solid Infill]({{L8}})**
-    - **[Surface]({{L9}})**
+    - **[Solid Infill]({{L9}})**
+    - **[Surface]({{L10}})**
 
 {{I9}}
 
 ## Monotonic line
 
-[Monotonic]({{L10}}) but avoids overlapping with the perimeter, reducing excess material at joints. May introduce visible seams and increase print time.
+[Monotonic]({{L11}}) but avoids overlapping with the perimeter, reducing excess material at joints. May introduce visible seams and increase print time.
 
 - **Strength**
     - **Horizontal (X-Y):** Normal {{I10}}
@@ -93,18 +94,18 @@ The patterns that support [Fill Multiline]({{L3}}) are also rated with 2 and 3 l
     - **Slicing Time:** Low {{I15}}
     - **G-code Size:** Extra-Low {{I16}}
 - **Extra:**
-    - **[Multiline]({{L11}}):** N/A
-    - **[Symmetric infill Y axis]({{L12}}):** N/A
-    - **[Smooth Factor]({{L13}}):** N/A
+    - **[Multiline]({{L12}}):** N/A
+    - **[Symmetric infill Y axis]({{L13}}):** N/A
+    - **[Smooth Factor]({{L14}}):** N/A
 - **Applies to:**
-    - **[Solid Infill]({{L14}})**
-    - **[Surface]({{L15}})**
+    - **[Solid Infill]({{L15}})**
+    - **[Surface]({{L16}})**
 
 {{I17}}
 
 ## Rectilinear
 
-Parallel lines spaced according to infill density. Each layer is printed perpendicular to the previous, resulting in low vertical bonding. Consider using [Zig Zag]({{L16}}) infill instead.
+Parallel lines spaced according to infill density. Each layer is printed perpendicular to the previous, resulting in low vertical bonding. Consider using [Zig Zag]({{L17}}) infill instead.
 
 - **Strength**
     - **Horizontal (X-Y):** Normal-Low {{I18}}
@@ -117,18 +118,18 @@ Parallel lines spaced according to infill density. Each layer is printed perpend
     - **Slicing Time:** Normal-Low {{I23}}
     - **G-code Size:** Extra-Low {{I24}}
 - **Extra:**
-    - **[Multiline]({{L17}}):** [Classic]({{L18}})
+    - **[Multiline]({{L18}}):** [Classic]({{L19}})
         - **2 lines:** Print Time Normal-Low {{I25}} (4% Faster over single line)
         - **3 lines:** Print Time Normal-Low {{I26}} (6% Faster over single line)
-    - **[Symmetric infill Y axis]({{L19}}):** No
-    - **[Smooth Factor]({{L20}}):** No
+    - **[Symmetric infill Y axis]({{L20}}):** No
+    - **[Smooth Factor]({{L21}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L21}})**
-    - **[Solid Infill]({{L22}})**
-    - **[Surface]({{L23}})**
-    - **[Ironing]({{L24}})**
-    - **[Support Base]({{L25}})**
-    - **[Support Interface]({{L26}})**
+    - **[Sparse Infill]({{L22}})**
+    - **[Solid Infill]({{L23}})**
+    - **[Surface]({{L24}})**
+    - **[Ironing]({{L25}})**
+    - **[Support Base]({{L26}})**
+    - **[Support Interface]({{L27}})**
 
 {{I27}}
 
@@ -148,21 +149,21 @@ Recommended with layer anchoring to improve non-perpendicular strength.
     - **Slicing Time:** Normal-Low {{I33}}
     - **G-code Size:** Extra-Low {{I34}}
 - **Extra:**
-    - **[Multiline]({{L27}}):** [Classic]({{L28}})
+    - **[Multiline]({{L28}}):** [Classic]({{L29}})
         - **2 lines:** Print Time Normal-Low {{I35}} (4% Faster over single line)
         - **3 lines:** Print Time Normal-Low {{I36}} (6% Faster over single line)
-    - **[Symmetric infill Y axis]({{L29}}):** No
-    - **[Smooth Factor]({{L30}}):** No
+    - **[Symmetric infill Y axis]({{L30}}):** No
+    - **[Smooth Factor]({{L31}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L31}})**
-    - **[Solid Infill]({{L32}})**
-    - **[Surface]({{L33}})**
+    - **[Sparse Infill]({{L32}})**
+    - **[Solid Infill]({{L33}})**
+    - **[Surface]({{L34}})**
 
 {{I37}}
 
 ## Zig Zag
 
-Similar to [rectilinear]({{L34}}), with a consistent pattern between layers.
+Similar to [rectilinear]({{L35}}), with a consistent pattern between layers.
 
 - **Strength**
     - **Horizontal (X-Y):** Normal-Low {{I38}}
@@ -175,18 +176,18 @@ Similar to [rectilinear]({{L34}}), with a consistent pattern between layers.
     - **Slicing Time:** Normal-Low {{I43}}
     - **G-code Size:** Extra-Low {{I44}}
 - **Extra:**
-    - **[Multiline]({{L35}}):** No
-    - **[Symmetric infill Y axis]({{L36}}):** Yes
-    - **[Smooth Factor]({{L37}}):** No
+    - **[Multiline]({{L36}}):** No
+    - **[Symmetric infill Y axis]({{L37}}):** Yes
+    - **[Smooth Factor]({{L38}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L38}})**
+    - **[Sparse Infill]({{L39}})**
 
 {{I45}}
 
 ## Cross Zag
 
 {{M1}}
-Similar to [Zig Zag]({{L39}}), but each layer is shifted by the **Infill shift step** parameter.
+Similar to [Zig Zag]({{L40}}), but each layer is shifted by the **Infill shift step** parameter.
 
 - **Strength**
     - **Horizontal (X-Y):** Normal {{I46}}
@@ -199,26 +200,26 @@ Similar to [Zig Zag]({{L39}}), but each layer is shifted by the **Infill shift s
     - **Slicing Time:** Normal-Low {{I51}}
     - **G-code Size:** Extra-Low {{I52}}
 - **Extra:**
-    - **[Multiline]({{L40}}):** No
-    - **[Symmetric infill Y axis]({{L41}}):** Yes
-    - **[Smooth Factor]({{L42}}):** No
+    - **[Multiline]({{L41}}):** No
+    - **[Symmetric infill Y axis]({{L42}}):** Yes
+    - **[Smooth Factor]({{L43}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L43}})**
+    - **[Sparse Infill]({{L44}})**
 
 {{I53}}
 
 ## Locked Zag
 
 {{M2}}
-Version of [Zig Zag]({{L44}}) that adds extra skin.
+Version of [Zig Zag]({{L45}}) that adds extra skin.
 When using this fill, you can individually modify the density of the skeleton and skin, as well as the size of the skin and how much interconnection there is between the skin and the skeleton (a lock depth of 50% of the skin depth is recommended).  
 **Skin line width** and **Skeleton line width** set the line width of the skin and skeleton paths. If expressed as a %, they are computed over the nozzle diameter.  
-The **Infill shift step** of [Cross Zag]({{L45}}) also applies to Locked Zag, but it only shifts the skin. The skeleton is not shifted.
+The **Infill shift step** of [Cross Zag]({{L46}}) also applies to Locked Zag, but it only shifts the skin. The skeleton is not shifted.
 
 - **Strength**
     - **Horizontal (X-Y):** Normal-Low {{I54}}
     - **Vertical (Z):** Normal-Low {{I55}}
-- **Density Calculation:** Similar to [Zig Zag]({{L46}}).
+- **Density Calculation:** Similar to [Zig Zag]({{L47}}).
 Skeleton density * (Infill area - Skin area + Lock depth area) + (Skin density * Skin area).
     - **Material Usage:** Ultra-High {{I56}}
     - **Print Time:** Extra-High {{I57}}
@@ -227,17 +228,17 @@ Skeleton density * (Infill area - Skin area + Lock depth area) + (Skin density *
     - **Slicing Time:** Normal {{I59}}
     - **G-code Size:** Normal-High {{I60}}
 - **Extra:**
-    - **[Multiline]({{L47}}):** No
-    - **[Symmetric infill Y axis]({{L48}}):** Yes
-    - **[Smooth Factor]({{L49}}):** No
+    - **[Multiline]({{L48}}):** No
+    - **[Symmetric infill Y axis]({{L49}}):** Yes
+    - **[Smooth Factor]({{L50}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L50}})**
+    - **[Sparse Infill]({{L51}})**
 
 {{I61}}
 
 ## Line
 
-Similar to [rectilinear]({{L51}}), but each line is slightly rotated to improve print speed.
+Similar to [rectilinear]({{L52}}), but each line is slightly rotated to improve print speed.
 
 - **Strength**
     - **Horizontal (X-Y):** Low {{I62}}
@@ -250,11 +251,11 @@ Similar to [rectilinear]({{L51}}), but each line is slightly rotated to improve 
     - **Slicing Time:** Normal-Low {{I67}}
     - **G-code Size:** Extra-Low {{I68}}
 - **Extra:**
-    - **[Multiline]({{L52}}):** No
-    - **[Symmetric infill Y axis]({{L53}}):** No
-    - **[Smooth Factor]({{L54}}):** No
+    - **[Multiline]({{L53}}):** No
+    - **[Symmetric infill Y axis]({{L54}}):** No
+    - **[Smooth Factor]({{L55}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L55}})**
+    - **[Sparse Infill]({{L56}})**
 
 {{I69}}
 
@@ -269,170 +270,191 @@ Two sets of perpendicular lines on every layer, forming a grid. Overlapping poin
     - **Material Usage:** Normal {{I72}}
     - **Print Time:** Normal-Low {{I73}}
         - **Material/Time (Higher better):** Normal-High {{I74}}
-        - **Layer time Variability:** Unnoticeable
+        - **Layer time Variability:** None
     - **Slicing Time:** Normal-Low {{I75}}
     - **G-code Size:** Extra-Low {{I76}}
 - **Extra:**
-    - **[Multiline]({{L56}}):** [Non-Crossing]({{L57}})
-        - **2 lines:** Print Time High {{I77}} (78% Slower over single line)
-        - **3 lines:** Print Time Normal-High {{I78}} (57% Slower over single line)
-    - **[Symmetric infill Y axis]({{L58}}):** No
-    - **[Smooth Factor]({{L59}}):** [Multiline]({{L60}}) only
+    - **[Multiline]({{L57}}):** [Crossing]({{L58}}) or [Non-Crossing]({{L59}}), by [Strategy]({{L60}})
+        - **Crossing 2 lines:** Print Time Normal-Low {{I77}} (2% Slower over single Crossing line)
+        - **Crossing 3 lines:** Print Time Normal-Low {{I78}} (Same as single Crossing line)
+        - **Non-Crossing 1 line:** Print Time High {{I79}} (119% Slower over single Crossing line)
+        - **Non-Crossing 2 lines:** Print Time High {{I80}} (78% Slower over single Crossing line)
+        - **Non-Crossing 3 lines:** Print Time Normal-High {{I81}} (57% Slower over single Crossing line)
+    - **[Symmetric infill Y axis]({{L61}}):** No
+    - **[Smooth Factor]({{L62}}):** [Non-Crossing]({{L63}}) only
 - **Applies to:**
-    - **[Sparse Infill]({{L61}})**
-    - **[Support Interface]({{L62}})**
+    - **[Sparse Infill]({{L64}})**
+    - **[Support Interface]({{L65}})**
 
-{{I79}}
+{{I82}}
 
 ## Triangles
 
 Triangle-based grid, offering strong X-Y strength but with triple overlaps at intersections.
 
 - **Strength**
-    - **Horizontal (X-Y):** High {{I80}}
-    - **Vertical (Z):** Normal {{I81}}
+    - **Horizontal (X-Y):** High {{I83}}
+    - **Vertical (Z):** Normal {{I84}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I82}}
-    - **Print Time:** Normal-Low {{I83}}
-        - **Material/Time (Higher better):** Normal-High {{I84}}
+    - **Material Usage:** Normal {{I85}}
+    - **Print Time:** Normal-Low {{I86}}
+        - **Material/Time (Higher better):** Normal-High {{I87}}
         - **Layer time Variability:** None
-    - **Slicing Time:** Normal-Low {{I85}}
-    - **G-code Size:** Extra-Low {{I86}}
+    - **Slicing Time:** Normal-Low {{I88}}
+    - **G-code Size:** Extra-Low {{I89}}
 - **Extra:**
-    - **[Multiline]({{L63}}):** [Non-Crossing]({{L64}})
-        - **2 lines:** Print Time Normal {{I87}} (32% Slower over single line)
-        - **3 lines:** Print Time Normal-Low {{I88}} (21% Slower over single line)
-    - **[Symmetric infill Y axis]({{L65}}):** No
-    - **[Smooth Factor]({{L66}}):** [Multiline]({{L67}}) only
+    - **[Multiline]({{L66}}):** [Crossing]({{L67}}) or [Non-Crossing]({{L68}}), by [Strategy]({{L69}})
+        - **Crossing 2 lines:** Print Time Normal-Low {{I90}} (Same as single Crossing line)
+        - **Crossing 3 lines:** Print Time Normal-Low {{I91}} (1% Faster over single Crossing line)
+        - **Non-Crossing 1 line:** Print Time Normal-High {{I92}} (55% Slower over single Crossing line)
+        - **Non-Crossing 2 lines:** Print Time Normal {{I93}} (32% Slower over single Crossing line)
+        - **Non-Crossing 3 lines:** Print Time Normal-Low {{I94}} (21% Slower over single Crossing line)
+    - **[Symmetric infill Y axis]({{L70}}):** No
+    - **[Smooth Factor]({{L71}}):** [Non-Crossing]({{L72}}) only
 - **Applies to:**
-    - **[Sparse Infill]({{L68}})**
+    - **[Sparse Infill]({{L73}})**
 
-{{I89}}
+{{I95}}
 
 ## Tri-hexagon
 
-Similar to the [triangles]({{L69}}) pattern but offset to prevent triple overlaps at intersections. This design combines triangles and hexagons, providing excellent X-Y strength.
+Similar to the [triangles]({{L74}}) pattern but offset to prevent triple overlaps at intersections. This design combines triangles and hexagons, providing excellent X-Y strength.
 
 - **Strength**
-    - **Horizontal (X-Y):** High {{I90}}
-    - **Vertical (Z):** Normal-High {{I91}}
+    - **Horizontal (X-Y):** High {{I96}}
+    - **Vertical (Z):** Normal-High {{I97}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I92}}
-    - **Print Time:** Low {{I93}}
-        - **Material/Time (Higher better):** Normal-High {{I94}}
+    - **Material Usage:** Normal {{I98}}
+    - **Print Time:** Low {{I99}}
+        - **Material/Time (Higher better):** Normal-High {{I100}}
         - **Layer time Variability:** None
-    - **Slicing Time:** Normal-Low {{I95}}
-    - **G-code Size:** Extra-Low {{I96}}
+    - **Slicing Time:** Normal-Low {{I101}}
+    - **G-code Size:** Extra-Low {{I102}}
 - **Extra:**
-    - **[Multiline]({{L70}}):** [Non-Crossing]({{L71}})
-        - **2 lines:** Print Time High {{I97}} (87% Slower over single line)
-        - **3 lines:** Print Time Normal-High {{I98}} (61% Slower over single line)
-    - **[Symmetric infill Y axis]({{L72}}):** No
-    - **[Smooth Factor]({{L73}}):** [Multiline]({{L74}}) only
+    - **[Multiline]({{L75}}):** [Crossing]({{L76}}) or [Non-Crossing]({{L77}}), by [Strategy]({{L78}})
+        - **Crossing 2 lines:** Print Time Normal-Low {{I103}} (2% Slower over single Crossing line)
+        - **Crossing 3 lines:** Print Time Low {{I104}} (2% Faster over single Crossing line)
+        - **Non-Crossing 1 line:** Print Time High {{I105}} (131% Slower over single Crossing line)
+        - **Non-Crossing 2 lines:** Print Time High {{I106}} (87% Slower over single Crossing line)
+        - **Non-Crossing 3 lines:** Print Time Normal-High {{I107}} (61% Slower over single Crossing line)
+    - **[Symmetric infill Y axis]({{L79}}):** No
+    - **[Smooth Factor]({{L80}}):** [Non-Crossing]({{L81}}) only
 - **Applies to:**
-    - **[Sparse Infill]({{L75}})**
+    - **[Sparse Infill]({{L82}})**
 
-{{I99}}
+{{I108}}
 
 ## Cubic
 
 3D cube pattern with corners facing down, distributing force in all directions. Triangles in the horizontal plane provide good X-Y strength.
 
 - **Strength**
-    - **Horizontal (X-Y):** High {{I100}}
-    - **Vertical (Z):** High {{I101}}
+    - **Horizontal (X-Y):** High {{I109}}
+    - **Vertical (Z):** High {{I110}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I102}}
-    - **Print Time:** Normal-Low {{I103}}
-        - **Material/Time (Higher better):** Normal-High {{I104}}
+    - **Material Usage:** Normal {{I111}}
+    - **Print Time:** Normal-Low {{I112}}
+        - **Material/Time (Higher better):** Normal-High {{I113}}
         - **Layer time Variability:** Unnoticeable
-    - **Slicing Time:** Normal-Low {{I105}}
-    - **G-code Size:** Extra-Low {{I106}}
+    - **Slicing Time:** Normal-Low {{I114}}
+    - **G-code Size:** Extra-Low {{I115}}
 - **Extra:**
-    - **[Multiline]({{L76}}):** [Non-Crossing]({{L77}})
-        - **2 lines:** Print Time Normal-High {{I107}} (68% Slower over single line)
-        - **3 lines:** Print Time Normal-High {{I108}} (51% Slower over single line)
-    - **[Symmetric infill Y axis]({{L78}}):** No
-    - **[Smooth Factor]({{L79}}):** [Multiline]({{L80}}) only
+    - **[Multiline]({{L83}}):** [Crossing]({{L84}}) or [Non-Crossing]({{L85}}), by [Strategy]({{L86}})
+        - **Crossing 2 lines:** Print Time Normal-Low {{I116}} (Same as single Crossing line)
+        - **Crossing 3 lines:** Print Time Low {{I117}} (2% Faster over single Crossing line)
+        - **Non-Crossing 1 line:** Print Time High {{I118}} (107% Slower over single Crossing line)
+        - **Non-Crossing 2 lines:** Print Time Normal-High {{I119}} (69% Slower over single Crossing line)
+        - **Non-Crossing 3 lines:** Print Time Normal-High {{I120}} (51% Slower over single Crossing line)
+    - **[Symmetric infill Y axis]({{L87}}):** No
+    - **[Smooth Factor]({{L88}}):** [Non-Crossing]({{L89}}) only
 - **Applies to:**
-    - **[Sparse Infill]({{L81}})**
+    - **[Sparse Infill]({{L90}})**
 
-{{I109}}
+{{I121}}
 
 ## Adaptive Cubic
 
-[Cubic]({{L82}}) pattern with adaptive density: denser near walls, sparser in the center. Saves material and time while maintaining strength, ideal for large prints.
+[Cubic]({{L91}}) pattern with adaptive density: denser near walls, sparser in the center. Saves material and time while maintaining strength, ideal for large prints.
 
 - **Strength**
-    - **Horizontal (X-Y):** Normal-High {{I110}}
-    - **Vertical (Z):** Normal-High {{I111}}
-- **Density Calculation:** Same as [Cubic]({{L83}}) but reduced in the center
-    - **Material Usage:** Low {{I112}}
-    - **Print Time:** Low {{I113}}
-        - **Material/Time (Higher better):** Normal-Low {{I114}}
+    - **Horizontal (X-Y):** Normal-High {{I122}}
+    - **Vertical (Z):** Normal-High {{I123}}
+- **Density Calculation:** Same as [Cubic]({{L92}}) but reduced in the center
+    - **Material Usage:** Low {{I124}}
+    - **Print Time:** Low {{I125}}
+        - **Material/Time (Higher better):** Normal-Low {{I126}}
         - **Layer time Variability:** Possibly Noticeable
-    - **Slicing Time:** Normal {{I115}}
-    - **G-code Size:** Extra-Low {{I116}}
+    - **Slicing Time:** Normal {{I127}}
+    - **G-code Size:** Extra-Low {{I128}}
 - **Extra:**
-    - **[Multiline]({{L84}}):** [Non-Crossing]({{L85}})
-        - **2 lines:** Print Time Normal-Low {{I117}} (50% Slower over single line)
-        - **3 lines:** Print Time Normal-Low {{I118}} (46% Slower over single line)
-    - **[Symmetric infill Y axis]({{L86}}):** No
-    - **[Smooth Factor]({{L87}}):** No
+    - **[Multiline]({{L93}}):** [Crossing]({{L94}}) or [Non-Crossing]({{L95}}), by [Strategy]({{L96}})
+        - **Crossing 2 lines:** Print Time Low {{I129}} (8% Slower over single Crossing line)
+        - **Crossing 3 lines:** Print Time Low {{I130}} (7% Slower over single Crossing line)
+        - **Non-Crossing 1 line:** Print Time Normal-Low {{I131}} (51% Slower over single Crossing line)
+        - **Non-Crossing 2 lines:** Print Time Normal-Low {{I132}} (50% Slower over single Crossing line)
+        - **Non-Crossing 3 lines:** Print Time Normal-Low {{I133}} (46% Slower over single Crossing line)
+    - **[Symmetric infill Y axis]({{L97}}):** No
+    - **[Smooth Factor]({{L98}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L88}})**
+    - **[Sparse Infill]({{L99}})**
 
-{{I119}}
+{{I134}}
 
 ## Quarter Cubic
 
-[Cubic]({{L89}}) pattern with extra internal divisions, improving X-Y strength.
+[Cubic]({{L100}}) pattern with extra internal divisions, improving X-Y strength.
 
 - **Strength**
-    - **Horizontal (X-Y):** High {{I120}}
-    - **Vertical (Z):** High {{I121}}
+    - **Horizontal (X-Y):** High {{I135}}
+    - **Vertical (Z):** High {{I136}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I122}}
-    - **Print Time:** Normal-Low {{I123}}
-        - **Material/Time (Higher better):** Normal-High {{I124}}
+    - **Material Usage:** Normal {{I137}}
+    - **Print Time:** Normal-Low {{I138}}
+        - **Material/Time (Higher better):** Normal-High {{I139}}
         - **Layer time Variability:** Unnoticeable
-    - **Slicing Time:** Normal {{I125}}
-    - **G-code Size:** Extra-Low {{I126}}
+    - **Slicing Time:** Normal {{I140}}
+    - **G-code Size:** Extra-Low {{I141}}
 - **Extra:**
-    - **[Multiline]({{L90}}):** [Non-Crossing]({{L91}})
-        - **2 lines:** Print Time Normal-High {{I127}} (65% Slower over single line)
-        - **3 lines:** Print Time Normal {{I128}} (45% Slower over single line)
-    - **[Symmetric infill Y axis]({{L92}}):** No
-    - **[Smooth Factor]({{L93}}):** [Multiline]({{L94}}) only
+    - **[Multiline]({{L101}}):** [Crossing]({{L102}}) or [Non-Crossing]({{L103}}), by [Strategy]({{L104}})
+        - **Crossing 2 lines:** Print Time Normal-Low {{I142}} (2% Slower over single Crossing line)
+        - **Crossing 3 lines:** Print Time Normal-Low {{I143}} (2% Faster over single Crossing line)
+        - **Non-Crossing 1 line:** Print Time High {{I144}} (102% Slower over single Crossing line)
+        - **Non-Crossing 2 lines:** Print Time Normal-High {{I145}} (65% Slower over single Crossing line)
+        - **Non-Crossing 3 lines:** Print Time Normal {{I146}} (45% Slower over single Crossing line)
+    - **[Symmetric infill Y axis]({{L105}}):** No
+    - **[Smooth Factor]({{L106}}):** [Non-Crossing]({{L107}}) only
 - **Applies to:**
-    - **[Sparse Infill]({{L95}})**
+    - **[Sparse Infill]({{L108}})**
 
-{{I129}}
+{{I147}}
 
 ## Support Cubic
 
-Support Cubic is a variation of the [Cubic]({{L96}}) infill pattern that is specifically designed to support top layers. It uses more material than Lightning infill but provides better strength. Nevertheless, it is still a low-density infill pattern.
+Support Cubic is a variation of the [Cubic]({{L109}}) infill pattern that is specifically designed to support top layers. It uses more material than Lightning infill but provides better strength. Nevertheless, it is still a low-density infill pattern.
 
 - **Strength**
-    - **Horizontal (X-Y):** Low {{I130}}
-    - **Vertical (Z):** Low {{I131}}
+    - **Horizontal (X-Y):** Low {{I148}}
+    - **Vertical (Z):** Low {{I149}}
 - **Density Calculation:** % of layer before top shell layers
-    - **Material Usage:** Low {{I132}}
-    - **Print Time:** Low {{I133}}
-        - **Material/Time (Higher better):** Normal-Low {{I134}}
+    - **Material Usage:** Low {{I150}}
+    - **Print Time:** Low {{I151}}
+        - **Material/Time (Higher better):** Normal-Low {{I152}}
         - **Layer time Variability:** Likely Noticeable
-    - **Slicing Time:** Normal-Low {{I135}}
-    - **G-code Size:** Extra-Low {{I136}}
+    - **Slicing Time:** Normal-Low {{I153}}
+    - **G-code Size:** Extra-Low {{I154}}
 - **Extra:**
-    - **[Multiline]({{L97}}):** [Non-Crossing]({{L98}})
-        - **2 lines:** Print Time Low {{I137}} (55% Slower over single line)
-        - **3 lines:** Print Time Low {{I138}} (71% Slower over single line)
-    - **[Symmetric infill Y axis]({{L99}}):** No
-    - **[Smooth Factor]({{L100}}):** No
+    - **[Multiline]({{L110}}):** [Crossing]({{L111}}) or [Non-Crossing]({{L112}}), by [Strategy]({{L113}})
+        - **Crossing 2 lines:** Print Time Low {{I155}} (23% Slower over single Crossing line)
+        - **Crossing 3 lines:** Print Time Low {{I156}} (35% Slower over single Crossing line)
+        - **Non-Crossing 1 line:** Print Time Low {{I157}} (34% Slower over single Crossing line)
+        - **Non-Crossing 2 lines:** Print Time Low {{I158}} (55% Slower over single Crossing line)
+        - **Non-Crossing 3 lines:** Print Time Low {{I159}} (71% Slower over single Crossing line)
+    - **[Symmetric infill Y axis]({{L114}}):** No
+    - **[Smooth Factor]({{L115}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L101}})**
+    - **[Sparse Infill]({{L116}})**
 
-{{I139}}
+{{I160}}
 
 ## Lightning
 
@@ -441,7 +463,7 @@ Ultra-fast, ultra-low material infill. Designed for speed and efficiency, ideal 
 
 ### Overhang Angle
 
-Similar to the [overhang]({{L102}}) angle used for support generation, but specifically for Lightning infill.  
+Similar to the [overhang]({{L117}}) angle used for support generation, but specifically for Lightning infill.  
 It determines how far the infill can extend from walls before needing support.
 
 ### Prune Angle
@@ -455,57 +477,57 @@ Limits how far junctions in the Lightning infill can be moved to straighten line
 Using a low value will result in a low lateral distortion between layers, but may cause more pruning.  
 A higher value will allow for more straightening, improving strength but increasing lateral distortion.
 
-{{I140}}  
-{{I141}}  
-{{I142}}
+{{I161}}  
+{{I162}}  
+{{I163}}
 
 - **Strength**
-    - **Horizontal (X-Y):** Low {{I143}}
-    - **Vertical (Z):** Low {{I144}}
+    - **Horizontal (X-Y):** Low {{I164}}
+    - **Vertical (Z):** Low {{I165}}
 - **Density Calculation:** % of layer before top shell layers
-    - **Material Usage:** Ultra-Low {{I145}}
-    - **Print Time:** Extra-Low {{I146}}
-        - **Material/Time (Higher better):** Extra-Low {{I147}}
+    - **Material Usage:** Ultra-Low {{I166}}
+    - **Print Time:** Extra-Low {{I167}}
+        - **Material/Time (Higher better):** Extra-Low {{I168}}
         - **Layer time Variability:** Likely Noticeable
-    - **Slicing Time:** Normal {{I148}}
-    - **G-code Size:** Extra-Low {{I149}}
+    - **Slicing Time:** Normal {{I169}}
+    - **G-code Size:** Extra-Low {{I170}}
 - **Extra:**
-    - **[Multiline]({{L103}}):** [Classic]({{L104}})
-        - **2 lines:** Print Time Extra-Low {{I150}} (21% Faster over single line)
-        - **3 lines:** Print Time Extra-Low {{I151}} (25% Faster over single line)
-    - **[Symmetric infill Y axis]({{L105}}):** No
-    - **[Smooth Factor]({{L106}}):** Yes
+    - **[Multiline]({{L118}}):** [Classic]({{L119}})
+        - **2 lines:** Print Time Extra-Low {{I171}} (21% Faster over single line)
+        - **3 lines:** Print Time Extra-Low {{I172}} (25% Faster over single line)
+    - **[Symmetric infill Y axis]({{L120}}):** No
+    - **[Smooth Factor]({{L121}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L107}})**
-    - **[Support Base]({{L108}})**
+    - **[Sparse Infill]({{L122}})**
+    - **[Support Base]({{L123}})**
 
-{{I152}}
+{{I173}}
 
 ## Honeycomb
 
 Hexagonal pattern balancing strength and material use. Double walls in each hexagon increase material consumption.
 
 - **Strength**
-    - **Horizontal (X-Y):** High {{I153}}
-    - **Vertical (Z):** High {{I154}}
+    - **Horizontal (X-Y):** High {{I174}}
+    - **Vertical (Z):** High {{I175}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal-High {{I155}}
-    - **Print Time:** Ultra-High {{I156}}
-        - **Material/Time (Higher better):** Low {{I157}}
+    - **Material Usage:** Normal-High {{I176}}
+    - **Print Time:** Ultra-High {{I177}}
+        - **Material/Time (Higher better):** Low {{I178}}
         - **Layer time Variability:** None
-    - **Slicing Time:** Normal-High {{I158}}
-    - **G-code Size:** Extra-High {{I159}}
+    - **Slicing Time:** Normal-High {{I179}}
+    - **G-code Size:** Extra-High {{I180}}
 - **Extra:**
-    - **[Multiline]({{L109}}):** [Classic]({{L110}})
-        - **2 lines:** Print Time Extra-High {{I160}} (19% Faster over single line)
-        - **3 lines:** Print Time High {{I161}} (30% Faster over single line)
-    - **[Symmetric infill Y axis]({{L111}}):** No
-    - **[Smooth Factor]({{L112}}):** Yes
+    - **[Multiline]({{L124}}):** [Classic]({{L125}})
+        - **2 lines:** Print Time Extra-High {{I181}} (19% Faster over single line)
+        - **3 lines:** Print Time High {{I182}} (30% Faster over single line)
+    - **[Symmetric infill Y axis]({{L126}}):** No
+    - **[Smooth Factor]({{L127}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L113}})**
-    - **[Support Base]({{L114}})**
+    - **[Sparse Infill]({{L128}})**
+    - **[Support Base]({{L129}})**
 
-{{I162}}
+{{I183}}
 
 ## 3D Honeycomb
 
@@ -522,7 +544,7 @@ Whenever the pattern changes its print direction, extra lines are bridged across
 - **Disabled (default):** the squares are left open.
 - **Enabled:** the squares are covered.
 
-The option is only shown when the [Sparse infill pattern]({{L115}}) is **3D Honeycomb** and the [Sparse infill density]({{L116}}) is above 0%.
+The option is only shown when the [Sparse infill pattern]({{L130}}) is **3D Honeycomb** and the [Sparse infill density]({{L131}}) is above 0%.
 
 Useful for:
 
@@ -534,59 +556,59 @@ Useful for:
 
 Behavior with other settings:
 
-- **[Fill Multiline]({{L117}}):** the cover is not multiplied by the number of lines. It is printed as a single zigzag pass, built up over as many layers as there are lines and changing direction on every layer.
-- **Density:** the squares get smaller as the density increases (and larger with more [Fill Multiline]({{L118}}) lines). When a square is too small to fit a cover line, none is generated, so the option has no effect at high densities.
+- **[Fill Multiline]({{L132}}):** the cover is not multiplied by the number of lines. It is printed as a single zigzag pass, built up over as many layers as there are lines and changing direction on every layer.
+- **Density:** the squares get smaller as the density increases (and larger with more [Fill Multiline]({{L133}}) lines). When a square is too small to fit a cover line, none is generated, so the option has no effect at high densities.
 - **Line spacing:** the cover lines are intentionally closer together than the line width, so the squares close without gaps.
 
 > [!NOTE]
 > The covers are bridges, and small pinholes can remain in them. Test your print if it must be airtight or watertight.
 
 - **Strength**
-    - **Horizontal (X-Y):** Normal-High {{I163}}
-    - **Vertical (Z):** Normal-High {{I164}}
+    - **Horizontal (X-Y):** Normal-High {{I184}}
+    - **Vertical (Z):** Normal-High {{I185}}
 - **Density Calculation:** Unknown
-    - **Material Usage:** Normal-Low {{I165}}
-    - **Print Time:** Ultra-High {{I166}}
-        - **Material/Time (Higher better):** Low {{I167}}
+    - **Material Usage:** Normal-Low {{I186}}
+    - **Print Time:** Ultra-High {{I187}}
+        - **Material/Time (Higher better):** Low {{I188}}
         - **Layer time Variability:** Unnoticeable
-    - **Slicing Time:** Normal-High {{I168}}
-    - **G-code Size:** Ultra-High {{I169}}
+    - **Slicing Time:** Normal-High {{I189}}
+    - **G-code Size:** Ultra-High {{I190}}
 - **Extra:**
-    - **[Multiline]({{L119}}):** [Non-Crossing]({{L120}})
-        - **2 lines:** Print Time High {{I170}} (20% Faster over single line)
-        - **3 lines:** Print Time High {{I171}} (30% Faster over single line)
-    - **[Symmetric infill Y axis]({{L121}}):** No
-    - **[Smooth Factor]({{L122}}):** Yes
+    - **[Multiline]({{L134}}):** [Non-Crossing]({{L135}})
+        - **2 lines:** Print Time High {{I191}} (20% Faster over single line)
+        - **3 lines:** Print Time High {{I192}} (30% Faster over single line)
+    - **[Symmetric infill Y axis]({{L136}}):** No
+    - **[Smooth Factor]({{L137}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L123}})**
+    - **[Sparse Infill]({{L138}})**
 
-{{I172}}
+{{I193}}
 
 ## Lateral Honeycomb
 
 {{M5}}
-Vertical honeycomb pattern with acceptable torsional stiffness, developed for low-density structures like wings. An improvement over [Lateral Lattice]({{L124}}), it offers the same performance at lower densities. This infill includes an **Infill overhang angle** parameter to improve the contact between layers and reduce the risk of delamination.
+Vertical honeycomb pattern with acceptable torsional stiffness, developed for low-density structures like wings. An improvement over [Lateral Lattice]({{L139}}), it offers the same performance at lower densities. This infill includes an **Infill overhang angle** parameter to improve the contact between layers and reduce the risk of delamination.
 
 - **Strength**
-    - **Horizontal (X-Y):** Normal-Low {{I173}}
-    - **Vertical (Z):** Normal-Low {{I174}}
+    - **Horizontal (X-Y):** Normal-Low {{I194}}
+    - **Vertical (Z):** Normal-Low {{I195}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I175}}
-    - **Print Time:** Normal-Low {{I176}}
-        - **Material/Time (Higher better):** Normal-High {{I177}}
+    - **Material Usage:** Normal {{I196}}
+    - **Print Time:** Normal-Low {{I197}}
+        - **Material/Time (Higher better):** Normal-High {{I198}}
         - **Layer time Variability:** Possibly Noticeable
-    - **Slicing Time:** Normal-Low {{I178}}
-    - **G-code Size:** Extra-Low {{I179}}
+    - **Slicing Time:** Normal-Low {{I199}}
+    - **G-code Size:** Extra-Low {{I200}}
 - **Extra:**
-    - **[Multiline]({{L125}}):** [Classic]({{L126}})
-        - **2 lines:** Print Time Low {{I180}} (7% Faster over single line)
-        - **3 lines:** Print Time Low {{I181}} (10% Faster over single line)
-    - **[Symmetric infill Y axis]({{L127}}):** No
-    - **[Smooth Factor]({{L128}}):** No
+    - **[Multiline]({{L140}}):** [Classic]({{L141}})
+        - **2 lines:** Print Time Low {{I201}} (7% Faster over single line)
+        - **3 lines:** Print Time Low {{I202}} (10% Faster over single line)
+    - **[Symmetric infill Y axis]({{L142}}):** No
+    - **[Smooth Factor]({{L143}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L129}})**
+    - **[Sparse Infill]({{L144}})**
 
-{{I182}}
+{{I203}}
 
 ## Lateral Lattice
 
@@ -594,112 +616,112 @@ Vertical honeycomb pattern with acceptable torsional stiffness, developed for lo
 Low-strength pattern with good flexibility. You can adjust **Angle 1** and **Angle 2** to optimize the infill for your specific model. Each angle sets the tilt in the Z direction of one of the two sets of lattice elements. 0° is vertical.
 
 - **Strength**
-    - **Horizontal (X-Y):** Normal-Low {{I183}}
-    - **Vertical (Z):** Low {{I184}}
+    - **Horizontal (X-Y):** Normal-Low {{I204}}
+    - **Vertical (Z):** Low {{I205}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I185}}
-    - **Print Time:** Normal-Low {{I186}}
-        - **Material/Time (Higher better):** Normal-High {{I187}}
+    - **Material Usage:** Normal {{I206}}
+    - **Print Time:** Normal-Low {{I207}}
+        - **Material/Time (Higher better):** Normal-High {{I208}}
         - **Layer time Variability:** Unnoticeable
-    - **Slicing Time:** Normal-Low {{I188}}
-    - **G-code Size:** Extra-Low {{I189}}
+    - **Slicing Time:** Normal-Low {{I209}}
+    - **G-code Size:** Extra-Low {{I210}}
 - **Extra:**
-    - **[Multiline]({{L130}}):** [Classic]({{L131}})
-        - **2 lines:** Print Time Low {{I190}} (8% Faster over single line)
-        - **3 lines:** Print Time Low {{I191}} (10% Faster over single line)
-    - **[Symmetric infill Y axis]({{L132}}):** No
-    - **[Smooth Factor]({{L133}}):** No
+    - **[Multiline]({{L145}}):** [Classic]({{L146}})
+        - **2 lines:** Print Time Low {{I211}} (8% Faster over single line)
+        - **3 lines:** Print Time Low {{I212}} (10% Faster over single line)
+    - **[Symmetric infill Y axis]({{L147}}):** No
+    - **[Smooth Factor]({{L148}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L134}})**
+    - **[Sparse Infill]({{L149}})**
 
-{{I192}}
+{{I213}}
 
 ## Cross Hatch
 
-Similar to [Gyroid]({{L135}}) but with linear patterns, creating weak points at internal corners.
-Easier to slice but consider using [TPMS-D]({{L136}}) or [Gyroid]({{L137}}) for better strength and flexibility.
+Similar to [Gyroid]({{L150}}) but with linear patterns, creating weak points at internal corners.
+Easier to slice but consider using [TPMS-D]({{L151}}) or [Gyroid]({{L152}}) for better strength and flexibility.
 
 - **Strength**
-    - **Horizontal (X-Y):** Normal-High {{I193}}
-    - **Vertical (Z):** Normal-High {{I194}}
+    - **Horizontal (X-Y):** Normal-High {{I214}}
+    - **Vertical (Z):** Normal-High {{I215}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I195}}
-    - **Print Time:** Normal-High {{I196}}
-        - **Material/Time (Higher better):** Normal-Low {{I197}}
+    - **Material Usage:** Normal {{I216}}
+    - **Print Time:** Normal-High {{I217}}
+        - **Material/Time (Higher better):** Normal-Low {{I218}}
         - **Layer time Variability:** Likely Noticeable
-    - **Slicing Time:** Normal {{I198}}
-    - **G-code Size:** Normal {{I199}}
+    - **Slicing Time:** Normal {{I219}}
+    - **G-code Size:** Normal {{I220}}
 - **Extra:**
-    - **[Multiline]({{L138}}):** [Classic]({{L139}})
-        - **2 lines:** Print Time Normal {{I200}} (12% Faster over single line)
-        - **3 lines:** Print Time Normal-Low {{I201}} (18% Faster over single line)
-    - **[Symmetric infill Y axis]({{L140}}):** No
-    - **[Smooth Factor]({{L141}}):** Yes
-- **Applies to:**
-    - **[Sparse Infill]({{L142}})**
-
-{{I202}}
-
-## TPMS-D
-
-Triply Periodic Minimal Surface (Schwarz Diamond). Hybrid between [Cross Hatch]({{L143}}) and [Gyroid]({{L144}}), combining rigidity and smooth transitions. Isotropic and strong in all directions. This geometry is faster to slice than Gyroid, but slower than Cross Hatch.
-
-- **Strength**
-    - **Horizontal (X-Y):** High {{I203}}
-    - **Vertical (Z):** High {{I204}}
-- **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I205}}
-    - **Print Time:** High {{I206}}
-        - **Material/Time (Higher better):** Low {{I207}}
-        - **Layer time Variability:** Possibly Noticeable
-    - **Slicing Time:** High {{I208}}
-    - **G-code Size:** Ultra-High {{I209}}
-- **Extra:**
-    - **[Multiline]({{L145}}):** [Classic]({{L146}})
-        - **2 lines:** Print Time Normal-High {{I210}} (14% Faster over single line)
-        - **3 lines:** Print Time Normal {{I211}} (22% Faster over single line)
-    - **[Symmetric infill Y axis]({{L147}}):** No
-    - **[Smooth Factor]({{L148}}):** No
-    - **[Adaptive Density]({{L149}}):** Yes
-- **Applies to:**
-    - **[Sparse Infill]({{L150}})**
-
-{{I212}}
-
-## TPMS-FK
-
-Triply Periodic Minimal Surface (Fischer–Koch S) pattern. Its smooth, continuous geometry resembles trabecular bone microstructure, offering a balance between rigidity and energy absorption. Compared to [TPMS-D]({{L151}}), it has more complex curvature, which can improve load distribution and shock absorption in functional parts.
-
-- **Strength**
-    - **Horizontal (X-Y):** Normal-High {{I213}}
-    - **Vertical (Z):** Normal-High {{I214}}
-- **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I215}}
-    - **Print Time:** Extra-High {{I216}}
-        - **Material/Time (Higher better):** Low {{I217}}
-        - **Layer time Variability:** Possibly Noticeable
-    - **Slicing Time:** High {{I218}}
-    - **G-code Size:** Ultra-High {{I219}}
-- **Extra:**
-    - **[Multiline]({{L152}}):** [Classic]({{L153}})
-        - **2 lines:** Print Time High {{I220}} (21% Faster over single line)
-        - **3 lines:** Print Time Normal-High {{I221}} (31% Faster over single line)
-    - **[Symmetric infill Y axis]({{L154}}):** No
-    - **[Smooth Factor]({{L155}}):** No
-    - **[Adaptive Density]({{L156}}):** Yes
+    - **[Multiline]({{L153}}):** [Classic]({{L154}})
+        - **2 lines:** Print Time Normal {{I221}} (12% Faster over single line)
+        - **3 lines:** Print Time Normal-Low {{I222}} (18% Faster over single line)
+    - **[Symmetric infill Y axis]({{L155}}):** No
+    - **[Smooth Factor]({{L156}}):** Yes
 - **Applies to:**
     - **[Sparse Infill]({{L157}})**
 
-{{I222}}
+{{I223}}
+
+## TPMS-D
+
+Triply Periodic Minimal Surface (Schwarz Diamond). Hybrid between [Cross Hatch]({{L158}}) and [Gyroid]({{L159}}), combining rigidity and smooth transitions. Isotropic and strong in all directions. This geometry is faster to slice than Gyroid, but slower than Cross Hatch.
+
+- **Strength**
+    - **Horizontal (X-Y):** High {{I224}}
+    - **Vertical (Z):** High {{I225}}
+- **Density Calculation:**  % of  total infill volume
+    - **Material Usage:** Normal {{I226}}
+    - **Print Time:** High {{I227}}
+        - **Material/Time (Higher better):** Low {{I228}}
+        - **Layer time Variability:** Possibly Noticeable
+    - **Slicing Time:** High {{I229}}
+    - **G-code Size:** Ultra-High {{I230}}
+- **Extra:**
+    - **[Multiline]({{L160}}):** [Classic]({{L161}})
+        - **2 lines:** Print Time Normal-High {{I231}} (14% Faster over single line)
+        - **3 lines:** Print Time Normal {{I232}} (22% Faster over single line)
+    - **[Symmetric infill Y axis]({{L162}}):** No
+    - **[Smooth Factor]({{L163}}):** No
+    - **[Adaptive Density]({{L164}}):** Yes
+- **Applies to:**
+    - **[Sparse Infill]({{L165}})**
+
+{{I233}}
+
+## TPMS-FK
+
+Triply Periodic Minimal Surface (Fischer–Koch S) pattern. Its smooth, continuous geometry resembles trabecular bone microstructure, offering a balance between rigidity and energy absorption. Compared to [TPMS-D]({{L166}}), it has more complex curvature, which can improve load distribution and shock absorption in functional parts.
+
+- **Strength**
+    - **Horizontal (X-Y):** Normal-High {{I234}}
+    - **Vertical (Z):** Normal-High {{I235}}
+- **Density Calculation:**  % of  total infill volume
+    - **Material Usage:** Normal {{I236}}
+    - **Print Time:** Extra-High {{I237}}
+        - **Material/Time (Higher better):** Low {{I238}}
+        - **Layer time Variability:** Possibly Noticeable
+    - **Slicing Time:** High {{I239}}
+    - **G-code Size:** Ultra-High {{I240}}
+- **Extra:**
+    - **[Multiline]({{L167}}):** [Classic]({{L168}})
+        - **2 lines:** Print Time High {{I241}} (21% Faster over single line)
+        - **3 lines:** Print Time Normal-High {{I242}} (31% Faster over single line)
+    - **[Symmetric infill Y axis]({{L169}}):** No
+    - **[Smooth Factor]({{L170}}):** No
+    - **[Adaptive Density]({{L171}}):** Yes
+- **Applies to:**
+    - **[Sparse Infill]({{L172}})**
+
+{{I243}}
 
 ## Adaptive TPMS
 
-[Gyroid]({{L158}}), [TPMS-D]({{L159}}) and [TPMS-FK]({{L160}}) can grade their density inside the object: fine cells next to the walls and the top and bottom surfaces, where the infill supports the shells, growing continuously towards the center of the object, where they save material and print time.
+[Gyroid]({{L173}}), [TPMS-D]({{L174}}) and [TPMS-FK]({{L175}}) can grade their density inside the object: fine cells next to the walls and the top and bottom surfaces, where the infill supports the shells, growing continuously towards the center of the object, where they save material and print time.
 
 ### Adaptive Density
 
 {{M7}}
-Grades the Gyroid and TPMS infill inside the object: its cells grow from the surface of the object towards its center. The [Sparse infill density]({{L161}}) is used at the surface and the [Interior Density]({{L162}}) at the center.
+Grades the Gyroid and TPMS infill inside the object: its cells grow from the surface of the object towards its center. The [Sparse infill density]({{L176}}) is used at the surface and the [Interior Density]({{L177}}) at the center.
 
 | Mode | Follows | Use it for |
 | --- | --- | --- |
@@ -718,8 +740,8 @@ Grades the Gyroid and TPMS infill inside the object: its cells grow from the sur
 - In Distance warp, Smooth blend and Stepped shells the interior density is at the point farthest from the surface, so a tall object keeps its whole core sparse and a plate is graded through its thickness. On spheres and cubes, Distance warp is the same as Lobes.
 - Smooth blend and Stepped shells print more lines than their target where their densities meet, along the shells or where the patterns blend, so they save less material than Lobes for the same densities.
 - In the Normal modes every section is graded the same way within its own outline. Along the axis, the cells keep the interior density, so near the surface they are stretched along the axis. With Normal X or Y, the layers next to the sides stay at the sparse infill density.
-- The Gyroid [Z-buckling bias optimization]({{L163}}) does not apply to adaptive infill.
-- At a [Sparse infill density]({{L164}}) of 100% the sparse infill is printed solid, so the adaptive options are hidden.
+- The Gyroid [Z-buckling bias optimization]({{L178}}) does not apply to adaptive infill.
+- At a [Sparse infill density]({{L179}}) of 100% the sparse infill is printed solid, so the adaptive options are hidden.
 - Objects made only of parts thinner than the field grid cells (0.5 mm, up to a few mm for very large objects) use the regular pattern.
 
 ### Interior Density
@@ -741,7 +763,7 @@ How the density changes from the surface (depth `0`) to the center of the object
 
 ## Gyroid
 
-Mathematical, isotropic surface providing equal strength in all directions. Excellent for strong, flexible prints and resin filling due to its interconnected structure. Since it does not contain straight lines over long stretches, it helps reduce warping, as the material's contraction is distributed along its curved lines. This pattern may require more time to slice because of all the points needed to generate each curve. If your model has complex geometry, consider using a simpler infill pattern like [TPMS-D]({{L165}}) or [Cross Hatch]({{L166}}).
+Mathematical, isotropic surface providing equal strength in all directions. Excellent for strong, flexible prints and resin filling due to its interconnected structure. Since it does not contain straight lines over long stretches, it helps reduce warping, as the material's contraction is distributed along its curved lines. This pattern may require more time to slice because of all the points needed to generate each curve. If your model has complex geometry, consider using a simpler infill pattern like [TPMS-D]({{L180}}) or [Cross Hatch]({{L181}}).
 
 ### Gyroid Optimized
 
@@ -750,84 +772,84 @@ Mathematical, isotropic surface providing equal strength in all directions. Exce
 Tightens the gyroid wave along the Z (vertical) axis at low infill density to shorten the effective vertical column length and improve Z-axis compression buckling resistance. Filament use is preserved. No effect at ~30% sparse infill density and above. Only applies when Sparse infill pattern is set to Gyroid.
 
 - **Strength**
-    - **Horizontal (X-Y):** High {{I223}}
-    - **Vertical (Z):** High {{I224}}
+    - **Horizontal (X-Y):** High {{I244}}
+    - **Vertical (Z):** High {{I245}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal-Low {{I225}}
-    - **Print Time:** Extra-High {{I226}}
-        - **Material/Time (Higher better):** Low {{I227}}
+    - **Material Usage:** Normal-Low {{I246}}
+    - **Print Time:** Extra-High {{I247}}
+        - **Material/Time (Higher better):** Low {{I248}}
         - **Layer time Variability:** Unnoticeable
-    - **Slicing Time:** High {{I228}}
-    - **G-code Size:** Ultra-High {{I229}}
+    - **Slicing Time:** High {{I249}}
+    - **G-code Size:** Ultra-High {{I250}}
 - **Extra:**
-    - **[Multiline]({{L167}}):** [Classic]({{L168}})
-        - **2 lines:** Print Time High {{I230}} (17% Faster over single line)
-        - **3 lines:** Print Time Normal-High {{I231}} (29% Faster over single line)
-    - **[Symmetric infill Y axis]({{L169}}):** No
-    - **[Smooth Factor]({{L170}}):** No
-    - **[Adaptive Density]({{L171}}):** Yes
+    - **[Multiline]({{L182}}):** [Classic]({{L183}})
+        - **2 lines:** Print Time High {{I251}} (17% Faster over single line)
+        - **3 lines:** Print Time Normal-High {{I252}} (29% Faster over single line)
+    - **[Symmetric infill Y axis]({{L184}}):** No
+    - **[Smooth Factor]({{L185}}):** No
+    - **[Adaptive Density]({{L186}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L172}})**
+    - **[Sparse Infill]({{L187}})**
 
-{{I232}}
+{{I253}}
 
 ## Concentric
 
 Fills the area with progressively smaller versions of the outer contour, creating a concentric pattern. Ideal for 100% infill or flexible prints.
 
 - **Strength**
-    - **Horizontal (X-Y):** Low {{I233}}
-    - **Vertical (Z):** Normal {{I234}}
+    - **Horizontal (X-Y):** Low {{I254}}
+    - **Vertical (Z):** Normal {{I255}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** High {{I235}}
-    - **Print Time:** Normal {{I236}}
-        - **Material/Time (Higher better):** High {{I237}}
+    - **Material Usage:** High {{I256}}
+    - **Print Time:** Normal {{I257}}
+        - **Material/Time (Higher better):** High {{I258}}
         - **Layer time Variability:** None
-    - **Slicing Time:** Normal-Low {{I238}}
-    - **G-code Size:** High {{I239}}
+    - **Slicing Time:** Normal-Low {{I259}}
+    - **G-code Size:** High {{I260}}
 - **Extra:**
-    - **[Multiline]({{L173}}):** [Classic]({{L174}})
-        - **2 lines:** Print Time Normal-High {{I240}} (18% Slower over single line)
-        - **3 lines:** Print Time High {{I241}} (25% Slower over single line)
-    - **[Symmetric infill Y axis]({{L175}}):** No
-    - **[Smooth Factor]({{L176}}):** Yes
+    - **[Multiline]({{L188}}):** [Classic]({{L189}})
+        - **2 lines:** Print Time Normal-High {{I261}} (18% Slower over single line)
+        - **3 lines:** Print Time High {{I262}} (25% Slower over single line)
+    - **[Symmetric infill Y axis]({{L190}}):** No
+    - **[Smooth Factor]({{L191}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L177}})**
-    - **[Solid Infill]({{L178}})**
-    - **[Surface]({{L179}})**
-    - **[Ironing]({{L180}})**
-    - **[Support Interface]({{L181}})**
+    - **[Sparse Infill]({{L192}})**
+    - **[Solid Infill]({{L193}})**
+    - **[Surface]({{L194}})**
+    - **[Ironing]({{L195}})**
+    - **[Support Interface]({{L196}})**
 
-{{I242}}
+{{I263}}
 
 ## Spiral Inset
 
-Version of [Concentric]({{L182}}) that joins its loops into one continuous spiral: each loop is cut short and runs straight into the next loop inside it, instead of being printed as a separate closed loop.
+Version of [Concentric]({{L197}}) that joins its loops into one continuous spiral: each loop is cut short and runs straight into the next loop inside it, instead of being printed as a separate closed loop.
 
 The outer end of the spiral is at a convex corner of the outer loop, preferably one close to a right angle, and each loop inside it continues from the point nearest to the end of the loop outside it.  
 The step from one loop to the next is extruded, not traveled. When the next loop cannot be reached with a short step inside the surface (it belongs to another island, is more than four loop spacings away, or the step would cross a hole or a notch), the spiral ends and a new one starts.
 
-On solid top and bottom surfaces, the loops use variable line widths, as in the [Arachne]({{L183}}) wall generator, to fill the gaps that fixed-width loops would leave. Internal solid infill, support interfaces and surfaces below 100% density use fixed-width loops, and a short line into the center fills the small hole the innermost loop can leave there.  
-On top and bottom surfaces, the direction of the spiral is set by [Fill Order]({{L184}}).
+On solid top and bottom surfaces, the loops use variable line widths, as in the [Arachne]({{L198}}) wall generator, to fill the gaps that fixed-width loops would leave. Internal solid infill, support interfaces and surfaces below 100% density use fixed-width loops, and a short line into the center fills the small hole the innermost loop can leave there.  
+On top and bottom surfaces, the direction of the spiral is set by [Fill Order]({{L199}}).
 
 - **Strength**
-    - **Horizontal (X-Y):** Low {{I243}}
-    - **Vertical (Z):** Normal {{I244}}
-- **Density Calculation:** Same as [Concentric]({{L185}}).
-    - **Material Usage:** Normal {{I245}}
-    - **Print Time:** Normal-Low {{I246}}
-        - **Material/Time (Higher better):** Normal {{I247}}
+    - **Horizontal (X-Y):** Low {{I264}}
+    - **Vertical (Z):** Normal {{I265}}
+- **Density Calculation:** Same as [Concentric]({{L200}}).
+    - **Material Usage:** Normal {{I266}}
+    - **Print Time:** Normal-Low {{I267}}
+        - **Material/Time (Higher better):** Normal {{I268}}
         - **Layer time Variability:** None
-    - **Slicing Time:** Low {{I248}}
-    - **G-code Size:** Normal-Low {{I249}}
+    - **Slicing Time:** Low {{I269}}
+    - **G-code Size:** Normal-Low {{I270}}
 - **Extra:**
-    - **[Multiline]({{L186}}):** N/A
-    - **[Symmetric infill Y axis]({{L187}}):** N/A
-    - **[Smooth Factor]({{L188}}):** N/A
+    - **[Multiline]({{L201}}):** N/A
+    - **[Symmetric infill Y axis]({{L202}}):** N/A
+    - **[Smooth Factor]({{L203}}):** N/A
 - **Applies to:**
-    - **[Solid Infill]({{L189}})**
-    - **[Surface]({{L190}})**
-    - **[Support Interface]({{L191}})**
+    - **[Solid Infill]({{L204}})**
+    - **[Surface]({{L205}})**
+    - **[Support Interface]({{L206}})**
 
 ## Hilbert Curve
 
@@ -835,78 +857,78 @@ Hilbert Curve is a space-filling curve that can be used to create a continuous i
 Print speed is very low due to the complexity of the path, which can lead to longer print times. It is not recommended for structural parts but can be used for aesthetic purposes.
 
 - **Strength**
-    - **Horizontal (X-Y):** Low {{I250}}
-    - **Vertical (Z):** Normal {{I251}}
+    - **Horizontal (X-Y):** Low {{I271}}
+    - **Vertical (Z):** Normal {{I272}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I252}}
-    - **Print Time:** Extra-High {{I253}}
-        - **Material/Time (Higher better):** Low {{I254}}
+    - **Material Usage:** Normal {{I273}}
+    - **Print Time:** Extra-High {{I274}}
+        - **Material/Time (Higher better):** Low {{I275}}
         - **Layer time Variability:** None
-    - **Slicing Time:** Normal-High {{I255}}
-    - **G-code Size:** High {{I256}}
+    - **Slicing Time:** Normal-High {{I276}}
+    - **G-code Size:** High {{I277}}
 - **Extra:**
-    - **[Multiline]({{L192}}):** [Classic]({{L193}})
-        - **2 lines:** Print Time High {{I257}} (20% Faster over single line)
-        - **3 lines:** Print Time Normal-High {{I258}} (31% Faster over single line)
-    - **[Symmetric infill Y axis]({{L194}}):** No
-    - **[Smooth Factor]({{L195}}):** Yes
+    - **[Multiline]({{L207}}):** [Classic]({{L208}})
+        - **2 lines:** Print Time High {{I278}} (20% Faster over single line)
+        - **3 lines:** Print Time Normal-High {{I279}} (31% Faster over single line)
+    - **[Symmetric infill Y axis]({{L209}}):** No
+    - **[Smooth Factor]({{L210}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L196}})**
-    - **[Solid Infill]({{L197}})**
-    - **[Surface]({{L198}})**
+    - **[Sparse Infill]({{L211}})**
+    - **[Solid Infill]({{L212}})**
+    - **[Surface]({{L213}})**
 
-{{I259}}
+{{I280}}
 
 ## Archimedean Chords
 
 Spiral pattern that fills the area with concentric arcs, creating a smooth and continuous infill. Can be filled with resin thanks to its interconnected hollow structure, which allows the resin to flow through it and cure properly.
 
 - **Strength**
-    - **Horizontal (X-Y):** Low {{I260}}
-    - **Vertical (Z):** Normal {{I261}}
+    - **Horizontal (X-Y):** Low {{I281}}
+    - **Vertical (Z):** Normal {{I282}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I262}}
-    - **Print Time:** Normal-Low {{I263}}
-        - **Material/Time (Higher better):** Normal-High {{I264}}
+    - **Material Usage:** Normal {{I283}}
+    - **Print Time:** Normal-Low {{I284}}
+        - **Material/Time (Higher better):** Normal-High {{I285}}
         - **Layer time Variability:** None
-    - **Slicing Time:** Normal-High {{I265}}
-    - **G-code Size:** Extra-High {{I266}}
+    - **Slicing Time:** Normal-High {{I286}}
+    - **G-code Size:** Extra-High {{I287}}
 - **Extra:**
-    - **[Multiline]({{L199}}):** [Classic]({{L200}})
-        - **2 lines:** Print Time Low {{I267}} (3% Faster over single line)
-        - **3 lines:** Print Time Low {{I268}} (7% Faster over single line)
-    - **[Symmetric infill Y axis]({{L201}}):** No
-    - **[Smooth Factor]({{L202}}):** No
+    - **[Multiline]({{L214}}):** [Classic]({{L215}})
+        - **2 lines:** Print Time Low {{I288}} (3% Faster over single line)
+        - **3 lines:** Print Time Low {{I289}} (7% Faster over single line)
+    - **[Symmetric infill Y axis]({{L216}}):** No
+    - **[Smooth Factor]({{L217}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L203}})**
-    - **[Solid Infill]({{L204}})**
-    - **[Surface]({{L205}})**
+    - **[Sparse Infill]({{L218}})**
+    - **[Solid Infill]({{L219}})**
+    - **[Surface]({{L220}})**
 
-{{I269}}
+{{I290}}
 
 ## Octagram Spiral
 
 Aesthetic pattern with low strength and high print time.
 
 - **Strength**
-    - **Horizontal (X-Y):** Low {{I270}}
-    - **Vertical (Z):** Normal {{I271}}
+    - **Horizontal (X-Y):** Low {{I291}}
+    - **Vertical (Z):** Normal {{I292}}
 - **Density Calculation:**  % of  total infill volume
-    - **Material Usage:** Normal {{I272}}
-    - **Print Time:** Normal {{I273}}
-        - **Material/Time (Higher better):** Normal-Low {{I274}}
+    - **Material Usage:** Normal {{I293}}
+    - **Print Time:** Normal {{I294}}
+        - **Material/Time (Higher better):** Normal-Low {{I295}}
         - **Layer time Variability:** None
-    - **Slicing Time:** Normal {{I275}}
-    - **G-code Size:** Low {{I276}}
+    - **Slicing Time:** Normal {{I296}}
+    - **G-code Size:** Low {{I297}}
 - **Extra:**
-    - **[Multiline]({{L206}}):** [Classic]({{L207}})
-        - **2 lines:** Print Time Normal {{I277}} (4% Faster over single line)
-        - **3 lines:** Print Time Normal-Low {{I278}} (9% Faster over single line)
-    - **[Symmetric infill Y axis]({{L208}}):** No
-    - **[Smooth Factor]({{L209}}):** Yes
+    - **[Multiline]({{L221}}):** [Classic]({{L222}})
+        - **2 lines:** Print Time Normal {{I298}} (4% Faster over single line)
+        - **3 lines:** Print Time Normal-Low {{I299}} (9% Faster over single line)
+    - **[Symmetric infill Y axis]({{L223}}):** No
+    - **[Smooth Factor]({{L224}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L210}})**
-    - **[Solid Infill]({{L211}})**
-    - **[Surface]({{L212}})**
+    - **[Sparse Infill]({{L225}})**
+    - **[Solid Infill]({{L226}})**
+    - **[Surface]({{L227}})**
 
-{{I279}}
+{{I300}}
