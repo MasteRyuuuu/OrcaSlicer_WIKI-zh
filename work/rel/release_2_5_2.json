@@ -1,0 +1,476 @@
+[
+ {
+  "level": 1,
+  "title": "V2.5.2",
+  "prose": [
+   "This is the OrcaSlicer V2.5.2 release, a maintenance update on top of 2.5.1. Thank you to everyone who reported problems with 2.5.1!",
+   "It fixes crashes while slicing, STEP files that imported with faces missing, the Linux AppImage freezing on Wayland, and parts close to the size of the bed that wouldn't arrange. On Bambu Lab printers and others with the Type 1 prime tower, you can now set the **Prime volume** of each filament, for example to make the tower smaller. Building OrcaSlicer from source works again too.",
+   "**If you print on a Prusa CORE One or a Snapmaker U1**, see **Printer & Filament Profiles** below: CORE One presets slow down for the steepest overhangs, and the U1 checks rod clearance more strictly when printing by object."
+  ],
+  "items": []
+ },
+ {
+  "level": 2,
+  "title": "Downloads",
+  "prose": [
+   "| Platform | File | | --- | --- | | Windows installer (x64) | [OrcaSlicer_Windows_Installer_V2.5.2_x64.exe]({{L1}}) | | Windows installer (ARM64) | [OrcaSlicer_Windows_Installer_V2.5.2_arm64.exe]({{L2}}) | | Windows portable (x64) | [OrcaSlicer_Windows_V2.5.2_x64_portable.zip]({{L3}}) | | Windows portable (ARM64) | [OrcaSlicer_Windows_V2.5.2_arm64_portable.zip]({{L4}}) | | macOS (Apple Silicon and Intel) | [OrcaSlicer_Mac_universal_V2.5.2.dmg]({{L5}}) | | Linux AppImage (x86_64) | [OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage]({{L6}}) | | Linux AppImage (aarch64) | [OrcaSlicer_Linux_AppImage_Ubuntu2404_aarch64_V2.5.2.AppImage]({{L7}}) | | Linux Flatpak (x86_64) | [OrcaSlicer-Linux-flatpak_V2.5.2_x86_64.flatpak]({{L8}}) | | Linux Flatpak (aarch64) | [OrcaSlicer-Linux-flatpak_V2.5.2_aarch64.flatpak]({{L9}}) | | Windows debug symbols (for developers) | [Debug_PDB_V2.5.2_for_developers_only.7z]({{L10}}) |"
+  ],
+  "items": []
+ },
+ {
+  "level": 1,
+  "title": "🌊 New Features & Improvements",
+  "prose": [],
+  "items": [
+   {
+    "title": "Set each filament's prime volume for the Type 1 prime tower",
+    "rest": "by @Art-Porto in [17424]({{L11}})",
+    "links": [
+     [
+      "17424",
+      "{{L11}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🛠️ Bug Fixes",
+  "prose": [],
+  "items": []
+ },
+ {
+  "level": 2,
+  "title": "Crashes",
+  "prose": [],
+  "items": [
+   {
+    "title": "No crash slicing some projects that 2.4 sliced",
+    "rest": "by @HanifKoh in [17599]({{L12}}) and [17600]({{L13}})",
+    "links": [
+     [
+      "17599",
+      "{{L12}}"
+     ],
+     [
+      "17600",
+      "{{L13}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash on an empty first layer with a prime tower",
+    "rest": "by @RF47 in [17565]({{L14}}) — with the prime tower on and a single filament, an object with nothing on its first layer, such as a cube standing on an edge, crashed OrcaSlicer and the command line. Slicing stops with the \"One object has an empty first layer and can't be printed\" error instead, as it does without the tower. Fixes #17554.",
+    "links": [
+     [
+      "17565",
+      "{{L14}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash when the 3D view can't start OpenGL",
+    "rest": "by @HanifKoh in [17441]({{L15}})",
+    "links": [
+     [
+      "17441",
+      "{{L15}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash on a project that assigns a filament to a missing nozzle",
+    "rest": "by @HanifKoh in [17476]({{L16}}) — on printers with more than one nozzle, a project that assigned a filament to a nozzle the printer doesn't have, as a hand-edited or old project can, crashed the slice, and a bad tool number for a nozzle could crash or hang the G-code export. Such a filament prints with the first nozzle, and the bad tool number is skipped. The same assignment from the command line (`--filament-map`) also slices rather than crashing.",
+    "links": [
+     [
+      "17476",
+      "{{L16}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Slicing & Print Quality",
+  "prose": [],
+  "items": [
+   {
+    "title": "Only one wall on top surfaces keeps the top infill off inner walls",
+    "rest": "by @lamweilun and @ianalexis in [17597]({{L17}})",
+    "links": [
+     [
+      "17597",
+      "{{L17}}"
+     ]
+    ]
+   },
+   {
+    "title": "Fewer tiny moves in smoothed infill at fine resolutions",
+    "rest": "by @ianalexis in [17630]({{L19}})",
+    "links": [
+     [
+      "17630",
+      "{{L19}}"
+     ]
+    ]
+   },
+   {
+    "title": "Tree Hybrid support keeps its expanded first layer on the bed",
+    "rest": "by @HanifKoh and @hammams in [17700]({{L21}}) — with **Tree Hybrid** support, no raft and a **First layer expansion** above 0, an overhang near the edge of the plate got first-layer support past the edge, and the plate was refused for G-code outside the printable area. The expanded first layer is trimmed to the bed and its excluded areas. Fixes #17695. [Wiki]({{L22}})",
+    "links": [
+     [
+      "17700",
+      "{{L21}}"
+     ],
+     [
+      "Wiki",
+      "{{L22}}"
+     ]
+    ]
+   },
+   {
+    "title": "A plate's Skirt start point is saved with the project",
+    "rest": "by @yw4z in [17457]({{L23}}) — a **Skirt start point** set in a plate's settings was lost when the project was saved and opened again.",
+    "links": [
+     [
+      "17457",
+      "{{L23}}"
+     ]
+    ]
+   },
+   {
+    "title": "The max flowrate test starts at its starting flow",
+    "rest": "by @ianalexis in [17699]({{L24}}) — the first loop of the test's spiral ramped up from zero flow, so the base of the test printed almost no plastic and reached the starting flow only at the end of that loop. The whole first loop prints at the starting flow. [Wiki]({{L25}})",
+    "links": [
+     [
+      "17699",
+      "{{L24}}"
+     ],
+     [
+      "Wiki",
+      "{{L25}}"
+     ]
+    ]
+   },
+   {
+    "title": "The G-code's first layer time comment reports the first layer",
+    "rest": "by @lamweilun in [17328]({{L26}}) — the `; estimated first layer printing time (normal mode)` comment gave the time of the start G-code instead, close to zero when it only calls a `PRINT_START` macro. It holds the first layer's time, the same value saved in 3MF files. Fixes #17325.",
+    "links": [
+     [
+      "17328",
+      "{{L26}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Import, Arrange & Tools",
+  "prose": [],
+  "items": [
+   {
+    "title": "STEP files import with all their faces",
+    "rest": "by @RF47 in [17720]({{L27}})",
+    "links": [
+     [
+      "17720",
+      "{{L27}}"
+     ]
+    ]
+   },
+   {
+    "title": "Parts almost as wide as the bed arrange again",
+    "rest": "by @raistlin7447 and @yw4z in [17416]({{L28}})",
+    "links": [
+     [
+      "17416",
+      "{{L28}}"
+     ]
+    ]
+   },
+   {
+    "title": "The Measure and Assemble tools work on stretched objects",
+    "rest": "by @kisslorand in [17549]({{L29}}) and [17552]({{L30}})",
+    "links": [
+     [
+      "17549",
+      "{{L29}}"
+     ],
+     [
+      "17552",
+      "{{L30}}"
+     ]
+    ]
+   },
+   {
+    "title": "Right clicks on empty space leave the Cut tool alone",
+    "rest": "by @Noisyfox and @yw4z in [17200]({{L31}}) — with the planar **Cut** tool open, a right click on empty space could change the cut preview, uncheck and grey out **Cut to parts**, and leave **Reset** unavailable. Such clicks leave everything as it was, and **Reset** stays available whenever you're assigning parts to a side of the cut.",
+    "links": [
+     [
+      "17200",
+      "{{L31}}"
+     ]
+    ]
+   },
+   {
+    "title": "The Texture Displacement tool shows only the selected object",
+    "rest": "by @yw4z in [17656]({{L32}}) — the tool kept the other objects and instances on the plate in view, along with the negative parts and modifiers of the selected object. It now shows only the model parts of the object you're working on.",
+    "links": [
+     [
+      "17656",
+      "{{L32}}"
+     ]
+    ]
+   },
+   {
+    "title": "Clicks between toolbar icons stay on the toolbar",
+    "rest": "by @yw4z in [15548]({{L33}}) — a click in a gap between the icons of the 3D view's top toolbar, or on one of its dividers, went through to the 3D view, which deselected the object or closed the open tool. Those clicks, right clicks included, no longer reach the 3D view, in the Assemble view too.",
+    "links": [
+     [
+      "15548",
+      "{{L33}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Interface Fixes",
+  "prose": [],
+  "items": [
+   {
+    "title": "No trailing zeros in number fields in Czech and Russian",
+    "rest": "by @HanifKoh in [17704]({{L34}}) — with OrcaSlicer in Czech or Russian, numeric fields in the settings could show four decimals, such as `0.2000` instead of `0.2`. Fixes #17672.",
+    "links": [
+     [
+      "17704",
+      "{{L34}}"
+     ]
+    ]
+   },
+   {
+    "title": "The Sync Nozzle status dialog fits its table in dark mode",
+    "rest": "by @peachismomo in [17607]({{L35}}) — on a printer with a nozzle rack, such as the H2C, the **Sync Nozzle status** dialog could open with a large empty band under its nozzle table, white in dark mode, and flash white before the table appeared. The dialog sizes the table once it has its full width, and opens dark in dark mode.",
+    "links": [
+     [
+      "17607",
+      "{{L35}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Plugins",
+  "prose": [],
+  "items": [
+   {
+    "title": "Cloud plugins update on Windows",
+    "rest": "by @peachismomo in [17462]({{L36}}) — updating a cloud plugin that was in use could stop with an error that its folder wasn't empty, before the new version was downloaded. Those updates go through.",
+    "links": [
+     [
+      "17462",
+      "{{L36}}"
+     ]
+    ]
+   },
+   {
+    "title": "Plugin pages switch properly from the overflow tab",
+    "rest": "by @HanifKoh in [17626]({{L37}}) — with more plugin pages than **Visible plugin pages** allows, picking another page from the last tab's dropdown left the previous page drawn over it. Fixes #17624.",
+    "links": [
+     [
+      "17626",
+      "{{L37}}"
+     ]
+    ]
+   },
+   {
+    "title": "Texture packs with long file paths show up on Windows",
+    "rest": "by @HanifKoh in [17730]({{L38}}) — textures from a Plugin Hub texture pack whose full path reached 260 characters were missing from the texture picker, with nothing in the log, and how many went missing depended on the length of the Windows user name. They're now listed and load, and so do textures in folders whose names have non-ASCII characters. Fixes #17713.",
+    "links": [
+     [
+      "17730",
+      "{{L38}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Linux, macOS & Windows",
+  "prose": [],
+  "items": [
+   {
+    "title": "No more Wayland freezes in the AppImage",
+    "rest": "by @raistlin7447 in [17399]({{L39}})",
+    "links": [
+     [
+      "17399",
+      "{{L39}}"
+     ]
+    ]
+   },
+   {
+    "title": "The 3D view stays drawn under VirtualGL",
+    "rest": "by @HarrierPigeon in [17508]({{L40}}) — when OrcaSlicer runs through VirtualGL's EGL back end (`vglrun -d egl`), as in remote or headless sessions, 2.5.0 and 2.5.1 turned the 3D view black whenever it reused its last frame, such as on every plain mouse move in Preview. With FXAA on, every frame was black. The view draws normally again, with anti-aliasing kept.",
+    "links": [
+     [
+      "17508",
+      "{{L40}}"
+     ]
+    ]
+   },
+   {
+    "title": "\"Open in OrcaSlicer\" links work on macOS when OrcaSlicer is closed",
+    "rest": "by @bwees in [16769]({{L41}}) — when OrcaSlicer wasn't already running, a link from Printables or Thingiverse started it on the Home screen without loading the model. The model now loads either way. Fixes #14602.",
+    "links": [
+     [
+      "16769",
+      "{{L41}}"
+     ]
+    ]
+   },
+   {
+    "title": "The \"Check the reason\" panel lays out correctly on macOS",
+    "rest": "by @raistlin7447 in [17366]({{L42}}) — in the print, send, calibration and printer binding dialogs, the error panel that **Check the reason** opens drew all of its rows on top of each other. Fixes #17065.",
+    "links": [
+     [
+      "17366",
+      "{{L42}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Printer Connectivity",
+  "prose": [],
+  "items": [
+   {
+    "title": "The Device tab loads the printer's page only when you open it",
+    "rest": "by @Art-Porto in [17580]({{L43}}) — since 2.5.0, for printers whose **Device** tab shows the printer's web interface, OrcaSlicer loaded that page about 20 seconds after starting, even if you never opened the tab, and kept it running until you quit. A camera on that page streamed the whole time: on a Creality K2, each open OrcaSlicer cost the printer about 14% of a CPU core. The page loads when you first open the tab.",
+    "links": [
+     [
+      "17580",
+      "{{L43}}"
+     ]
+    ]
+   },
+   {
+    "title": "Filament sync reads the CFS Lite on a Creality SPARKX i7 again",
+    "rest": "by @HanifKoh in [17702]({{L44}}) — since 2.5.1, filament sync found no slots on a SPARKX i7 with a CFS Lite, because the printer first reports that no CFS is connected and sends the slots right after. OrcaSlicer now waits briefly for them. Fixes #17675.",
+    "links": [
+     [
+      "17702",
+      "{{L44}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🧰 Platform & Build",
+  "prose": [],
+  "items": [
+   {
+    "title": "Building from source works again",
+    "rest": "by @raistlin7447, @RF47, @Noisyfox and @HanifKoh in [17742]({{L45}}), [17743]({{L46}}), [17725]({{L47}}), [17596]({{L48}}) and [17601]({{L49}})",
+    "links": [
+     [
+      "17742",
+      "{{L45}}"
+     ],
+     [
+      "17743",
+      "{{L46}}"
+     ],
+     [
+      "17725",
+      "{{L47}}"
+     ],
+     [
+      "17596",
+      "{{L48}}"
+     ],
+     [
+      "17601",
+      "{{L49}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🖨️ Printer & Filament Profiles",
+  "prose": [],
+  "items": []
+ },
+ {
+  "level": 2,
+  "title": "Profile Updates & Fixes",
+  "prose": [],
+  "items": [
+   {
+    "title": "Prusa CORE One presets slow down for the right overhangs",
+    "rest": "by @HanifKoh in [17605]({{L50}})",
+    "links": [
+     [
+      "17605",
+      "{{L50}}"
+     ]
+    ]
+   },
+   {
+    "title": "Snapmaker U1 rod clearance from Snapmaker's own measurements",
+    "rest": "by @KuzuriAo and @ianalexis in [17276]({{L51}}) and [17099]({{L52}})",
+    "links": [
+     [
+      "17276",
+      "{{L51}}"
+     ],
+     [
+      "17099",
+      "{{L52}}"
+     ]
+    ]
+   },
+   {
+    "title": "AnkerMake M5 printers show the right print time",
+    "rest": "by @MinDBreaK in [17548]({{L53}}) — the print time written for the printer held only the seconds part of the total, so the printer showed the wrong time. The fix was tested on the M5, and the M5C, which shares its start G-code, gets it too.",
+    "links": [
+     [
+      "17548",
+      "{{L53}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🗪 Localization",
+  "prose": [
+   "* All 22 languages translate every new string in 2.5.2, by @HanifKoh in [7324a6f]({{L54}})",
+   "* Korean uses the same word for \"extruder\" in the left and right extruder labels as everywhere else, by @rlarjsdn-kgw in [17612]({{L55}})"
+  ],
+  "items": []
+ },
+ {
+  "level": 1,
+  "title": "❤️ Support OrcaSlicer",
+  "prose": [
+   "<a href=\"{{L56}}\">{{I11}}</a>",
+   "<a href=\"{{L57}}\">{{I12}}</a>"
+  ],
+  "items": []
+ }
+]

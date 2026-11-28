@@ -234,8 +234,8 @@
 },
 {
 "indent": 0,
-"anchor": "tool-0-position",
-"en": "Tool 0 Position"
+"anchor": "tool-1-position",
+"en": "Tool 1 Position"
 },
 {
 "indent": 0,
@@ -335,10 +335,10 @@
 },
 {
 "level": 2,
-"en": "Tool 0 Position",
-"raw": "Tool 0 Position",
-"id": "tool-0-position",
-"alt": "tool-0-position"
+"en": "Tool 1 Position",
+"raw": "Tool 1 Position",
+"id": "tool-1-position",
+"alt": "tool-1-position"
 },
 {
 "level": 2,

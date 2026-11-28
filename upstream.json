@@ -1,9 +1,9 @@
 {
   "repo": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI.git",
   "branch": "main",
-  "commit": "652d6775153d52528583f53c6f17e46e58d95203",
-  "date": "2026-11-19",
-  "subject": "Warn That Adaptive Pressure Advance Stalls Marlin on Every K Change (#444)",
+  "commit": "77814da389ad4491fac856920775046715a38093",
+  "date": "2026-11-25",
+  "subject": "Number IDEX/IQEX tools from T1 to match the app (#443)",
   "po_repo": "https://github.com/OrcaSlicer/OrcaSlicer.git",
   "po_path": "localization/i18n/zh_CN/OrcaSlicer_zh_CN.po"
 }

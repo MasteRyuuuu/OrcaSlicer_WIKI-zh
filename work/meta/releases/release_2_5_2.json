@@ -1,0 +1,194 @@
+{
+"code": [],
+"meta": [],
+"toc": [],
+"img": [
+"<img width=\"500\" alt=\"Prime volume group on the filament's Multimaterial page for an H2C, with Filament change and Hotend change\" src=\"https://github.com/user-attachments/assets/a16b08c9-1496-4e20-9ee3-dff0d16931a4\" />",
+"<img width=\"400\" alt=\"Top surface infill printed over the inner walls on the layer where the base ends\" src=\"https://github.com/user-attachments/assets/64318a49-c265-427b-97a1-b5772d404aaf\" />",
+"<img width=\"400\" alt=\"The same layer with no inner walls under the top surface infill\" src=\"https://github.com/user-attachments/assets/41a3ff4b-6231-41a5-90b9-e6e1040c1c5c\" />",
+"<img width=\"300\" alt=\"STEP model whose four cone bands imported as flat discs\" src=\"https://github.com/user-attachments/assets/0bad88cf-ee6e-41b4-aae5-e8d40b0e7cd2\" />",
+"<img width=\"300\" alt=\"The same STEP model imported with all its faces\" src=\"https://github.com/user-attachments/assets/ae72bfdf-45a7-46db-893a-cc1c8f6c342b\" />",
+"<img width=\"700\" alt=\"The reporter's parts arranged by 2.5.0 on the left and by 2.5.2 on the right\" src=\"https://github.com/user-attachments/assets/2b9b4749-587a-4a9d-8a7e-3e5ee0d366f5\" />",
+"<img width=\"400\" alt=\"Measure tool highlighting a circle that doesn't follow the stretched top edge of a cylinder\" src=\"https://github.com/user-attachments/assets/092510f2-7ef5-4a18-87b9-9503b9102e67\" />",
+"<img width=\"400\" alt=\"The same stretched edge, no longer detected as a circle\" src=\"https://github.com/user-attachments/assets/0d814771-5001-4b7a-92f0-a8c37006a6b8\" />",
+"<img width=\"400\" alt=\"Angle between two faces of a stretched pyramid measured as 91.724 degrees\" src=\"https://github.com/user-attachments/assets/1a5c3aa5-2bb2-4cb0-9ca1-bc56a2bf609a\" />",
+"<img width=\"400\" alt=\"The same angle measured as 96.227 degrees\" src=\"https://github.com/user-attachments/assets/cd143a6f-7946-4caf-9dde-8a1351a982a2\" />",
+"<img src=\"https://ko-fi.com/img/githubbutton_sm.svg\" alt=\"Support on Ko-fi\">",
+"<img src=\"https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white\" alt=\"Donate via PayPal\">"
+],
+"link": [
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Windows_Installer_V2.5.2_x64.exe",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Windows_Installer_V2.5.2_arm64.exe",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Windows_V2.5.2_x64_portable.zip",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Windows_V2.5.2_arm64_portable.zip",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Mac_universal_V2.5.2.dmg",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.2.AppImage",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer_Linux_AppImage_Ubuntu2404_aarch64_V2.5.2.AppImage",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer-Linux-flatpak_V2.5.2_x86_64.flatpak",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/OrcaSlicer-Linux-flatpak_V2.5.2_aarch64.flatpak",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.2/Debug_PDB_V2.5.2_for_developers_only.7z",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17424",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17599",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17600",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17565",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17441",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17476",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17597",
+"https://www.orcaslicer.com/wiki/quality_settings_wall_and_surfaces#only-one-wall",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17630",
+"https://www.orcaslicer.com/wiki/strength_settings_infill#sparse-infill-smooth-factor",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17700",
+"https://www.orcaslicer.com/wiki/support_settings_support#initial-layer-expansion",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17457",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17699",
+"https://www.orcaslicer.com/wiki/volumetric_speed_calib",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17328",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17720",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17416",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17549",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17552",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17200",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17656",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/15548",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17704",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17607",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17462",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17626",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17730",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17399",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17508",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/16769",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17366",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17580",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17702",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17742",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17743",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17725",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17596",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17601",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17605",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17276",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17099",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17548",
+"https://github.com/OrcaSlicer/OrcaSlicer/commit/7324a6f08100ac0316a45d9a0049cb6b31c26982",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17612",
+"https://ko-fi.com/G2G5IP3CP",
+"https://paypal.me/softfever3d"
+],
+"url": [],
+"headings": [
+{
+"level": 1,
+"en": "V2.5.2",
+"raw": "V2.5.2",
+"id": "v252",
+"alt": "v252"
+},
+{
+"level": 2,
+"en": "Downloads",
+"raw": "Downloads",
+"id": "downloads",
+"alt": "downloads"
+},
+{
+"level": 1,
+"en": "🌊 New Features & Improvements",
+"raw": "🌊 New Features & Improvements",
+"id": "-new-features-improvements",
+"alt": "new-features-improvements"
+},
+{
+"level": 1,
+"en": "🛠️ Bug Fixes",
+"raw": "🛠️ Bug Fixes",
+"id": "-bug-fixes",
+"alt": "bug-fixes"
+},
+{
+"level": 2,
+"en": "Crashes",
+"raw": "Crashes",
+"id": "crashes",
+"alt": "crashes"
+},
+{
+"level": 2,
+"en": "Slicing & Print Quality",
+"raw": "Slicing & Print Quality",
+"id": "slicing-print-quality",
+"alt": "slicing-print-quality"
+},
+{
+"level": 2,
+"en": "Import, Arrange & Tools",
+"raw": "Import, Arrange & Tools",
+"id": "import-arrange-tools",
+"alt": "import-arrange-tools"
+},
+{
+"level": 2,
+"en": "Interface Fixes",
+"raw": "Interface Fixes",
+"id": "interface-fixes",
+"alt": "interface-fixes"
+},
+{
+"level": 2,
+"en": "Plugins",
+"raw": "Plugins",
+"id": "plugins",
+"alt": "plugins"
+},
+{
+"level": 2,
+"en": "Linux, macOS & Windows",
+"raw": "Linux, macOS & Windows",
+"id": "linux-macos-windows",
+"alt": "linux-macos-windows"
+},
+{
+"level": 2,
+"en": "Printer Connectivity",
+"raw": "Printer Connectivity",
+"id": "printer-connectivity",
+"alt": "printer-connectivity"
+},
+{
+"level": 1,
+"en": "🧰 Platform & Build",
+"raw": "🧰 Platform & Build",
+"id": "-platform-build",
+"alt": "platform-build"
+},
+{
+"level": 1,
+"en": "🖨️ Printer & Filament Profiles",
+"raw": "🖨️ Printer & Filament Profiles",
+"id": "-printer-filament-profiles",
+"alt": "printer-filament-profiles"
+},
+{
+"level": 2,
+"en": "Profile Updates & Fixes",
+"raw": "Profile Updates & Fixes",
+"id": "profile-updates-fixes",
+"alt": "profile-updates-fixes"
+},
+{
+"level": 1,
+"en": "🗪 Localization",
+"raw": "🗪 Localization",
+"id": "-localization",
+"alt": "localization"
+},
+{
+"level": 1,
+"en": "❤️ Support OrcaSlicer",
+"raw": "❤️ Support OrcaSlicer",
+"id": "-support-orcaslicer",
+"alt": "support-orcaslicer"
+}
+],
+"src": "releases/release_2_5_2.md"
+}

@@ -1,5 +1,4 @@
 H tools per gantry = 每个龙门的工具头数
-H tool 0 position = 工具头 0 位置
 H nozzle clearance y = 喷嘴避让距离 Y
 H nozzle clearance x = 喷嘴避让距离 X
 H pre-slice warnings = 切片前警告

@@ -1,6 +1,7 @@
 G texture displacement = 纹理置换
 G parallel printing = 并行打印
 G texture = 纹理
+G volume = 体积
 G travel = 空驶
 G toolhead = 工具头
 G support = 支撑
@@ -12,4 +13,8 @@ G contouring = Z 层抗锯齿
 G brim = Brim
 G bridging = 搭桥
   toolhead collision volumes = 工具头碰撞体积
+  type 1 = 类型 1
   translucent filaments = 半透明耗材丝
+  step import = STEP 导入
+  prime volume = 预挤出体积
+  prime tower = 擦拭塔
