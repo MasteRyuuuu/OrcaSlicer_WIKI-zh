@@ -34,6 +34,11 @@
 "en": "Build and Test It Yourself"
 },
 {
+"indent": 4,
+"anchor": "code-from-other-projects",
+"en": "Code From Other Projects"
+},
+{
 "indent": 0,
 "anchor": "what-each-kind-of-pr-needs",
 "en": "What Each Kind of PR Needs"
@@ -152,6 +157,7 @@
 "how_to_wiki",
 "clang_tidy",
 "#other-ways-to-help",
+"https://github.com/OrcaSlicer/OrcaSlicer/blob/main/CONTRIBUTING.md#prs-we-dont-review",
 "https://github.com/OrcaSlicer/OrcaSlicer/blob/main/CONTRIBUTING.md#if-your-pr-is-closed",
 "how_to_download_pr_artifacts",
 "#opening-an-issue",
@@ -209,6 +215,13 @@
 "raw": "Build and Test It Yourself",
 "id": "build-and-test-it-yourself",
 "alt": "build-and-test-it-yourself"
+},
+{
+"level": 3,
+"en": "Code From Other Projects",
+"raw": "Code From Other Projects",
+"id": "code-from-other-projects",
+"alt": "code-from-other-projects"
 },
 {
 "level": 2,

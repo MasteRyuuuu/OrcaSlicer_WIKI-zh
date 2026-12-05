@@ -31,11 +31,15 @@ SVG or PNG texture image file to be used as a background for the print bed in th
 
 STL file defining the custom shape of the print bed.
 
+### From asset pack
+
+Next to each Load button, **From asset pack...** picks the texture or the model from an installed [resource printer asset]({{L1}}) pack. The preset then stores a portable reference, such as `orcacloud-asset/<plugin id>/bed.stl`, instead of a path on this computer, so the custom bed survives when the preset is shared or synced to another machine. A machine without the pack draws the vendor bed and shows an install notice; slicing is not blocked.
+
 ## Excluded bed area
 
 {{M1}}
 Unprintable area in XY plane. For example, X1 Series printers use the front left corner to cut filament during filament change. The area is expressed as polygon by points in following format: "XxY, XxY, ..."  
-It keeps models and printed material out of the area, but the toolhead can still travel through it, as the X1 does to cut the filament. To also keep the toolhead's moves out, set [Toolhead collision volumes]({{L1}}).
+It keeps models and printed material out of the area, but the toolhead can still travel through it, as the X1 does to cut the filament. To also keep the toolhead's moves out, set [Toolhead collision volumes]({{L2}}).
 
 ## Toolhead collision volumes
 
@@ -43,7 +47,7 @@ It keeps models and printed material out of the area, but the toolhead can still
 
 Obstacles the toolhead must not hit, such as bed clips, a tool dock, a camera arm or parts of the gantry. Each one is a polygon on the bed that can cover the full printable height or only a range of Z, so a low clip only blocks the first millimeters.
 
-Unlike the [Excluded bed area]({{L2}}), which only keeps material out, collision volumes are also kept clear by the toolhead's moves:
+Unlike the [Excluded bed area]({{L3}}), which only keeps material out, collision volumes are also kept clear by the toolhead's moves:
 
 - **Models:** an object that enters a volume, at any height where both exist, is reported as an error. It is checked for every nozzle it prints with.
 - **Generated material:** brims and supports are cut back so they don't print inside a volume.
@@ -54,9 +58,9 @@ The field is empty by default, and nothing changes until a volume is entered. Co
 
 ### Volume format
 
-Coordinates are in millimeters on the bed, as in the [Excluded bed area]({{L3}}).
+Coordinates are in millimeters on the bed, as in the [Excluded bed area]({{L4}}).
 
-- `XxY, XxY, ...` is a polygon that covers the full [Printable height]({{L4}}).
+- `XxY, XxY, ...` is a polygon that covers the full [Printable height]({{L5}}).
 - `ZMIN..ZMAX;XxY, XxY, ...` is a polygon that only covers the heights from ZMIN to ZMAX. Either one can be left out: `..10;` covers from the bed up to 10 mm, and `30..;` from 30 mm up to the printable height.
 - `|` separates volumes.
 
@@ -67,21 +71,21 @@ For example, a full-height volume in the front left corner and a second one from
 Z ranges are limited to the Printable height. An invalid definition is reported as an error.
 
 > [!TIP]
-> If you paste a definition in this format into the [Excluded bed area]({{L5}}), Orca offers to add it to the collision volumes instead. The Excluded bed area keeps its previous value.
+> If you paste a definition in this format into the [Excluded bed area]({{L6}}), Orca offers to add it to the collision volumes instead. The Excluded bed area keeps its previous value.
 
-[Arrange]({{L6}}) uses the bounding box of a non-convex volume, so it may keep objects further away than needed.
+[Arrange]({{L7}}) uses the bounding box of a non-convex volume, so it may keep objects further away than needed.
 
 ### Collision volume behavior
 
 Only shown for printers with more than one extruder. Sets how the volumes apply to each nozzle:
 
 - **Shared by all nozzles:** every nozzle uses the same volumes. This is the default.
-- **Toolhead-relative (nozzle offsets):** the volumes are entered once, as seen from the main nozzle (usually the first), and each other nozzle uses them shifted by the difference between its [Extruder offset]({{L7}}) and the main nozzle's. Every extruder must have an offset. The Excluded bed area isn't shifted.
-- **Individual per extruder:** hides the Toolhead collision volumes field and shows [Extruder collision volumes]({{L8}}) on each extruder's page instead. When this mode is selected and no extruder has volumes yet, the shared volumes are copied to every extruder.
+- **Toolhead-relative (nozzle offsets):** the volumes are entered once, as seen from the main nozzle (usually the first), and each other nozzle uses them shifted by the difference between its [Extruder offset]({{L8}}) and the main nozzle's. Every extruder must have an offset. The Excluded bed area isn't shifted.
+- **Individual per extruder:** hides the Toolhead collision volumes field and shows [Extruder collision volumes]({{L9}}) on each extruder's page instead. When this mode is selected and no extruder has volumes yet, the shared volumes are copied to every extruder.
 
 ### Extruder collision volumes
 
-The collision volumes of one extruder, in the **Individual per extruder** behavior. Set them in each extruder's page of the printer settings, with the same [format]({{L9}}) as the shared volumes. Leave it empty for an extruder with no collision volumes.
+The collision volumes of one extruder, in the **Individual per extruder** behavior. Set them in each extruder's page of the printer settings, with the same [format]({{L10}}) as the shared volumes. Leave it empty for an extruder with no collision volumes.
 
 Volumes follow the physical extruder that prints, not the filament.
 
@@ -89,7 +93,7 @@ Volumes follow the physical extruder that prints, not the filament.
 
 The footprint of each volume is shown on the bed. Volumes that apply only to some nozzles have a thin border in the color of their nozzle.
 
-**View > Show all collision volumes** (`Ctrl + Shift + K` by default, see [Keyboard Shortcuts]({{L10}})) shows every volume over its full height, even on an empty bed. It only changes the display, not the slicing or the G-code check, and is remembered across printers.
+**View > Show all collision volumes** (`Ctrl + Shift + K` by default, see [Keyboard Shortcuts]({{L11}})) shows every volume over its full height, even on an empty bed. It only changes the display, not the slicing or the G-code check, and is remembered across printers.
 
 ### Limitations
 
@@ -98,8 +102,8 @@ The footprint of each volume is shown on the bed. Volumes that apply only to som
 
 - **Firmware macros:** moves made inside a macro called from the G-code (e.g. `PRINT_START` on Klipper) can't be seen or checked.
 - **Homing:** after a homing command, the homed axes are unknown until the G-code moves to an explicit position. A move with an unknown Z is checked against every height.
-- **Extrusion:** only travel moves are rerouted. Extrusions aren't, and [skirts and draft shields]({{L11}}) aren't rebuilt around the volumes.
-- **Spiral Z-hop:** the circle a [Spiral Z-hop]({{L12}}) draws isn't taken into account when the travel is routed.
+- **Extrusion:** only travel moves are rerouted. Extrusions aren't, and [skirts and draft shields]({{L12}}) aren't rebuilt around the volumes.
+- **Spiral Z-hop:** the circle a [Spiral Z-hop]({{L13}}) draws isn't taken into account when the travel is routed.
 
 ## Printable height
 
@@ -113,7 +117,7 @@ Once enabled, you can select the bed type in the drop-down menu, corresponding b
 
 {{I1}}
 
-This also enabled you to set each bed type in the [filament settings]({{L13}}).
+This also enabled you to set each bed type in the [filament settings]({{L14}}).
 
 {{I2}}
 

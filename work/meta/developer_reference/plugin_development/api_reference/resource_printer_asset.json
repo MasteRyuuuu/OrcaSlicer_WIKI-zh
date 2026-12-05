@@ -1,0 +1,113 @@
+{
+"code": [
+[
+"```python",
+"import os",
+"import orca",
+"",
+"",
+"class BedPack(orca.resource_printer_asset.ResourcePrinterAssetPluginCapabilityBase):",
+"    def get_name(self):",
+"        return \"Voron Bed Pack\"",
+"",
+"    def get_asset_dir(self):",
+"        return os.path.join(os.path.dirname(__file__), \"bed\")",
+"",
+"",
+"@orca.plugin",
+"class BedPackPlugin(orca.base):",
+"    def register_capabilities(self):",
+"        orca.register_capability(BedPack)",
+"```"
+],
+[
+"```",
+"orcacloud-asset/<plugin id>/<file>",
+"```"
+]
+],
+"meta": [],
+"toc": [],
+"img": [],
+"link": [
+"resource_texture",
+"registry",
+"#references",
+"plugin_development#wheel-whl-plugins",
+"registry"
+],
+"url": [],
+"headings": [
+{
+"level": 1,
+"en": "Resource Printer Asset",
+"raw": "Resource Printer Asset",
+"id": "resource-printer-asset",
+"alt": "resource-printer-asset"
+},
+{
+"level": 2,
+"en": "What the pack is for",
+"raw": "What the pack is for",
+"id": "what-the-pack-is-for",
+"alt": "what-the-pack-is-for"
+},
+{
+"level": 2,
+"en": "Minimal Shape",
+"raw": "Minimal Shape",
+"id": "minimal-shape",
+"alt": "minimal-shape"
+},
+{
+"level": 2,
+"en": "The asset directory",
+"raw": "The asset directory",
+"id": "the-asset-directory",
+"alt": "the-asset-directory"
+},
+{
+"level": 2,
+"en": "References",
+"raw": "References",
+"id": "references",
+"alt": "references"
+},
+{
+"level": 2,
+"en": "Printer manifest",
+"raw": "Printer manifest",
+"id": "printer-manifest",
+"alt": "printer-manifest"
+},
+{
+"level": 2,
+"en": "Packaging",
+"raw": "Packaging",
+"id": "packaging",
+"alt": "packaging"
+},
+{
+"level": 2,
+"en": "Lifecycle",
+"raw": "Lifecycle",
+"id": "lifecycle",
+"alt": "lifecycle"
+},
+{
+"level": 2,
+"en": "Limitations",
+"raw": "Limitations",
+"id": "limitations",
+"alt": "limitations"
+},
+{
+"level": 2,
+"en": "See Also",
+"raw": "See Also",
+"id": "see-also",
+"alt": "see-also"
+}
+],
+"src": "developer_reference/plugin_development/api_reference/resource_printer_asset.md"
+}

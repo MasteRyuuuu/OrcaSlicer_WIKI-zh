@@ -114,32 +114,33 @@ fields live at the TOML root. Parsing is implemented in
 The detailed API reference is split into [Registry]({{L6}}),
 [Host]({{L7}}), [Host UI]({{L8}}), [Lifecycle Events]({{L9}}),
 [Script]({{L10}}), [Pages]({{L11}}), [Slicing Pipeline]({{L12}}),
-[Resource Texture]({{L13}}), and
-[Printer Agent]({{L14}}). The summary below covers the main symbols
+[Resource Texture]({{L13}}), [Resource Printer Asset]({{L14}}), and
+[Printer Agent]({{L15}}). The summary below covers the main symbols
 used when writing a plugin.
 
 The interpreter exposes a single embedded module named **`orca`**
 (`PYBIND11_EMBEDDED_MODULE(orca, ...)` in `PythonPluginBridge.cpp`). It provides the capability
 base classes, the package base, and capability registration, plus the **`orca.host`** submodule
 for read-only access to the live slicer model graph, presets, and mesh geometry (see
-[The `orca.host` module]({{L15}})). It contains:
+[The `orca.host` module]({{L16}})). It contains:
 
 | Symbol | Kind | Members / purpose |
 |---|---|---|
-| `orca.PluginType` | enum | `PrinterConnection`, `Pages`, `Analysis`, `Importer`, `Exporter`, `Visualization`, `Script`, `SlicingPipeline`, `ResourceTexture`, `Unknown` |
+| `orca.PluginType` | enum | `PrinterConnection`, `Pages`, `Analysis`, `Importer`, `Exporter`, `Visualization`, `Script`, `SlicingPipeline`, `ResourceTexture`, `ResourcePrinterAsset`, `Unknown` |
 | `orca.PluginResult` | enum | `Success`, `Skipped`, `RecoverableError`, `FatalError` |
 | `orca.PluginContext` | class | base context, field `orca_version: str` |
 | `orca.ExecutionResult` | class | fields `status`, `message`, `data`; factories below |
-| `orca.LifecycleEvent`, `orca.LifecycleEvtCode`, `orca.LifecycleEventContext` | enum / enum / class | the event, outcome code and payload passed to `on_lifecycle_event` ([Lifecycle Events]({{L16}})) |
+| `orca.LifecycleEvent`, `orca.LifecycleEvtCode`, `orca.LifecycleEventContext` | enum / enum / class | the event, outcome code and payload passed to `on_lifecycle_event` ([Lifecycle Events]({{L17}})) |
 | `orca.PythonPluginBase` | class | the root **capability** base; subclasses must implement `get_name()` |
 | `orca.base` | class | the **package** base; subclass it and override `register_capabilities()` |
 | `orca.plugin` | decorator | marks the single package class for the file (exactly one per file) |
 | `orca.register_capability(cls)` | function | register one capability class; call it inside `register_capabilities()` |
-| `orca.request_permissions(...)` | function | declare filesystem, network, process, and thread permissions up front; one combined prompt after registration ([Registry]({{L17}})) |
-| `orca.pages` | submodule | [Pages]({{L18}}): `PagesPluginCapabilityBase`, a plugin tab in the main window |
-| `orca.slicing` | submodule | [Slicing Pipeline]({{L19}}): `Step`, `SlicingPipelineContext`, `SlicingPipelineCapabilityBase` |
+| `orca.request_permissions(...)` | function | declare filesystem, network, process, and thread permissions up front; one combined prompt after registration ([Registry]({{L18}})) |
+| `orca.pages` | submodule | [Pages]({{L19}}): `PagesPluginCapabilityBase`, a plugin tab in the main window |
+| `orca.slicing` | submodule | [Slicing Pipeline]({{L20}}): `Step`, `SlicingPipelineContext`, `SlicingPipelineCapabilityBase` |
 | `orca.script` | submodule | `ScriptPluginCapabilityBase` |
 | `orca.resource_texture` | submodule | `ResourceTexturePluginCapabilityBase` and `get_texture_dir()` |
+| `orca.resource_printer_asset` | submodule | `ResourcePrinterAssetPluginCapabilityBase` and `get_asset_dir()` |
 | `orca.printer_agent` | submodule | `PrinterAgentBase` and its data types |
 | `orca.host` | submodule | read-only host access: live `Model` graph, presets/bundle, and zero-copy mesh geometry |
 
@@ -357,14 +358,14 @@ read-only API.
 
 **Notifications:** `orca.host.ui.push_notification(level, text, hyper_text="", on_click=None)`
 shows a notification in the 3D view, optionally with a clickable link. See
-[Plater Notifications]({{L20}}).
+[Plater Notifications]({{L21}}).
 
 #### 3. Registration
 
 Registration has two parts, both resolved at **module import / load time**.
 
 **Capabilities** - each capability is a class that subclasses a typed base (see
-[Capability types and entry points]({{L21}})) and implements
+[Capability types and entry points]({{L22}})) and implements
 `get_name(self) -> str`. The name is how the capability appears in the UI and how presets
 refer to it, so it must be **unique within the plugin** and **must not contain a `;`**. That
 character is reserved as a separator in preset references, and a `;` in a capability name
@@ -382,7 +383,7 @@ arguments), calls `register_capabilities()`, then instantiates each registered c
 during registration and shown as **one combined Yes/No dialog after `register_capabilities()`
 returns and before any capability instance is created**. Targets already granted to the plugin
 are not asked for again, and denying the request aborts the load with an error. See
-[Registry]({{L22}}) for the parameters and [Plugin Audit Hook]({{L23}})
+[Registry]({{L23}}) for the parameters and [Plugin Audit Hook]({{L24}})
 for how the grants are enforced.
 
 Rules enforced when a plugin loads (most in `PythonPluginBridge.cpp`):
@@ -440,12 +441,12 @@ Each typed base defines the method(s) OrcaSlicer will call and the type returned
 `on_load()` / `on_unload()` are optional and available on every capability (defaults do
 nothing). Any capability can also override `on_lifecycle_event(event, ctx)` to observe
 application events (project open/save, slicing, object and plate edits, presets, printer and
-job activity); see [Lifecycle Events]({{L24}}).
+job activity); see [Lifecycle Events]({{L25}}).
 
 The API Reference keeps the per-module details in separate pages:
-[Script]({{L25}}), [Pages]({{L26}}), [Slicing Pipeline]({{L27}}),
-[Resource Texture]({{L28}}), and
-[Printer Agent]({{L29}}).
+[Script]({{L26}}), [Pages]({{L27}}), [Slicing Pipeline]({{L28}}),
+[Resource Texture]({{L29}}), [Resource Printer Asset]({{L30}}), and
+[Printer Agent]({{L31}}).
 
 | Base class | `get_type()` returns | Required methods | Invoked by |
 |---|---|---|---|
@@ -454,6 +455,7 @@ The API Reference keeps the per-module details in separate pages:
 | `orca.slicing.SlicingPipelineCapabilityBase` | `SlicingPipeline` | `get_name()`, `execute(self, ctx) -> ExecutionResult` | configured slicing steps and **G-code export / post-processing** |
 | `orca.printer_agent.PrinterAgentBase` | `PrinterConnection` | `get_name()` + ~30 agent methods (`get_agent_info`, `connect_printer`, ...) | the **network / printer-agent** layer on load; it receives print jobs only when **Preferences > Developer > Experimental Features > Use printer agents instead of print hosts** is enabled (off by default), and the printer preset's `printer_agent` field selects the agent ID |
 | `orca.resource_texture.ResourceTexturePluginCapabilityBase` | `ResourceTexture` | `get_name()`, `get_texture_dir(self) -> str` | OrcaSlicer, when the capability is materialized |
+| `orca.resource_printer_asset.ResourcePrinterAssetPluginCapabilityBase` | `ResourcePrinterAsset` | `get_name()`, `get_asset_dir(self) -> str` | OrcaSlicer, when the capability is materialized; the files are offered in the **Bed Shape** dialog |
 
 > [!NOTE]
 > `get_name()` is required; `get_type()` usually is not. Every capability must implement
@@ -500,7 +502,7 @@ the live slicing graph during geometry steps. At `Step.psGCodePostProcess`, the 
 > prompt at all; a `secrets`/`cert`/`conf`-like path is blocked outright, with no prompt
 > either. To avoid first-use prompts, declare what you need with
 > `orca.request_permissions(...)` in `register_capabilities()`. See
-> [Plugin Audit Hook]({{L30}}).
+> [Plugin Audit Hook]({{L32}}).
 
 ### Complete Examples
 
@@ -518,7 +520,7 @@ script capability.
 > `get_name()` is what the preset stores. The full reference saved alongside it is
 > `<plugin_name>;<cloud_uuid>;<capability_name>`, which is why a
 > capability name may not contain `;`. See
-> [Plugin references in presets]({{L31}}) for how this
+> [Plugin references in presets]({{L33}}) for how this
 > is used to restore missing plugins.
 
 ### Dependencies
@@ -590,7 +592,7 @@ session log via Boost.
   `orca.request_permissions(...)` dialog. Fix it, then reload.
 - **Anything blocked with a `PermissionError`** -> the user answered "No" to the audit
   hook's prompt for that operation (or it was auto-denied). See the *Debugging* section of
-  [Plugin Audit Hook]({{L32}}) and the `[AUDIT BLOCKED]` log line.
+  [Plugin Audit Hook]({{L34}}) and the `[AUDIT BLOCKED]` log line.
 
 **Prefer returning a result over raising** for failures you anticipate:
 `ExecutionResult.failure(orca.PluginResult.RecoverableError, "clear user-facing reason")`
@@ -623,7 +625,7 @@ Tips:
   path with `secret`/`cert`/`conf` in it, that it's categorically denied and was never
   prompted for at all. Off the main thread a prompt is posted asynchronously and the current
   attempt is denied; accepting it lets a later attempt through. See
-  [Plugin Audit Hook]({{L33}}).
+  [Plugin Audit Hook]({{L35}}).
 
 ## Part 2: Adding a New Plugin Type in C++
 
@@ -706,7 +708,7 @@ Python traceback, and open the audit context.
 > [!IMPORTANT]
 > Every new trampoline method must go through `ORCA_PY_OVERRIDE_AUDITED` (or call
 > `ORCA_PY_AUDIT_SCOPE()` directly if you need to hand-unpack the Python return value). There
-> is no mode to choose — read [Plugin Audit Hook]({{L34}}) to understand what gets
+> is no mode to choose — read [Plugin Audit Hook]({{L36}}) to understand what gets
 > prompted and persisted for the events your new type's Python surface can trigger.
 
 ### Step 4: Register the Python Bindings
@@ -735,7 +737,7 @@ only add your type-specific submodule.
 Auditing is not optional. Each trampoline method you wrote in Step 3 already opens an audit
 context through `ORCA_PY_OVERRIDE_AUDITED`, so any filesystem/network/process operation your
 type's Python surface performs is automatically categorized, prompted, and (for most
-categories) persisted per plugin — see [Plugin Audit Hook]({{L35}}) for the
+categories) persisted per plugin — see [Plugin Audit Hook]({{L37}}) for the
 category table. If your type performs a sensitive operation the current event map doesn't
 cover, add the CPython event to `audit_event_categories` in `PluginAuditManager.cpp` rather
 than inventing a parallel check. Read the audit doc before finalizing your trampoline.
@@ -751,6 +753,7 @@ that matches your type and model it on an existing one:
 | `script` | `PluginsDialog.cpp` (Run action) | `get_plugin_capability_by_name(...)`, `dynamic_pointer_cast<ScriptPluginCapability>(cap->instance)`, call `execute()` |
 | `printerAgent` | `NetworkAgentFactory.cpp`, wired in `GUI_App.cpp` | register via `subscribe_on_capability_load_callback` / `subscribe_on_capability_unload_callback`; the callback filters by `capability.type == PluginCapabilityType::PrinterConnection`, then registers/deregisters an agent |
 | `resourceTexture` | `GUI_App.cpp` (`init_plugin_gui_wiring`) | register via the capability load/unload callbacks; the callback filters by `capability.type == PluginCapabilityType::ResourceTexture` and updates `PluginResourceTextures`, which consumers read a pack's cached directory from |
+| `resourcePrinterAsset` | `GUI_App.cpp` (`init_plugin_gui_wiring`) | register via the capability load/unload callbacks; the callback filters by `capability.type == PluginCapabilityType::ResourcePrinterAsset` and updates `PluginPrinterAssets`, which the **Bed Shape** dialog and `Plater::set_bed_shape` read a pack's files from |
 
 For your new type, add a call site (or an on-capability-load callback) that:
 
@@ -787,7 +790,7 @@ around lines 615-623):
 4. **Bindings**: `pluginTypes/<type>/<Type>PluginCapability.cpp` `RegisterBindings`, then call it from
    `bind_python_api` in `PythonPluginBridge.cpp`.
 5. **Audit**: confirm the events your type's Python surface can trigger are categorized
-   correctly per [Plugin Audit Hook]({{L36}}).
+   correctly per [Plugin Audit Hook]({{L38}}).
 6. **Workflow**: add a call site / on-load callback that casts and invokes; gate it so an
    absent type is a no-op.
 7. **Build**: add the files to `src/slic3r/CMakeLists.txt`.
@@ -803,7 +806,7 @@ Verification is primarily manual, with targeted Catch2 tests where the logic is 
   Plugins dialog, and confirm it appears with the correct name and version and that each
   registered capability is listed (with the expected type). A plugin that fails to load shows
   its error in the Diagnostics tab (see
-  [How errors are surfaced]({{L37}})).
+  [How errors are surfaced]({{L39}})).
 - **Execution** - script plugins: use the dialog **Run** action. Slicing-pipeline plugins:
   run a slice/export and confirm the plugin ran (e.g. its effect on the G-code, plus log
   output). Printer-agent plugins: verify the agent registers on load and deregisters on
@@ -835,7 +838,7 @@ running interpreter or GUI. For example:
   `is_inside_allowed_root`, `is_denied_path_keyword`) that `tests/slic3rutils/test_plugin_audit.cpp`
   already covers: inside/outside roots, read-only roots, `..` traversal, read vs write,
   denied filenames and keywords. See
-  [Plugin Audit Hook]({{L38}}).
+  [Plugin Audit Hook]({{L40}}).
 - Type-string round-trips (`plugin_capability_type_from_string` / `plugin_capability_type_to_string`).
 
 Anything that requires the embedded interpreter, file installs, or GUI dialogs is currently
@@ -872,4 +875,4 @@ best covered by the manual steps above.
 | `src/slic3r/GUI/PluginsDialog.cpp` | Plugins dialog: details/error area, script **Run**, error dialogs |
 | `src/slic3r/GUI/PostProcessor.cpp` | resolves the preset's plugin refs and invokes post-processing (G-code) capabilities during export |
 | `src/slic3r/CMakeLists.txt` (~609-623) | build list for plugin sources |
-| [Plugin Audit Hook]({{L39}}) | the audit hook: categories, prompting/persistence, extending it |
+| [Plugin Audit Hook]({{L41}}) | the audit hook: categories, prompting/persistence, extending it |

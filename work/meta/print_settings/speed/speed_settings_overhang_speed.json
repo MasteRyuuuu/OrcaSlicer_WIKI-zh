@@ -122,6 +122,8 @@
 "#speed",
 "#bridge-speed",
 "quality_settings_line_width",
+"#slow-down-for-curled-perimeters",
+"#bridge-speed",
 "speed_settings_other_layers_speed#outer-wall",
 "speed_settings_other_layers_speed#inner-wall",
 "speed_settings_other_layers_speed#volumetric-speeds",

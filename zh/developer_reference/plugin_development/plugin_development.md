@@ -69,26 +69,27 @@ OrcaSlicer 从 PEP 723 *内联脚本元数据*块中读取身份信息和依赖�
 
 #### 2. 插件 API
 
-详细的 API 参考分为[注册]({{L6}})、[宿主]({{L7}})、[宿主 UI]({{L8}})、[生命周期事件]({{L9}})、[脚本]({{L10}})、[页面]({{L11}})、[切片流水线]({{L12}})、[资源纹理]({{L13}})和[打印机代理]({{L14}})几部分。下面的摘要介绍编写插件时用到的主要符号。
+详细的 API 参考分为[注册]({{L6}})、[宿主]({{L7}})、[宿主 UI]({{L8}})、[生命周期事件]({{L9}})、[脚本]({{L10}})、[页面]({{L11}})、[切片流水线]({{L12}})、[资源纹理]({{L13}})、[资源打印机素材]({{L14}})和[打印机代理]({{L15}})几部分。下面的摘要介绍编写插件时用到的主要符号。
 
-解释器只提供一个名为 **`orca`** 的内嵌模块（`PythonPluginBridge.cpp` 中的 `PYBIND11_EMBEDDED_MODULE(orca, ...)`）。它提供功能基类、包基类和功能注册，还有 **`orca.host`** 子模块，用于只读访问实时的切片模型图、预设和网格几何（参见 [`orca.host` 模块]({{L15}})）。其中包含：
+解释器只提供一个名为 **`orca`** 的内嵌模块（`PythonPluginBridge.cpp` 中的 `PYBIND11_EMBEDDED_MODULE(orca, ...)`）。它提供功能基类、包基类和功能注册，还有 **`orca.host`** 子模块，用于只读访问实时的切片模型图、预设和网格几何（参见 [`orca.host` 模块]({{L16}})）。其中包含：
 
 | 符号 | 种类 | 成员 / 用途 |
 |---|---|---|
-| `orca.PluginType` | 枚举 | `PrinterConnection`、`Pages`、`Analysis`、`Importer`、`Exporter`、`Visualization`、`Script`、`SlicingPipeline`、`ResourceTexture`、`Unknown` |
+| `orca.PluginType` | 枚举 | `PrinterConnection`、`Pages`、`Analysis`、`Importer`、`Exporter`、`Visualization`、`Script`、`SlicingPipeline`、`ResourceTexture`、`ResourcePrinterAsset`、`Unknown` |
 | `orca.PluginResult` | 枚举 | `Success`、`Skipped`、`RecoverableError`、`FatalError` |
 | `orca.PluginContext` | 类 | 基础上下文，字段 `orca_version: str` |
 | `orca.ExecutionResult` | 类 | 字段 `status`、`message`、`data`；工厂方法见下文 |
-| `orca.LifecycleEvent`、`orca.LifecycleEvtCode`、`orca.LifecycleEventContext` | 枚举 / 枚举 / 类 | 传给 `on_lifecycle_event` 的事件、结果代码和数据（[生命周期事件]({{L16}})） |
+| `orca.LifecycleEvent`、`orca.LifecycleEvtCode`、`orca.LifecycleEventContext` | 枚举 / 枚举 / 类 | 传给 `on_lifecycle_event` 的事件、结果代码和数据（[生命周期事件]({{L17}})） |
 | `orca.PythonPluginBase` | 类 | 根**功能**基类；子类必须实现 `get_name()` |
 | `orca.base` | 类 | **包**基类；继承它并重写 `register_capabilities()` |
 | `orca.plugin` | 装饰器 | 标记文件中唯一的包类（每个文件恰好一个） |
 | `orca.register_capability(cls)` | 函数 | 注册一个功能类；在 `register_capabilities()` 内部调用 |
-| `orca.request_permissions(...)` | 函数 | 预先声明文件系统、网络、进程和线程权限；注册后合并为一次提示（[注册]({{L17}})） |
-| `orca.pages` | 子模块 | [页面]({{L18}})：`PagesPluginCapabilityBase`，主窗口中的插件选项卡 |
-| `orca.slicing` | 子模块 | [切片流水线]({{L19}})：`Step`、`SlicingPipelineContext`、`SlicingPipelineCapabilityBase` |
+| `orca.request_permissions(...)` | 函数 | 预先声明文件系统、网络、进程和线程权限；注册后合并为一次提示（[注册]({{L18}})） |
+| `orca.pages` | 子模块 | [页面]({{L19}})：`PagesPluginCapabilityBase`，主窗口中的插件选项卡 |
+| `orca.slicing` | 子模块 | [切片流水线]({{L20}})：`Step`、`SlicingPipelineContext`、`SlicingPipelineCapabilityBase` |
 | `orca.script` | 子模块 | `ScriptPluginCapabilityBase` |
 | `orca.resource_texture` | 子模块 | `ResourceTexturePluginCapabilityBase` 和 `get_texture_dir()` |
+| `orca.resource_printer_asset` | 子模块 | `ResourcePrinterAssetPluginCapabilityBase` 和 `get_asset_dir()` |
 | `orca.printer_agent` | 子模块 | `PrinterAgentBase` 及其数据类型 |
 | `orca.host` | 子模块 | 只读的宿主访问：实时 `Model` 图、预设/配置包，以及零拷贝的网格几何 |
 
@@ -236,19 +237,19 @@ OrcaSlicer 从 PEP 723 *内联脚本元数据*块中读取身份信息和依赖�
 
 `host_ui_panel.py` 是一个非模态交互面板的示例，可以浏览整个只读的 `orca.host` API。
 
-**通知：** `orca.host.ui.push_notification(level, text, hyper_text="", on_click=None)` 在 3D 视图中显示一条通知，可以附带一个可单击的链接。参见[盘面通知]({{L20}})。
+**通知：** `orca.host.ui.push_notification(level, text, hyper_text="", on_click=None)` 在 3D 视图中显示一条通知，可以附带一个可单击的链接。参见[盘面通知]({{L21}})。
 
 #### 3. 注册
 
 注册分为两部分，都在**模块导入/加载时**完成。
 
-**功能**——每项功能都是一个类，继承某个有类型的基类（参见[功能类型和入口点]({{L21}})），并实现 `get_name(self) -> str`。名称决定了功能在界面中如何显示、预设如何引用它，因此它必须**在插件内唯一**，并且**不能包含 `;`**。这个字符被保留为预设引用中的分隔符，功能名称中出现 `;` 会导致加载失败。
+**功能**——每项功能都是一个类，继承某个有类型的基类（参见[功能类型和入口点]({{L22}})），并实现 `get_name(self) -> str`。名称决定了功能在界面中如何显示、预设如何引用它，因此它必须**在插件内唯一**，并且**不能包含 `;`**。这个字符被保留为预设引用中的分隔符，功能名称中出现 `;` 会导致加载失败。
 
 **包**——每个文件中恰好有一个类用 `@orca.plugin` 装饰并继承 `orca.base`。它的 `register_capabilities(self)` 方法为你想提供的每个功能类各调用一次 `orca.register_capability(Cls)`：
 
 {{C11}}
 
-OrcaSlicer 实例化包类（必须能以 `SamplePlugin()` 的形式无参数调用），调用 `register_capabilities()`，然后实例化每项已注册的功能。`orca.request_permissions(...)` 是可选的；调用它时，声明会在注册期间收集起来，并**在 `register_capabilities()` 返回之后、创建任何功能实例之前，显示为一个合并的"是/否"对话框**。已经授予该插件的目标不会再次询问，拒绝请求则会以错误中止加载。参数见[注册]({{L22}})，授权如何强制执行见[插件审计钩子]({{L23}})。
+OrcaSlicer 实例化包类（必须能以 `SamplePlugin()` 的形式无参数调用），调用 `register_capabilities()`，然后实例化每项已注册的功能。`orca.request_permissions(...)` 是可选的；调用它时，声明会在注册期间收集起来，并**在 `register_capabilities()` 返回之后、创建任何功能实例之前，显示为一个合并的"是/否"对话框**。已经授予该插件的目标不会再次询问，拒绝请求则会以错误中止加载。参数见[注册]({{L23}})，授权如何强制执行见[插件审计钩子]({{L24}})。
 
 插件加载时强制执行的规则（大部分位于 `PythonPluginBridge.cpp`）：
 
@@ -282,9 +283,9 @@ OrcaSlicer 实例化包类（必须能以 `SamplePlugin()` 的形式无参数调
 
 ### 功能类型和入口点
 
-每个有类型的基类都定义了 OrcaSlicer 将会调用的方法，以及 `get_type()` 返回的类型。每项功能都**必须**实现 `get_name(self) -> str`。生命周期钩子 `on_load()` / `on_unload()` 是可选的，每项功能都可以使用（默认什么也不做）。任何功能还可以重写 `on_lifecycle_event(event, ctx)` 来观察应用程序事件（项目打开/保存、切片、对象和盘的编辑、预设、打印机和任务活动）；参见[生命周期事件]({{L24}})。
+每个有类型的基类都定义了 OrcaSlicer 将会调用的方法，以及 `get_type()` 返回的类型。每项功能都**必须**实现 `get_name(self) -> str`。生命周期钩子 `on_load()` / `on_unload()` 是可选的，每项功能都可以使用（默认什么也不做）。任何功能还可以重写 `on_lifecycle_event(event, ctx)` 来观察应用程序事件（项目打开/保存、切片、对象和盘的编辑、预设、打印机和任务活动）；参见[生命周期事件]({{L25}})。
 
-API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[页面]({{L26}})、[切片流水线]({{L27}})、[资源纹理]({{L28}})和[打印机代理]({{L29}})。
+API 参考把各模块的细节放在单独的页面中：[脚本]({{L26}})、[页面]({{L27}})、[切片流水线]({{L28}})、[资源纹理]({{L29}})、[资源打印机素材]({{L30}})和[打印机代理]({{L31}})。
 
 | 基类 | `get_type()` 返回 | 必需的方法 | 调用者 |
 |---|---|---|---|
@@ -293,6 +294,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 | `orca.slicing.SlicingPipelineCapabilityBase` | `SlicingPipeline` | `get_name()`、`execute(self, ctx) -> ExecutionResult` | 配置的切片步骤，以及 **G-code 导出 / 后处理** |
 | `orca.printer_agent.PrinterAgentBase` | `PrinterConnection` | `get_name()` + 约 30 个代理方法（`get_agent_info`、`connect_printer`……） | 加载时的**网络 / 打印机代理**层；只有在启用**偏好设置 > 开发者 > 实验性功能 > 使用打印机代理替代打印主机**（默认关闭）时，它才会收到打印任务，并由打印机预设的 `printer_agent` 字段选择代理 ID |
 | `orca.resource_texture.ResourceTexturePluginCapabilityBase` | `ResourceTexture` | `get_name()`、`get_texture_dir(self) -> str` | 功能被具体化时由 OrcaSlicer 调用 |
+| `orca.resource_printer_asset.ResourcePrinterAssetPluginCapabilityBase` | `ResourcePrinterAsset` | `get_name()`、`get_asset_dir(self) -> str` | 功能被具体化时由 OrcaSlicer 调用；其中的文件会在**热床形状**对话框中提供 |
 
 > [!NOTE]
 > `get_name()` 是必需的；`get_type()` 通常不是。每项功能都必须实现 `get_name()`。它在根基类上是纯虚函数，缺少重写会导致加载失败。有类型的 C++ 基类已经实现了 `get_type()`（例如 `ScriptPluginCapability::get_type()` 返回 `Script`），所以继承*有类型*基类的子类**不需要**重写它。只有直接继承**根**基类 `orca.PythonPluginBase` 的功能，才必须自己设置 `get_type()`。
@@ -315,7 +317,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 | `cancelled()` | 当前打印是否已被取消 |
 
 > [!IMPORTANT]
-> 文件系统、网络、进程和创建线程的访问都会受到审计。`execute()` 运行期间，敏感操作（读取/写入/创建/删除文件、HTTP/套接字连接、启动进程或启动线程）会用一个写明目标的"是/否"对话框提示用户；选择"是"之后会为该插件记住，同一目标不会再次提示。创建线程的权限按插件授予一次：之后在新线程中执行的工作**不会**受到审计。在预先确定的允许文件夹中进行的操作——`data_dir()`、只读的 `resources_dir()`，或（在 `psGCodePostProcess` 时）当前 G-code 文件所在的文件夹——完全不需要提示；类似 `secrets`/`cert`/`conf` 的路径则直接被阻止，同样不会提示。为了避免首次使用时的提示，请在 `register_capabilities()` 中用 `orca.request_permissions(...)` 声明你需要的权限。参见[插件审计钩子]({{L30}})。
+> 文件系统、网络、进程和创建线程的访问都会受到审计。`execute()` 运行期间，敏感操作（读取/写入/创建/删除文件、HTTP/套接字连接、启动进程或启动线程）会用一个写明目标的"是/否"对话框提示用户；选择"是"之后会为该插件记住，同一目标不会再次提示。创建线程的权限按插件授予一次：之后在新线程中执行的工作**不会**受到审计。在预先确定的允许文件夹中进行的操作——`data_dir()`、只读的 `resources_dir()`，或（在 `psGCodePostProcess` 时）当前 G-code 文件所在的文件夹——完全不需要提示；类似 `secrets`/`cert`/`conf` 的路径则直接被阻止，同样不会提示。为了避免首次使用时的提示，请在 `register_capabilities()` 中用 `orca.request_permissions(...)` 声明你需要的权限。参见[插件审计钩子]({{L32}})。
 
 ### 完整示例
 
@@ -328,7 +330,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 {{C13}}
 
 > [!NOTE]
-> 当某项功能被选为某个设置的值时（例如后处理功能），预设中保存的是它的 `get_name()`。与之一起保存的完整引用是 `<plugin_name>;<cloud_uuid>;<capability_name>`，这正是功能名称不能包含 `;` 的原因。关于如何利用它来恢复缺失的插件，请参见[预设中的插件引用]({{L31}})。
+> 当某项功能被选为某个设置的值时（例如后处理功能），预设中保存的是它的 `get_name()`。与之一起保存的完整引用是 `<plugin_name>;<cloud_uuid>;<capability_name>`，这正是功能名称不能包含 `;` 的原因。关于如何利用它来恢复缺失的插件，请参见[预设中的插件引用]({{L33}})。
 
 ### 依赖
 
@@ -370,7 +372,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 
 - **消息框** -> 阅读消息内容，然后打开 `python_*.log` 查看回溯中的文件和行号。对话框只显示消息，不显示调用栈。
 - **详细信息区域 / 诊断中的错误** -> 插件没有加载；通常是注册问题（功能没有继承有类型的基类、缺少 `get_name()`、功能名称重复，或者没有 `@orca.plugin` 包类）、导入错误，或者 `orca.request_permissions(...)` 对话框被拒绝。修复后重新加载。
-- **任何被 `PermissionError` 阻止的操作** -> 用户对审计钩子针对该操作的提示回答了"否"（或被自动拒绝）。参见[插件审计钩子]({{L32}})中的*调试*一节，以及日志中的 `[AUDIT BLOCKED]` 行。
+- **任何被 `PermissionError` 阻止的操作** -> 用户对审计钩子针对该操作的提示回答了"否"（或被自动拒绝）。参见[插件审计钩子]({{L34}})中的*调试*一节，以及日志中的 `[AUDIT BLOCKED]` 行。
 
 对于可以预料到的失败，**优先返回结果而不是抛出异常**：`ExecutionResult.failure(orca.PluginResult.RecoverableError, "clear user-facing reason")` 会给用户一条清晰的消息。真正的程序错误才抛出异常；这样日志中会有完整的回溯供你调试。
 
@@ -388,7 +390,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 
 - 确认插件在插件对话框中显示了正确的名称和版本，并且**你注册的每项功能**都出现在其可展开的功能列表中（类型也符合预期）。从未传给 `orca.register_capability` 的功能不会出现。
 - 使用小而快的输入进行开发；对于切片流水线插件，准备一个很小的测试模型，让每次导出循环都很快。
-- 记住，文件系统/网络/进程/线程操作在每个插件首次使用时都会提示：意外出现的 `PermissionError` 通常意味着之前某次提示被回答了"否"——或者对于路径中带有 `secret`/`cert`/`conf` 的情况，它被直接拒绝，根本没有提示过。在非主线程上，提示会被异步发出，而本次尝试会被拒绝；接受提示后，之后的尝试才会放行。参见[插件审计钩子]({{L33}})。
+- 记住，文件系统/网络/进程/线程操作在每个插件首次使用时都会提示：意外出现的 `PermissionError` 通常意味着之前某次提示被回答了"否"——或者对于路径中带有 `secret`/`cert`/`conf` 的情况，它被直接拒绝，根本没有提示过。在非主线程上，提示会被异步发出，而本次尝试会被拒绝；接受提示后，之后的尝试才会放行。参见[插件审计钩子]({{L35}})。
 
 ## 第 2 部分：在 C++ 中添加新的插件类型
 
@@ -437,7 +439,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 | `ret, base, name, ...` | 标准的 pybind11 重写参数 |
 
 > [!IMPORTANT]
-> 每个新的 trampoline 方法都必须经过 `ORCA_PY_OVERRIDE_AUDITED`（如果需要手动解包 Python 返回值，则直接调用 `ORCA_PY_AUDIT_SCOPE()`）。这里没有模式可选——请阅读[插件审计钩子]({{L34}})，了解你的新类型的 Python 接口可能触发的事件中，哪些会提示用户、哪些会被持久保存。
+> 每个新的 trampoline 方法都必须经过 `ORCA_PY_OVERRIDE_AUDITED`（如果需要手动解包 Python 返回值，则直接调用 `ORCA_PY_AUDIT_SCOPE()`）。这里没有模式可选——请阅读[插件审计钩子]({{L36}})，了解你的新类型的 Python 接口可能触发的事件中，哪些会提示用户、哪些会被持久保存。
 
 ### 第 4 步：注册 Python 绑定
 
@@ -453,7 +455,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 
 ### 第 5 步：添加审计钩子
 
-审计不是可选的。你在第 3 步中编写的每个 trampoline 方法都已经通过 `ORCA_PY_OVERRIDE_AUDITED` 开启了审计上下文，所以你的类型的 Python 接口执行的任何文件系统/网络/进程操作都会被自动分类、提示用户，并（对大多数类别）按插件持久保存——类别表参见[插件审计钩子]({{L35}})。如果你的类型执行了当前事件映射没有覆盖的敏感操作，请把相应的 CPython 事件添加到 `PluginAuditManager.cpp` 中的 `audit_event_categories`，而不是另外发明一套平行的检查。在最终确定 trampoline 之前，请先阅读审计文档。
+审计不是可选的。你在第 3 步中编写的每个 trampoline 方法都已经通过 `ORCA_PY_OVERRIDE_AUDITED` 开启了审计上下文，所以你的类型的 Python 接口执行的任何文件系统/网络/进程操作都会被自动分类、提示用户，并（对大多数类别）按插件持久保存——类别表参见[插件审计钩子]({{L37}})。如果你的类型执行了当前事件映射没有覆盖的敏感操作，请把相应的 CPython 事件添加到 `PluginAuditManager.cpp` 中的 `audit_event_categories`，而不是另外发明一套平行的检查。在最终确定 trampoline 之前，请先阅读审计文档。
 
 ### 第 6 步：把类型接入 OrcaSlicer 的工作流程
 
@@ -465,6 +467,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 | `script` | `PluginsDialog.cpp`（运行操作） | `get_plugin_capability_by_name(...)`，`dynamic_pointer_cast<ScriptPluginCapability>(cap->instance)`，调用 `execute()` |
 | `printerAgent` | `NetworkAgentFactory.cpp`，在 `GUI_App.cpp` 中接入 | 通过 `subscribe_on_capability_load_callback` / `subscribe_on_capability_unload_callback` 注册；回调按 `capability.type == PluginCapabilityType::PrinterConnection` 过滤，然后注册/注销一个代理 |
 | `resourceTexture` | `GUI_App.cpp`（`init_plugin_gui_wiring`） | 通过功能加载/卸载回调注册；回调按 `capability.type == PluginCapabilityType::ResourceTexture` 过滤，并更新 `PluginResourceTextures`，使用方从中读取资源包的缓存目录 |
+| `resourcePrinterAsset` | `GUI_App.cpp`（`init_plugin_gui_wiring`） | 通过功能加载/卸载回调注册；回调按 `capability.type == PluginCapabilityType::ResourcePrinterAsset` 过滤，并更新 `PluginPrinterAssets`，**热床形状**对话框和 `Plater::set_bed_shape` 从中读取资源包的文件 |
 
 对于你的新类型，添加一个调用点（或一个功能加载回调），它应当：
 
@@ -487,7 +490,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 2. **约定**：`pluginTypes/<type>/<Type>PluginCapability.hpp`——基类 + 上下文 + 结果 + 静态的 `RegisterBindings`。
 3. **trampoline**：`pluginTypes/<type>/<Type>PluginCapabilityTrampoline.hpp`——通过 `ORCA_PY_OVERRIDE_AUDITED` 转发每个虚函数。
 4. **绑定**：`pluginTypes/<type>/<Type>PluginCapability.cpp` 中的 `RegisterBindings`，然后在 `PythonPluginBridge.cpp` 的 `bind_python_api` 中调用它。
-5. **审计**：按照[插件审计钩子]({{L36}})确认你的类型的 Python 接口可能触发的事件都被正确分类。
+5. **审计**：按照[插件审计钩子]({{L38}})确认你的类型的 Python 接口可能触发的事件都被正确分类。
 6. **工作流程**：添加执行转换并调用的调用点 / 加载回调；加上判断，使类型不存在时什么也不做。
 7. **构建**：把文件加入 `src/slic3r/CMakeLists.txt`。
 
@@ -497,7 +500,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 
 ### 手动测试
 
-- **加载**——把插件安装/手动加载到 `data_dir()/orca_plugins/<name>/` 中，打开插件对话框，确认它以正确的名称和版本出现，并且列出了每项已注册的功能（类型也符合预期）。加载失败的插件会在诊断选项卡中显示错误（参见[错误如何呈现]({{L37}})）。
+- **加载**——把插件安装/手动加载到 `data_dir()/orca_plugins/<name>/` 中，打开插件对话框，确认它以正确的名称和版本出现，并且列出了每项已注册的功能（类型也符合预期）。加载失败的插件会在诊断选项卡中显示错误（参见[错误如何呈现]({{L39}})）。
 - **执行**——脚本插件：使用对话框中的**运行**操作。切片流水线插件：执行一次切片/导出，并确认插件确实运行了（例如它对 G-code 的影响，以及日志输出）。打印机代理插件：确认代理在加载时注册、在卸载时注销。
 - **错误处理**——故意让插件（a）抛出异常和（b）返回 `ExecutionResult.failure(...)`；确认消息框中的文字，以及完整的回溯出现在 `data_dir()/log/python_*.log` 中。确认元数据无效的插件会在详细信息区域显示错误，而不会导致崩溃。
 - **审计**——触发一次文件系统/网络/进程/线程操作，确认"是/否"对话框写明了正确的目标；回答**否**时，操作被 `PermissionError` 阻止，并在日志中出现 `[AUDIT BLOCKED]` 行；回答**是**时，操作被放行，并且授权被持久保存，重复同一操作时不会再次提示。
@@ -509,7 +512,7 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 
 - PEP 723 元数据解析（`PythonFileUtils.cpp` 中的 `parse_pep723_toml` / `read_python_plugin_metadata`）：有效的块、缺失的字段、格式错误的数组。
 - 功能引用的解析/序列化（`Config.cpp` 中的 `parse_capability_ref`）——关于本地引用与云端引用以及格式错误的输入，参见 `tests/libslic3r/test_config.cpp` 和 `tests/slic3rutils/test_plugin_capability_identifier.cpp`。
-- 允许根目录/禁止路径的逻辑（`PluginAuditManager::check_open`、`is_inside_allowed_root`、`is_denied_path_keyword`），`tests/slic3rutils/test_plugin_audit.cpp` 已经覆盖了这些：根目录内外、只读根目录、`..` 路径穿越、读与写、被禁止的文件名和关键字。参见[插件审计钩子]({{L38}})。
+- 允许根目录/禁止路径的逻辑（`PluginAuditManager::check_open`、`is_inside_allowed_root`、`is_denied_path_keyword`），`tests/slic3rutils/test_plugin_audit.cpp` 已经覆盖了这些：根目录内外、只读根目录、`..` 路径穿越、读与写、被禁止的文件名和关键字。参见[插件审计钩子]({{L40}})。
 - 类型字符串的往返转换（`plugin_capability_type_from_string` / `plugin_capability_type_to_string`）。
 
 凡是需要内嵌解释器、文件安装或 GUI 对话框的内容，目前最好通过上述手动步骤来覆盖。
@@ -536,4 +539,4 @@ API 参考把各模块的细节放在单独的页面中：[脚本]({{L25}})、[�
 | `src/slic3r/GUI/PluginsDialog.cpp` | 插件对话框：详细信息/错误区域、脚本**运行**、错误对话框 |
 | `src/slic3r/GUI/PostProcessor.cpp` | 解析预设中的插件引用，并在导出期间调用后处理（G-code）功能 |
 | `src/slic3r/CMakeLists.txt`（约第 609-623 行） | 插件源文件的构建列表 |
-| [插件审计钩子]({{L39}}) | 审计钩子：类别、提示/持久化，以及如何扩展它 |
+| [插件审计钩子]({{L41}}) | 审计钩子：类别、提示/持久化，以及如何扩展它 |

@@ -1,9 +1,9 @@
 {
   "repo": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI.git",
   "branch": "main",
-  "commit": "77814da389ad4491fac856920775046715a38093",
-  "date": "2026-11-25",
-  "subject": "Number IDEX/IQEX tools from T1 to match the app (#443)",
+  "commit": "145c515ef6828d41481f43247ee0d77e56b1317b",
+  "date": "2026-12-04",
+  "subject": "Merge pull request #453 from OrcaSlicer/feat/printer-resource-plugin",
   "po_repo": "https://github.com/OrcaSlicer/OrcaSlicer.git",
   "po_path": "localization/i18n/zh_CN/OrcaSlicer_zh_CN.po"
 }

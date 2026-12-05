@@ -199,6 +199,11 @@
 "en": "Model"
 },
 {
+"indent": 4,
+"anchor": "from-asset-pack",
+"en": "From asset pack"
+},
+{
 "indent": 0,
 "anchor": "excluded-bed-area",
 "en": "Excluded bed area"
@@ -265,6 +270,7 @@
 "![bed_type_material_temperature](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bed/bed_type_material_temperature.png?raw=true)"
 ],
 "link": [
+"plugins_types#resource-printer-assets",
 "#toolhead-collision-volumes",
 "#excluded-bed-area",
 "#excluded-bed-area",
@@ -322,6 +328,13 @@
 "raw": "Model",
 "id": "model",
 "alt": "model"
+},
+{
+"level": 3,
+"en": "From asset pack",
+"raw": "From asset pack",
+"id": "from-asset-pack",
+"alt": "from-asset-pack"
 },
 {
 "level": 2,

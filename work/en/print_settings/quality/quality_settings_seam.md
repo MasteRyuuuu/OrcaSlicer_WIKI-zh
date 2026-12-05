@@ -198,7 +198,7 @@ This is useful when printing with [Outer/Inner]({{L28}}) or [Inner/Outer/Inner](
 
 > [!IMPORTANT]
 > NEW FEATURE: **Retract after outer wall**  
-> Available in: [Nightly builds]({{L30}}) or Releases greater than **2.5.1**.
+> Available in: [Nightly builds]({{L30}}).
 
 Always retracts when the nozzle leaves an outer wall, even if the travel is shorter than the [Travel distance threshold]({{L31}}).
 

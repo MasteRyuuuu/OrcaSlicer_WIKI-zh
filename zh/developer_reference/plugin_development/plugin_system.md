@@ -41,7 +41,7 @@
 | `PythonInterpreter` | **内嵌 CPython 的单例 RAII 封装。** 负责初始化/终止、GIL 交接、`sys.path`、模块加载，以及安装审计钩子和 stderr 到日志的重定向。 |
 | `PythonPluginBridge` | 定义内嵌的 **`orca` 模块**、`@orca.plugin` 装饰器、`orca.base` 包类和 `register_capability` 入口，并捕获、实例化包及其注册的功能类。 |
 | `PyPluginTrampoline` | **C++ 到 Python 边界**上的 pybind11 覆盖基类：记录 Python 回溯，并为每次调用开启审计作用域。 |
-| `pluginTypes/*` | 各类型的 C++ 功能基类和 trampoline（`SlicingPipelinePluginCapability`、`ScriptPluginCapability`、`PrinterAgentPluginCapability`），定义每种类型的入口方法和分派方式。 |
+| `pluginTypes/*` | 各类型的 C++ 功能基类和 trampoline（`SlicingPipelinePluginCapability`、`ScriptPluginCapability`、`PrinterAgentPluginCapability`、`ResourcePrinterAssetPluginCapability`），定义每种类型的入口方法和分派方式。 |
 | `PluginAuditManager` | **单例 CPython 审计钩子**：对文件系统/网络/进程事件分类、提示用户，并按插件保存已授予的权限。参见审计文档。 |
 
 ## 插件打包与发现
@@ -106,7 +106,8 @@
 - 从 OrcaCloud 订阅的插件带有 **`cloud_uuid`**，仅限本地的插件则为**空**（注意相邻的 `;;`）。正是它让 OrcaSlicer 能够主动提出自动恢复缺失的插件。
 - 由于 `;` 是字段分隔符，**功能名称中不能包含 `;`**（加载器会拒绝这样的插件），插件显示名称中的 `;` 都会被替换为 `_`（`sanitize_plugin_name`）。
 - `plugins` 数组是内部清单（`coStrings`，`comDevelop` 模式），不是供用户编辑的字段。保存功能名称的字段标有 `support_plugin`；保存时，数组会被**修剪**为仍被这类字段使用的引用，所以过时的条目会被去掉。
-- 解析/序列化位于 `Config.cpp`（`parse_capability_ref` -> `PluginCapabilityRef{ name, capability_name, uuid }`）；`plugins` 选项在 `PrintConfig.cpp` 中定义，并在**工艺、打印机和耗材丝**预设上跟踪。参见 `tests/libslic3r/test_config.cpp` 和 `tests/slic3rutils/test_plugin_capability_identifier.cpp`。
+- **打印机预设有自己的清单键 `printer_plugins`**，因为完整的打印配置最后才应用打印机预设：如果共用一个键，就会替换掉工艺预设的清单。`ConfigBase::plugin_manifest_key()` 是这条规则唯一的定义处。以相对父预设的差异形式保存的子预设，会根据其完整解析后的配置得出清单，所以从父预设继承的引用仍会列出。在 `printer_plugins` 出现之前写入的打印机预设，其引用仍保存在 `plugins` 下；加载时会把它们移到 `printer_plugins`，并与父预设的清单合并。
+- 解析/序列化位于 `Config.cpp`（`parse_capability_ref` -> `PluginCapabilityRef{ name, capability_name, uuid }`）；`plugins` 选项在 `PrintConfig.cpp` 中定义。它在**工艺和耗材丝**预设上跟踪；打印机预设跟踪 `printer_plugins`，完整配置则把合并后的清单保存在 `plugins` 中。参见 `tests/libslic3r/test_config.cpp` 和 `tests/slic3rutils/test_plugin_capability_identifier.cpp`。
 
 ## 恢复缺失的插件
 
@@ -118,6 +119,9 @@
 - **失效的引用**——插件已安装并加载，但不再提供被引用的功能（被重命名、删除或已过时）。激活无法解决这个问题，所以它只是提示信息，并提供**在 OrcaCloud 上查找**来寻找更新。
 
 分类逻辑位于 `PluginResolver`（`get_missing_cloud_plugins`、`get_missing_local_plugins`、`get_inactive_plugins`、`get_broken_plugins`）；通知和切片阻止由 `Plater.cpp`（`refresh_missing_plugin_block`）驱动。
+
+> [!NOTE]
+> 来自**打印机预设**的引用（打印机代理或打印机素材包）会以同样的方式报告，但绝不会阻止切片，因为它不会改变切片结果。`has_blocking_plugins()` 只对工艺和耗材丝预设返回 true。
 
 ## 插件对话框
 

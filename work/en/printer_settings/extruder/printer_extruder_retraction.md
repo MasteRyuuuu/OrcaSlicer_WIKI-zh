@@ -33,7 +33,7 @@ Speed for reloading filament into the nozzle. Zero means same speed of retractio
 
 {{M5}}
 Only trigger retraction when the travel distance is longer than this threshold.  
-The travel off an outer wall ignores it while [Retract after outer wall]({{L3}}) is on.
+Travel off an outer wall always retracts, whatever its length, because [Retract after outer wall]({{L3}}) is on by default. To turn it off, enable [Developer mode]({{L4}}).
 
 ## Retract on layer change
 
@@ -62,7 +62,7 @@ This is the length of fast retraction before a wipe, relative to retraction leng
 {{M10}}
 
 This is the length of fast retraction after a wipe, relative to retraction length.  
-Together with [Retract amount before wipe]({{L4}}), this lets you split the retraction across the wipe: some before, some after, and the remainder performed during the wipe move itself. The value is clamped by 100% minus the retract amount before wipe, so the two combined never exceed the total retraction length.  
+Together with [Retract amount before wipe]({{L5}}), this lets you split the retraction across the wipe: some before, some after, and the remainder performed during the wipe move itself. The value is clamped by 100% minus the retract amount before wipe, so the two combined never exceed the total retraction length.  
 Moving more of the retraction to after the wipe allows shorter wipe distances while keeping seams clean, which is helpful for high-detail models and stringing-prone filaments.
 
 ## Retraction When Switching Materials

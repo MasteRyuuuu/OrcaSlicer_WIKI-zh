@@ -80,7 +80,7 @@ Each pattern's 2 and 3 lines entries in the [Patterns section]({{L33}}) show its
 
 > [!IMPORTANT]
 > NEW FEATURE: **Sparse infill strategy**  
-> Available in: [Nightly builds]({{L39}}) or Releases greater than **2.5.1**.
+> Available in: [Nightly builds]({{L39}}).
 
 The way multiple lines are generated depends on the selected infill pattern.  
 The lines of [Grid]({{L40}}), [Triangles]({{L41}}), [Tri-hexagon]({{L42}}), [Cubic]({{L43}}), [Quarter Cubic]({{L44}}), [Adaptive Cubic]({{L45}}) and [Support Cubic]({{L46}}) cross each other, and this setting chooses what they do where they meet. It is hidden for the other patterns, which lay out their lines in only one way.
@@ -121,7 +121,7 @@ With a single line, each path is printed as it is: one line that turns back at e
 
 > [!IMPORTANT]
 > NEW FEATURE: **Non-Crossing Quarter Cubic**  
-> Available in: [Nightly builds]({{L88}}) or Releases greater than **2.5.0**.
+> Available in: [Nightly builds]({{L88}}).
 
 - [Cubic]({{L89}}) paths follow the same lines as its single-line pattern, so they still shift with the layer height: most layers look like [Tri-hexagon]({{L90}}), and the layers where the three line directions meet look like [Triangles]({{L91}}).
 - [Quarter Cubic]({{L92}}) paths also follow the same lines as its single-line pattern. Parallel lines still come together until their walls touch, and where they are too close for a path to turn, it runs straight from one to the other.

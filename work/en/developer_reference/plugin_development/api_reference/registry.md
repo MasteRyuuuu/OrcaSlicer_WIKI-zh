@@ -6,7 +6,7 @@ capability base classes, the package base, result types, and capability registra
 
 | Symbol | Kind | Members / purpose |
 |---|---|---|
-| `orca.PluginType` | enum | `PrinterConnection`, `Pages`, `Analysis`, `Importer`, `Exporter`, `Visualization`, `Script`, `SlicingPipeline`, `ResourceTexture`, `Unknown` |
+| `orca.PluginType` | enum | `PrinterConnection`, `Pages`, `Analysis`, `Importer`, `Exporter`, `Visualization`, `Script`, `SlicingPipeline`, `ResourceTexture`, `ResourcePrinterAsset`, `Unknown` |
 | `orca.PluginResult` | enum | `Success`, `Skipped`, `RecoverableError`, `FatalError` |
 | `orca.PluginContext` | class | base context, field `orca_version: str` |
 | `orca.ExecutionResult` | class | fields `status`, `message`, `data`; factories below |
@@ -22,12 +22,13 @@ capability base classes, the package base, result types, and capability registra
 | `orca.script` | submodule | [Script]({{L4}}): `ScriptPluginCapabilityBase` |
 | `orca.pages` | submodule | [Pages]({{L5}}): `PagesPluginCapabilityBase`, a plugin tab in the main window |
 | `orca.resource_texture` | submodule | [Resource Texture]({{L6}}): `ResourceTexturePluginCapabilityBase` |
-| `orca.printer_agent` | submodule | [Printer Agent]({{L7}}): `PrinterAgentBase` and its data types |
-| `orca.host` | submodule | [Host]({{L8}}): read-only host access to the live model, presets, and mesh geometry |
-| `orca.host.ui` | submodule | [Host UI]({{L9}}): dialogs, progress dialogs, interactive windows, docked panels, and notifications |
+| `orca.resource_printer_asset` | submodule | [Resource Printer Asset]({{L7}}): `ResourcePrinterAssetPluginCapabilityBase` |
+| `orca.printer_agent` | submodule | [Printer Agent]({{L8}}): `PrinterAgentBase` and its data types |
+| `orca.host` | submodule | [Host]({{L9}}): read-only host access to the live model, presets, and mesh geometry |
+| `orca.host.ui` | submodule | [Host UI]({{L10}}): dialogs, progress dialogs, interactive windows, docked panels, and notifications |
 
 Every capability inherits the optional hooks `on_load()`, `on_unload()` and
-`on_lifecycle_event(event, ctx)` (see [Lifecycle Events]({{L10}})) from
+`on_lifecycle_event(event, ctx)` (see [Lifecycle Events]({{L11}})) from
 `orca.PythonPluginBase`, along with these configuration methods:
 
 | Method | Purpose |
@@ -40,7 +41,7 @@ Every capability inherits the optional hooks `on_load()`, `on_unload()` and
 | `save_config(config)` | Persist a JSON string for this capability; returns `False` on invalid JSON or write failure. |
 
 Use `json.loads()` and `json.dumps()` at this boundary. See
-[Capability configuration]({{L11}}) for storage layers and
+[Capability configuration]({{L12}}) for storage layers and
 custom UI messaging.
 
 ## Execution Results
@@ -105,7 +106,7 @@ network, process, and thread access the plugin expects. All parameters are optio
 - Declining the dialog aborts the plugin load. An empty string in any list, or calling the
   function outside plugin discovery, raises `ValueError`.
 - A declaration pre-approves only the exact target strings listed; any other access still
-  prompts on first use. See [Plugin Audit Hook]({{L12}}) for the audit categories,
+  prompts on first use. See [Plugin Audit Hook]({{L13}}) for the audit categories,
   persistence, and off-thread prompt behavior.
 
 ## Capability Names and Types

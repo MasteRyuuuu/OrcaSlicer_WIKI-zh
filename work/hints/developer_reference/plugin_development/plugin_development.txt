@@ -24,6 +24,7 @@ G bottom = 底部 / 仰视
   use printer agents instead of print hosts = 使用打印机代理替代打印主机
   printer agent = 打印机代理
   slicing pipeline = 切片流水线
+  bed shape = 热床形状
   slice export = 切片并导出
   missing plugins = 缺失的插件
   log file = 日志文件

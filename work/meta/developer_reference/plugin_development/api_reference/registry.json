@@ -38,6 +38,7 @@
 "script",
 "pages",
 "resource_texture",
+"resource_printer_asset",
 "printer_agent",
 "host",
 "host_ui",

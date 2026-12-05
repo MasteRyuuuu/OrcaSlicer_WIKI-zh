@@ -72,6 +72,13 @@
 },
 {
 "level": 2,
+"en": "Resource Printer Assets",
+"raw": "Resource Printer Assets",
+"id": "resource-printer-assets",
+"alt": "resource-printer-assets"
+},
+{
+"level": 2,
 "en": "Plugin Configuration",
 "raw": "Plugin Configuration",
 "id": "plugin-configuration",

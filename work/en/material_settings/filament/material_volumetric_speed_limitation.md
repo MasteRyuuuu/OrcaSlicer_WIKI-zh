@@ -26,7 +26,7 @@ It is also the reference for [volumetric speeds]({{L3}}) expressed as a percenta
 
 > [!IMPORTANT]
 > NEW FEATURE: **Max external volumetric speed**  
-> Available in: [Nightly builds]({{L4}}) or Releases greater than **2.5.1**.
+> Available in: [Nightly builds]({{L4}}).
 
 A lower volumetric speed limit for the visible external features, on top of the [Max volumetric speed]({{L5}}). It applies to:
 

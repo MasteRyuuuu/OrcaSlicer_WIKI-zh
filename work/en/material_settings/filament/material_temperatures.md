@@ -40,20 +40,27 @@ You can set a higher temperature for the first layer to improve bed adhesion but
 Set the bed temperature for the selected material for First Layer and Other Layers for each Bed type if [Support multi bed types]({{L7}}) is enabled in printer settings.  
 Using a higher temperature for the first layer can help improve adhesion to the build surface but be cautious of potential deformations like [elephant foot]({{L8}}).
 
+> [!IMPORTANT]
+> NEW FEATURE: **Bed temperature of 0 on printers other than Bambu Lab**  
+> Available in: [Nightly builds]({{L9}}).
+
+A bed temperature of `0` leaves the bed unheated: OrcaSlicer adds no bed heating command of its own, so the bed is heated only if your machine start G-code does it.  
+Filament presets also use `0` for a bed type the material is not suited to. When the Other layers temperature of the selected bed type is `0`, Bambu Lab printers refuse to slice the plate, and other printers with [Support multi bed types]({{L10}}) enabled show a warning.
+
 Bed temperature plays a crucial role in ensuring proper filament adhesion to the build surface, which directly impacts both print success and quality.  
 Most materials have a relatively broad optimal range for bed temperature (typically +/-5°C).  
-In general, following the manufacturer’s recommendations, maintaining a clean bed (free from oils or fingerprints), ensuring a stable [chamber temperature]({{L9}}), and having a properly leveled bed will produce reliable results.
+In general, following the manufacturer’s recommendations, maintaining a clean bed (free from oils or fingerprints), ensuring a stable [chamber temperature]({{L11}}), and having a properly leveled bed will produce reliable results.
 
 - If the bed temperature is too low, the filament may fail to adhere properly, leading to warping, weak layer bonding, or complete detachment. In severe cases, the printed part may dislodge entirely and stick to the nozzle or other printer components, potentially causing mechanical damage.
-- If the bed temperature is too high, the lower layers can overheat and soften excessively, resulting in deformation such as [elephant foot]({{L10}}).
+- If the bed temperature is too high, the lower layers can overheat and soften excessively, resulting in deformation such as [elephant foot]({{L12}}).
 
 > [!TIP]
-> As a general guideline, you can use the [glass transition temperature]({{L11}}) (Tg) of the material and subtract 5–10 °C to estimate a safe upper limit for bed temperature.  
-> See [this article]({{L12}}) for a detailed explanation.
+> As a general guideline, you can use the [glass transition temperature]({{L13}}) (Tg) of the material and subtract 5–10 °C to estimate a safe upper limit for bed temperature.  
+> See [this article]({{L14}}) for a detailed explanation.
 
 > [!NOTE]
 > For challenging prints involving materials with **high shrinkage** (e.g., nylons or polycarbonate) or geometries prone to warping, dialed-in settings are critical.  
-> In these cases, [chamber temperature]({{L13}}) becomes a **major factor** in preventing detachment and ensuring print success.
+> In these cases, [chamber temperature]({{L15}}) becomes a **major factor** in preventing detachment and ensuring print success.
 
 ## Print Chamber Temperature
 
@@ -70,7 +77,7 @@ In addition, it emits an M141 command at the end of the print to turn off the ch
 This option relies on the firmware supporting the M191 and M141 commands either via macros or natively and is usually used when an active chamber heater is installed.
 
 > [!NOTE]
-> Check [Support control chamber temperature]({{L14}}) in your printer settings to enable chamber temperature control.
+> Check [Support control chamber temperature]({{L16}}) in your printer settings to enable chamber temperature control.
 
 For high-temperature materials like ABS, ASA, PC, and PA, a higher chamber temperature can help suppress or reduce warping and potentially lead to higher interlayer bonding strength. However, at the same time, a higher chamber temperature will reduce the efficiency of air filtration for ABS and ASA.
 

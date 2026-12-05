@@ -119,7 +119,7 @@
 "```markdown",
 "> [!IMPORTANT]",
 "> NEW FEATURE: **Feature short description**  ",
-"> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds) or Releases greater than **stable version number at merge time**.",
+"> Available in: [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).",
 "```"
 ],
 [

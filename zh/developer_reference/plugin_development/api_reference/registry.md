@@ -4,7 +4,7 @@
 
 | 符号 | 种类 | 成员 / 用途 |
 |---|---|---|
-| `orca.PluginType` | 枚举 | `PrinterConnection`、`Pages`、`Analysis`、`Importer`、`Exporter`、`Visualization`、`Script`、`SlicingPipeline`、`ResourceTexture`、`Unknown` |
+| `orca.PluginType` | 枚举 | `PrinterConnection`、`Pages`、`Analysis`、`Importer`、`Exporter`、`Visualization`、`Script`、`SlicingPipeline`、`ResourceTexture`、`ResourcePrinterAsset`、`Unknown` |
 | `orca.PluginResult` | 枚举 | `Success`、`Skipped`、`RecoverableError`、`FatalError` |
 | `orca.PluginContext` | 类 | 基础上下文，字段 `orca_version: str` |
 | `orca.ExecutionResult` | 类 | 字段 `status`、`message`、`data`；工厂方法见下文 |
@@ -20,11 +20,12 @@
 | `orca.script` | 子模块 | [脚本]({{L4}})：`ScriptPluginCapabilityBase` |
 | `orca.pages` | 子模块 | [页面]({{L5}})：`PagesPluginCapabilityBase`，主窗口中的插件选项卡 |
 | `orca.resource_texture` | 子模块 | [资源纹理]({{L6}})：`ResourceTexturePluginCapabilityBase` |
-| `orca.printer_agent` | 子模块 | [打印机代理]({{L7}})：`PrinterAgentBase` 及其数据类型 |
-| `orca.host` | 子模块 | [宿主]({{L8}})：只读访问实时模型、预设和网格几何 |
-| `orca.host.ui` | 子模块 | [宿主 UI]({{L9}})：对话框、进度对话框、交互窗口、停靠面板和通知 |
+| `orca.resource_printer_asset` | 子模块 | [资源打印机素材]({{L7}})：`ResourcePrinterAssetPluginCapabilityBase` |
+| `orca.printer_agent` | 子模块 | [打印机代理]({{L8}})：`PrinterAgentBase` 及其数据类型 |
+| `orca.host` | 子模块 | [宿主]({{L9}})：只读访问实时模型、预设和网格几何 |
+| `orca.host.ui` | 子模块 | [宿主 UI]({{L10}})：对话框、进度对话框、交互窗口、停靠面板和通知 |
 
-每项功能都从 `orca.PythonPluginBase` 继承可选的钩子 `on_load()`、`on_unload()` 和 `on_lifecycle_event(event, ctx)`（参见[生命周期事件]({{L10}})），以及以下配置方法：
+每项功能都从 `orca.PythonPluginBase` 继承可选的钩子 `on_load()`、`on_unload()` 和 `on_lifecycle_event(event, ctx)`（参见[生命周期事件]({{L11}})），以及以下配置方法：
 
 | 方法 | 用途 |
 |---|---|
@@ -35,7 +36,7 @@
 | `get_config_version()` | 返回最后一次保存该配置的版本。 |
 | `save_config(config)` | 为该功能持久保存一个 JSON 字符串；JSON 无效或写入失败时返回 `False`。 |
 
-在这一边界上请使用 `json.loads()` 和 `json.dumps()`。关于存储层次和自定义界面的消息传递，请参见[功能配置]({{L11}})。
+在这一边界上请使用 `json.loads()` 和 `json.dumps()`。关于存储层次和自定义界面的消息传递，请参见[功能配置]({{L12}})。
 
 ## 执行结果
 
@@ -77,7 +78,7 @@ OrcaSlicer 实例化包类（必须能以 `SamplePlugin()` 的形式无参数调
 - `threading=True` 申请创建一个线程的权限；创建线程的权限按插件授予一次，新线程自身的工作不会受到审计。
 - OrcaSlicer 在 `register_capabilities()` 运行期间收集这些声明，并在它返回之后、创建任何功能实例之前，显示**一个合并的"是/否"对话框**。已经授予该插件的目标会被跳过，所以再次声明它们不会产生提示。
 - 拒绝该对话框会中止插件加载。任何列表中出现空字符串，或者在插件发现过程之外调用该函数，都会抛出 `ValueError`。
-- 声明只会预先批准所列出的确切目标字符串；其他任何访问在首次使用时仍会提示。关于审计类别、持久化以及非主线程上的提示行为，请参见[插件审计钩子]({{L12}})。
+- 声明只会预先批准所列出的确切目标字符串；其他任何访问在首次使用时仍会提示。关于审计类别、持久化以及非主线程上的提示行为，请参见[插件审计钩子]({{L13}})。
 
 ## 功能名称和类型
 

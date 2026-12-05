@@ -421,6 +421,7 @@
 "lifecycle_events",
 "pages",
 "resource_texture",
+"resource_printer_asset",
 "slicing",
 "plugin_audit_hook",
 "built_in_placeholders_variables",

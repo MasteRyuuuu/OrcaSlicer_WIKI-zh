@@ -55,7 +55,7 @@ When using a [mixed nozzle size setup]({{L6}}), you can use a larger nozzle for 
 
 > [!IMPORTANT]
 > NEW FEATURE: **Brim filament**  
-> Available in: [Nightly builds]({{L7}}) or Releases greater than **2.5.1**.
+> Available in: [Nightly builds]({{L7}}).
 
 Filament to print the [brim]({{L8}}). Set to `Default` to print it with the first filament that prints the object on the first layer.  
 The chosen filament prints the brim even when it prints nothing else on the object, so you can use a cheaper filament, or one that peels off more easily, for the brim alone.  
