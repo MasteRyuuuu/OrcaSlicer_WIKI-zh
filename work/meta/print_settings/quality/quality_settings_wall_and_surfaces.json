@@ -116,15 +116,12 @@
 ],
 [
 {
-"label": "Mode",
+"label": "Modes",
 "target": "option_mode",
-"value": "`Simple`."
-},
-{
-"label": "Variables",
-"target": "built_in_placeholders_variables",
-"value": "`only_one_wall_first_layer`, `only_one_wall_top`."
-},
+"value": ""
+}
+],
+[
 {
 "label": "Type",
 "target": "option_type#boolean",
@@ -338,8 +335,14 @@
 "strength_settings_top_bottom_shells",
 "material_flow_ratio_and_pressure_advance#flow-ratio",
 "flow_ratio_calib",
+"built_in_placeholders_variables",
+"built_in_placeholders_variables",
 "strength_settings_top_bottom_shells#surface-pattern",
 "strength_settings_patterns#concentric",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"strength_settings_top_bottom_shells#surface-pattern",
+"support_settings_support",
+"#threshold",
 "strength_settings_top_bottom_shells#shell-layers",
 "strength_settings_top_bottom_shells#surface-expansion-and-only-one-wall",
 "strength_settings_patterns#rectilinear",

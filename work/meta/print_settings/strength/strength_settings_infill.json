@@ -258,7 +258,7 @@
 {
 "label": "Options",
 "target": "option_type#choice",
-"value": "`monotonic, monotonicline, rectilinear, alignedrectilinear, concentric, spiralinset, hilbertcurve, archimedeanchords, octagramspiral`."
+"value": "`monotonic, monotonicline, rectilinear, alignedrectilinear, concentric, contourconcentric, spiralinset, hilbertcurve, archimedeanchords, octagramspiral`."
 },
 {
 "label": "CLI Example",

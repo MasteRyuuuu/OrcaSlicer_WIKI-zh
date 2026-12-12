@@ -130,7 +130,7 @@
 {
 "label": "Options",
 "target": "option_type#choice",
-"value": "`monotonic, monotonicline, rectilinear, alignedrectilinear, concentric, spiralinset, hilbertcurve, archimedeanchords, octagramspiral`."
+"value": "`monotonic, monotonicline, rectilinear, alignedrectilinear, concentric, contourconcentric, spiralinset, hilbertcurve, archimedeanchords, octagramspiral`."
 },
 {
 "label": "CLI Example",
@@ -145,9 +145,9 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`top_surface_expansion`."
+"value": "`top_surface_expansion`, `bottom_surface_expansion`."
 },
 {
 "label": "Type",
@@ -167,9 +167,9 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`top_surface_expansion_margin`."
+"value": "`top_surface_expansion_margin`, `bottom_surface_expansion_margin`."
 },
 {
 "label": "Type",
@@ -189,9 +189,9 @@
 "value": "`Advanced`."
 },
 {
-"label": "Variable",
+"label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`top_surface_expansion_direction`."
+"value": "`top_surface_expansion_direction`, `bottom_surface_expansion_direction`."
 },
 {
 "label": "Type",
@@ -262,6 +262,28 @@
 "target": "cli_mode#setting-overrides",
 "value": "`--top-surface-fill-order=default` (same pattern for the other variables above)."
 }
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
+"label": "Variables",
+"target": "built_in_placeholders_variables",
+"value": "`top_surface_global_fill`, `bottom_surface_global_fill`."
+},
+{
+"label": "Type",
+"target": "option_type#boolean",
+"value": "`Boolean`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--top-surface-global-fill=1` (same pattern for the other variables above)."
+}
 ]
 ],
 "toc": [
@@ -325,6 +347,11 @@
 "indent": 0,
 "anchor": "fill-order",
 "en": "Fill Order"
+},
+{
+"indent": 0,
+"anchor": "global-fill",
+"en": "Global Fill"
 }
 ]
 ],
@@ -341,7 +368,19 @@
 "![center_of_surface_pattern_each_surface](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/center_of_surface_pattern_each_surface.png?raw=true)",
 "![center_of_surface_pattern_each_model](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/center_of_surface_pattern_each_model.png?raw=true)",
 "![center_of_surface_pattern_each_assembly](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/center_of_surface_pattern_each_assembly.png?raw=true)",
-"![fill-order](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/directions/fill-order.jpg?raw=true)"
+"![fill-order](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/directions/fill-order.jpg?raw=true)",
+"![global_fill_monotonic_line_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_monotonic_line_off.png?raw=true)",
+"![global_fill_monotonic_line_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_monotonic_line_on.png?raw=true)",
+"![global_fill_rectilinear_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_rectilinear_off.png?raw=true)",
+"![global_fill_rectilinear_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_rectilinear_on.png?raw=true)",
+"![global_fill_aligned_rectilinear_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_aligned_rectilinear_off.png?raw=true)",
+"![global_fill_aligned_rectilinear_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_aligned_rectilinear_on.png?raw=true)",
+"![global_fill_contour_concentric_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_contour_concentric_off.png?raw=true)",
+"![global_fill_contour_concentric_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_contour_concentric_on.png?raw=true)",
+"![global_fill_archimedean_chords_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_archimedean_chords_off.png?raw=true)",
+"![global_fill_archimedean_chords_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_archimedean_chords_on.png?raw=true)",
+"![global_fill_octagram_spiral_off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_octagram_spiral_off.png?raw=true)",
+"![global_fill_octagram_spiral_on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/top-bottom-shells/global_fill_octagram_spiral_on.png?raw=true)"
 ],
 "link": [
 "#shell-thickness",
@@ -361,6 +400,7 @@
 "strength_settings_infill#internal-solid-infill",
 "strength_settings_patterns",
 "strength_settings_patterns#concentric",
+"strength_settings_patterns#contour-concentric",
 "strength_settings_patterns#rectilinear",
 "strength_settings_patterns#monotonic",
 "strength_settings_patterns#monotonic-line",
@@ -374,6 +414,8 @@
 "strength_settings_patterns#concentric",
 "#shell-layers",
 "#surface-density",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"#shell-layers",
 "#surface-expansion",
 "quality_settings_wall_and_surfaces#only-one-wall",
 "#surface-expansion",
@@ -387,9 +429,21 @@
 "strength_settings_patterns#archimedean-chords",
 "strength_settings_patterns#octagram-spiral",
 "strength_settings_patterns#concentric",
+"strength_settings_patterns#contour-concentric",
 "strength_settings_patterns#spiral-inset",
 "strength_settings_patterns#archimedean-chords",
-"strength_settings_patterns#octagram-spiral"
+"strength_settings_patterns#octagram-spiral",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"strength_settings_patterns#monotonic-line",
+"strength_settings_patterns#rectilinear",
+"strength_settings_patterns#aligned-rectilinear",
+"strength_settings_patterns#contour-concentric",
+"strength_settings_patterns#archimedean-chords",
+"strength_settings_patterns#octagram-spiral",
+"#fill-order",
+"quality_settings_wall_and_surfaces#avoid-crossing-walls",
+"quality_settings_wall_and_surfaces#print-infill-first",
+"quality_settings_wall_and_surfaces#print-infill-first"
 ],
 "url": [],
 "headings": [
@@ -483,6 +537,13 @@
 "raw": "Fill Order",
 "id": "fill-order",
 "alt": "fill-order"
+},
+{
+"level": 2,
+"en": "Global Fill",
+"raw": "Global Fill",
+"id": "global-fill",
+"alt": "global-fill"
 }
 ],
 "src": "print_settings/strength/strength_settings_top_bottom_shells.md"

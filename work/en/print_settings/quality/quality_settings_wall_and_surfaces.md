@@ -93,20 +93,31 @@ Other flow ratios, such as ratios for the first layer (does not affect brims and
 ## Only one wall
 
 {{M5}}
-Use only one wall on flat surfaces, to give more space to the [top infill pattern]({{L27}}).
-Especially useful in small features, like letters, where the top surface is very small and [concentric pattern]({{L28}}) from walls would not cover it properly.
+`Simple` [Variables]({{L27}}): `only_one_wall_first_layer`, `only_one_wall_top`.  
+`Advanced` [Variable]({{L28}}): `only_one_wall_bottom`.  
+{{M6}}
+Use only one wall on flat surfaces, to give more space to the [top infill pattern]({{L29}}).
+Especially useful in small features, like letters, where the top surface is very small and [concentric pattern]({{L30}}) from walls would not cover it properly.
 
 {{I6}}
 
-Each option needs the shell it acts on, so they are only available when the matching [Shell Layers]({{L29}}) is greater than 0: without a top shell there is no top surface for the top option to act on, and the same applies to the first layer and the bottom shell.
+> [!IMPORTANT]
+> NEW FEATURE: **Only one wall on bottom surfaces**  
+> Available in: [Nightly builds]({{L31}}).
+
+*Only one wall on bottom surfaces* does the same for the bottom surfaces above the first layer, giving the space to the [bottom surface pattern]({{L32}}): the underside of a part or a ledge printed on [supports]({{L33}}), such as parts stacked with support interfaces between them. Enable *Only one wall on first layer* as well for the first layer.  
+The walls are generated before the supports, so overhangs and bridges printed without supports lose their inner walls too. Overhanging slopes keep them: the strip each of their layers steps out by is narrower than the [threshold]({{L34}}).
+
+Each option needs the shell it acts on, so they are only available when the matching [Shell Layers]({{L35}}) is greater than 0: without a top shell there is no top surface for the top option to act on, and the same applies to the bottom options and the bottom shell.
 
 > [!TIP]
-> See [Surface Expansion and Only One Wall]({{L30}}) for how the inner walls are handled over an expanded top surface when using more than one wall.
+> See [Surface Expansion and Only One Wall]({{L36}}) for how the inner walls are handled over an expanded top surface when using more than one wall.
 
 ### Threshold
 
-{{M6}}
+{{M7}}
 If a top surface has to be printed and it's partially covered by another layer, it won't be considered as a top layer where its width is below this value. This can be useful to keep *Only one wall on top surfaces* from triggering on surfaces that should be covered only by walls.  
+*Only one wall on bottom surfaces* uses the same threshold for the bottom surfaces, which keeps the walls of overhanging slopes.  
 This value can be in mm or a % of the inner wall line width.
 
 {{I7}}
@@ -116,7 +127,7 @@ This value can be in mm or a % of the inner wall line width.
 
 ## Avoid crossing walls
 
-{{M7}}
+{{M8}}
 This option instructs the slicer to avoid crossing perimeters (walls) during travel moves.  
 Instead of traveling directly through a wall, the print head will detour around it, which can significantly reduce surface defects and stringing.
 
@@ -127,7 +138,7 @@ Highly recommended for detailed or aesthetic prints.
 
 ### Max detour length
 
-{{M8}}
+{{M9}}
 Defines the maximum distance the printer is allowed to detour to avoid crossing a wall.
 Can be set as:
 
@@ -139,7 +150,7 @@ Use this setting to balance print time and wall quality: longer detours mean few
 
 ## Small area flow compensation
 
-{{M9}}
+{{M10}}
 Enables adaptive flow control for small infill areas.
 This feature helps address extrusion problems that often occur in small regions of solid infill, such as the tops of narrow letters or fine features.  
 In these cases, standard extrusion flow may be too much for the available space, leading to over-extrusion or poor surface quality.
@@ -148,9 +159,9 @@ In these cases, standard extrusion flow may be too much for the available space,
 
 It works by dynamically adjusting the extrusion flow based on the length of the extrusion path, ensuring more precise material deposition in small spaces.
 
-The compensation only applies to internal solid infill, top surfaces and first layer bottom surfaces, and only when that surface uses the [Rectilinear]({{L31}}), [Aligned Rectilinear]({{L32}}), [Monotonic]({{L33}}) or [Monotonic line]({{L34}}) pattern.
+The compensation only applies to internal solid infill, top surfaces and first layer bottom surfaces, and only when that surface uses the [Rectilinear]({{L37}}), [Aligned Rectilinear]({{L38}}), [Monotonic]({{L39}}) or [Monotonic line]({{L40}}) pattern.
 
-This is a native implementation of @Alexander-T-Moss's [Small Area Flow Compensation]({{L35}}).
+This is a native implementation of @Alexander-T-Moss's [Small Area Flow Compensation]({{L41}}).
 
 ### Flow Compensation Model
 
