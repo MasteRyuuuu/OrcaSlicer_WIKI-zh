@@ -427,6 +427,7 @@
 "#small-tree-support-perimeters",
 "speed_settings_overhang_speed#speed",
 "quality_settings_seam#scarf-joint-speed",
+"speed_settings_overhang_speed#allow-overhang-speeds-above-wall-speed",
 "#ironing-speed",
 "speed_settings_travel",
 "others_settings_skirt#speed",

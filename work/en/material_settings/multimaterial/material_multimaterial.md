@@ -2,6 +2,9 @@
 
 This page documents the settings used when printing with multiple materials in Orca Slicer. It explains wipe-tower parameters, tool-change behaviour for both single-extruder and multi-extruder multimaterial setups, and ramming/purge options that help ensure reliable, contamination-free material changes.
 
+> [!NOTE]
+> This tab is only shown when the filament list has more than one filament, or the printer is a Bambu Lab printer.
+
 {{T1}}
 
 ## Multimaterial Wipe Tower Parameters

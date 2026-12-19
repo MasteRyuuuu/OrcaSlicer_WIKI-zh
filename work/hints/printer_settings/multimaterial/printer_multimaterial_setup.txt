@@ -9,4 +9,6 @@ G ramming = 尖端成型
   number of extruders = 挤出机数量
   filament change = 更换耗材丝
   change filament = 更换耗材丝
+  printer settings = 打印机设置
+  material settings = 材料设置
   changing filament = 换料

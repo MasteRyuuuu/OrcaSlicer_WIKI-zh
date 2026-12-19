@@ -1,0 +1,222 @@
+{
+"code": [],
+"meta": [],
+"toc": [],
+"img": [
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/64e196be-2370-4edb-b7d2-a2c47604ce7e\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/2869ed02-7636-446c-bcae-35327d41aa70\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/fe12e1a8-f224-42c1-9eeb-f8f1952e2eb0\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/8f62b293-81b4-45be-8e6f-c0e2b1f6e3b9\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/57eba2ad-e87c-4429-9915-83bed678d153\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/3d7fab5a-78a7-4262-b945-c0ffaa50933f\" />",
+"<img width=\"600\" alt=\"IDEX settings with Tool 1 Position\" src=\"https://github.com/user-attachments/assets/8c5e4d2a-1f81-4f21-997b-c1252858428c\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/0e1eaf76-feb4-4efd-9dc5-054b8ea42f26\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/6031df26-b213-4d80-bbef-2624a76e051c\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/f8f33125-f76b-403e-b894-788c0afded1f\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/c0ed77ea-d60e-437e-b397-0fb28b528708\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/b1667e22-310a-4835-907b-ca67e686c60a\" />",
+"<img width=\"400\" src=\"https://github.com/user-attachments/assets/3eeb07c6-a137-4086-b438-73f0b1354c29\" />",
+"<img width=\"300\" src=\"https://github.com/user-attachments/assets/ee0ac695-c626-49d2-8281-6d98a62fc830\" />",
+"<img width=\"300\" src=\"https://github.com/user-attachments/assets/571d12d9-a4bc-4207-95ba-ff3acac8a0a5\" />",
+"<img src=\"https://ko-fi.com/img/githubbutton_sm.svg\" alt=\"Support on Ko-fi\">",
+"<img src=\"https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white\" alt=\"Donate via PayPal\">"
+],
+"link": [
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Windows_Installer_V2.5.3_x64.exe",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Windows_Installer_V2.5.3_arm64.exe",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Windows_V2.5.3_x64_portable.zip",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Windows_V2.5.3_arm64_portable.zip",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Mac_universal_V2.5.3.dmg",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer_Linux_AppImage_Ubuntu2404_aarch64_V2.5.3.AppImage",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer-Linux-flatpak_V2.5.3_x86_64.flatpak",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/OrcaSlicer-Linux-flatpak_V2.5.3_aarch64.flatpak",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v2.5.3/Debug_PDB_V2.5.3_for_developers_only.7z",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17237",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17817",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17642",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17774",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17731",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17592",
+"https://github.com/OrcaSlicer/OrcaSlicer/commit/97d9881a50a4bc7d00442d5e52bef8a53483dc71",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17967",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17949",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17942",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17918",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17930",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17591",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17073",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/14763",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17569",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/16861",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17643",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17304",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17897",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17926",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17838",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/16959",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17778",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17846",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17432",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17533",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17818",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17767",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17763",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17746",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17721",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17770",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17833",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17815",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17830",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17873",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17437",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17697",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17816",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17739",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17585",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17781",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17851",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17937",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17857",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17876",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/14798",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17254",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17519",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17587",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17664",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17633",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17769",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17902",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17426",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17661",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17916",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17663",
+"https://github.com/OrcaSlicer/OrcaSlicer/pull/17765",
+"https://github.com/OrcaSlicer/OrcaSlicer/commit/c5ff7736190d6f27173aaad5ef029bbc0ac1f1ca",
+"https://ko-fi.com/G2G5IP3CP",
+"https://paypal.me/softfever3d"
+],
+"url": [],
+"headings": [
+{
+"level": 1,
+"en": "V2.5.3",
+"raw": "V2.5.3",
+"id": "v253",
+"alt": "v253"
+},
+{
+"level": 2,
+"en": "Downloads",
+"raw": "Downloads",
+"id": "downloads",
+"alt": "downloads"
+},
+{
+"level": 1,
+"en": "🌊 New Features & Improvements",
+"raw": "🌊 New Features & Improvements",
+"id": "-new-features-improvements",
+"alt": "new-features-improvements"
+},
+{
+"level": 1,
+"en": "🛠️ Bug Fixes",
+"raw": "🛠️ Bug Fixes",
+"id": "-bug-fixes",
+"alt": "bug-fixes"
+},
+{
+"level": 2,
+"en": "Crashes & Hangs",
+"raw": "Crashes & Hangs",
+"id": "crashes-hangs",
+"alt": "crashes-hangs"
+},
+{
+"level": 2,
+"en": "Slicing & Print Quality",
+"raw": "Slicing & Print Quality",
+"id": "slicing-print-quality",
+"alt": "slicing-print-quality"
+},
+{
+"level": 2,
+"en": "Command Line",
+"raw": "Command Line",
+"id": "command-line",
+"alt": "command-line"
+},
+{
+"level": 2,
+"en": "Interface Fixes",
+"raw": "Interface Fixes",
+"id": "interface-fixes",
+"alt": "interface-fixes"
+},
+{
+"level": 2,
+"en": "Presets & Projects",
+"raw": "Presets & Projects",
+"id": "presets-projects",
+"alt": "presets-projects"
+},
+{
+"level": 2,
+"en": "Plugins",
+"raw": "Plugins",
+"id": "plugins",
+"alt": "plugins"
+},
+{
+"level": 2,
+"en": "Linux & macOS",
+"raw": "Linux & macOS",
+"id": "linux-macos",
+"alt": "linux-macos"
+},
+{
+"level": 2,
+"en": "Printer Connectivity & Cloud",
+"raw": "Printer Connectivity & Cloud",
+"id": "printer-connectivity-cloud",
+"alt": "printer-connectivity-cloud"
+},
+{
+"level": 1,
+"en": "🖨️ Printer & Filament Profiles",
+"raw": "🖨️ Printer & Filament Profiles",
+"id": "-printer-filament-profiles",
+"alt": "printer-filament-profiles"
+},
+{
+"level": 2,
+"en": "New Printer Profiles",
+"raw": "New Printer Profiles",
+"id": "new-printer-profiles",
+"alt": "new-printer-profiles"
+},
+{
+"level": 2,
+"en": "Profile Updates & Fixes",
+"raw": "Profile Updates & Fixes",
+"id": "profile-updates-fixes",
+"alt": "profile-updates-fixes"
+},
+{
+"level": 1,
+"en": "🗪 Localization",
+"raw": "🗪 Localization",
+"id": "-localization",
+"alt": "localization"
+},
+{
+"level": 1,
+"en": "❤️ Support OrcaSlicer",
+"raw": "❤️ Support OrcaSlicer",
+"id": "-support-orcaslicer",
+"alt": "support-orcaslicer"
+}
+],
+"src": "releases/release_2_5_3.md"
+}

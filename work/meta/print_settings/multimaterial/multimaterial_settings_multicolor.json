@@ -1,0 +1,134 @@
+{
+"code": [],
+"meta": [
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
+"label": "Variables",
+"target": "built_in_placeholders_variables",
+"value": "`top_color_penetration_layers`, `bottom_color_penetration_layers`."
+},
+{
+"label": "Type",
+"target": "option_type#integer-float-percentage",
+"value": "`Integer`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--top-color-penetration-layers=1` (same pattern for the other variables above)."
+}
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
+"label": "Variable",
+"target": "built_in_placeholders_variables",
+"value": "`mmu_segmented_region_max_width`."
+},
+{
+"label": "Type",
+"target": "option_type#integer-float-percentage",
+"value": "`Float`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--mmu-segmented-region-max-width=1`."
+}
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Simple`."
+},
+{
+"label": "Variable",
+"target": "built_in_placeholders_variables",
+"value": "`enable_mixed_color_sublayer`."
+},
+{
+"label": "Type",
+"target": "option_type#boolean",
+"value": "`Boolean`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--enable-mixed-color-sublayer=1`."
+}
+]
+],
+"toc": [
+[
+{
+"indent": 0,
+"anchor": "paint-penetration-layers",
+"en": "Paint Penetration Layers"
+},
+{
+"indent": 0,
+"anchor": "maximum-width-of-segmented-region",
+"en": "Maximum Width of Segmented Region"
+},
+{
+"indent": 0,
+"anchor": "mixed-color-sublayer",
+"en": "Mixed Color Sublayer"
+}
+]
+],
+"img": [],
+"link": [
+"prepare_color_painting",
+"prepare_color_painting",
+"strength_settings_top_bottom_shells#shell-layers",
+"strength_settings_top_bottom_shells#shell-layers",
+"strength_settings_top_bottom_shells#shell-thickness",
+"strength_settings_infill",
+"#paint-penetration-layers",
+"strength_settings_walls#wall-loops",
+"multimaterial_settings_advanced#interlocking-beam"
+],
+"url": [],
+"headings": [
+{
+"level": 1,
+"en": "Multicolor",
+"raw": "Multicolor",
+"id": "multicolor",
+"alt": "multicolor"
+},
+{
+"level": 2,
+"en": "Paint Penetration Layers",
+"raw": "Paint Penetration Layers",
+"id": "paint-penetration-layers",
+"alt": "paint-penetration-layers"
+},
+{
+"level": 2,
+"en": "Maximum Width of Segmented Region",
+"raw": "Maximum Width of Segmented Region",
+"id": "maximum-width-of-segmented-region",
+"alt": "maximum-width-of-segmented-region"
+},
+{
+"level": 2,
+"en": "Mixed Color Sublayer",
+"raw": "Mixed Color Sublayer",
+"id": "mixed-color-sublayer",
+"alt": "mixed-color-sublayer"
+}
+],
+"src": "print_settings/multimaterial/multimaterial_settings_multicolor.md"
+}

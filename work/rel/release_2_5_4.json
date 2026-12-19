@@ -1,0 +1,844 @@
+[
+ {
+  "level": 1,
+  "title": "V2.5.4",
+  "prose": [
+   "This is the OrcaSlicer V2.5.4 release, a maintenance update on top of 2.5.3. Thank you to everyone who reported problems with 2.5.3!",
+   "It clears a long list of crashes and hangs: on closing, after arranging, while dragging a part across a surface, and when deleting a plate with objects on it. Sending a print through a printer agent no longer hangs on Windows, and on macOS system text replacement no longer rewrites what you type into G-code fields.",
+   "**Extra bridge layers (beta)** no longer leaves gaps above an internal bridge, support enforcers honor **On build plate only**, and the prime tower stays where you put it on a bed whose origin is its center. **PrintaLot** filaments have profiles, and Creality K-series printers can be sent to over LAN again.",
+   "**If you print on a Prusa**, see **Printer & Filament Profiles** below: bed temperatures, the MK4S filaments and the MK4 MMU3 presets now match PrusaSlicer, and the MINI has its own Generic ABS and PETG."
+  ],
+  "items": []
+ },
+ {
+  "level": 2,
+  "title": "Downloads",
+  "prose": [
+   "| Platform | File | | --- | --- | | Windows installer (x64) | [OrcaSlicer_Windows_Installer_V2.5.4_x64.exe]({{L1}}) | | Windows installer (ARM64) | [OrcaSlicer_Windows_Installer_V2.5.4_arm64.exe]({{L2}}) | | Windows portable (x64) | [OrcaSlicer_Windows_V2.5.4_x64_portable.zip]({{L3}}) | | Windows portable (ARM64) | [OrcaSlicer_Windows_V2.5.4_arm64_portable.zip]({{L4}}) | | macOS (Apple Silicon and Intel) | [OrcaSlicer_Mac_universal_V2.5.4.dmg]({{L5}}) | | Linux AppImage (x86_64) | [OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.4.AppImage]({{L6}}) | | Linux AppImage (aarch64) | [OrcaSlicer_Linux_AppImage_Ubuntu2404_aarch64_V2.5.4.AppImage]({{L7}}) | | Linux Flatpak (x86_64) | [OrcaSlicer-Linux-flatpak_V2.5.4_x86_64.flatpak]({{L8}}) | | Linux Flatpak (aarch64) | [OrcaSlicer-Linux-flatpak_V2.5.4_aarch64.flatpak]({{L9}}) | | Windows debug symbols (for developers) | [Debug_PDB_V2.5.4_for_developers_only.7z]({{L10}}) |"
+  ],
+  "items": []
+ },
+ {
+  "level": 1,
+  "title": "🌊 New Features & Improvements",
+  "prose": [],
+  "items": [
+   {
+    "title": "Mapping a filament to the external spool turns the QIDI Box off",
+    "rest": "by @thelegendtubaguy in [18258]({{L11}})",
+    "links": [
+     [
+      "18258",
+      "{{L11}}"
+     ]
+    ]
+   },
+   {
+    "title": "A plugin that fails to load says why",
+    "rest": "by @bboe in [18091]({{L12}})",
+    "links": [
+     [
+      "18091",
+      "{{L12}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🛠️ Bug Fixes",
+  "prose": [],
+  "items": []
+ },
+ {
+  "level": 2,
+  "title": "Crashes & Hangs",
+  "prose": [],
+  "items": [
+   {
+    "title": "No crashes closing, arranging, or dragging a part across a surface",
+    "rest": "by @ianalexis in [17682]({{L13}})",
+    "links": [
+     [
+      "17682",
+      "{{L13}}"
+     ]
+    ]
+   },
+   {
+    "title": "No hang on exit, and no crash renaming in the object list",
+    "rest": "by @ianalexis in [18227]({{L14}})",
+    "links": [
+     [
+      "18227",
+      "{{L14}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash deleting a plate with objects on it",
+    "rest": "by @elegoo-songchuan in [18057]({{L15}})",
+    "links": [
+     [
+      "18057",
+      "{{L15}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash when a Bambu Lab H3C connects",
+    "rest": "by @averydev in [17974]({{L16}})",
+    "links": [
+     [
+      "17974",
+      "{{L16}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash closing the bed shape dialog on an invalid value",
+    "rest": "by @MhzDev in [18356]({{L17}})",
+    "links": [
+     [
+      "18356",
+      "{{L17}}"
+     ]
+    ]
+   },
+   {
+    "title": "No hang sending a print through a printer agent on Windows",
+    "rest": "by @raistlin7447 in [18189]({{L18}})",
+    "links": [
+     [
+      "18189",
+      "{{L18}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash quitting or switching language during a calibration send",
+    "rest": "by @raistlin7447 in [18206]({{L19}})",
+    "links": [
+     [
+      "18206",
+      "{{L19}}"
+     ]
+    ]
+   },
+   {
+    "title": "Settings pages stop leaving controls behind",
+    "rest": "by @deltafactory in [18208]({{L20}})",
+    "links": [
+     [
+      "18208",
+      "{{L20}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Slicing & Print Quality",
+  "prose": [],
+  "items": [
+   {
+    "title": "No gaps above an internal bridge with extra bridge layers",
+    "rest": "by @rblumen in [18011]({{L21}})",
+    "links": [
+     [
+      "18011",
+      "{{L21}}"
+     ]
+    ]
+   },
+   {
+    "title": "Support enforcers honor On build plate only",
+    "rest": "by @kisslorand in [18113]({{L22}})",
+    "links": [
+     [
+      "18113",
+      "{{L22}}"
+     ]
+    ]
+   },
+   {
+    "title": "Ironing the support interface works on tree supports",
+    "rest": "by @karailker in [15159]({{L23}})",
+    "links": [
+     [
+      "15159",
+      "{{L23}}"
+     ]
+    ]
+   },
+   {
+    "title": "Grid support keeps its fill lines under a distant support",
+    "rest": "by @igiannakas in [18352]({{L24}})",
+    "links": [
+     [
+      "18352",
+      "{{L24}}"
+     ]
+    ]
+   },
+   {
+    "title": "Bottom shell thickness can be edited in spiral vase mode",
+    "rest": "by @mark-z-r in [11496]({{L25}})",
+    "links": [
+     [
+      "11496",
+      "{{L25}}"
+     ]
+    ]
+   },
+   {
+    "title": "Size compensation is dropped where fuzzy skin is painted",
+    "rest": "by @raistlin7447 in [18136]({{L26}})",
+    "links": [
+     [
+      "18136",
+      "{{L26}}"
+     ]
+    ]
+   },
+   {
+    "title": "A modifier that only changes the sparse infill flow ratio is applied",
+    "rest": "by @JnRDesign in [17994]({{L27}})",
+    "links": [
+     [
+      "17994",
+      "{{L27}}"
+     ]
+    ]
+   },
+   {
+    "title": "Shrinkage is applied to a model painted all over with one filament",
+    "rest": "by @FawwazLawal in [18065]({{L28}})",
+    "links": [
+     [
+      "18065",
+      "{{L28}}"
+     ]
+    ]
+   },
+   {
+    "title": "Printing By object, the nozzle clears finished objects",
+    "rest": "by @raistlin7447 in [18153]({{L29}})",
+    "links": [
+     [
+      "18153",
+      "{{L29}}"
+     ]
+    ]
+   },
+   {
+    "title": "The first layer area covers every copy of a model",
+    "rest": "by @ghzserg in [17885]({{L30}})",
+    "links": [
+     [
+      "17885",
+      "{{L30}}"
+     ]
+    ]
+   },
+   {
+    "title": "Chamber commands are only written for printers that can heat a chamber",
+    "rest": "by @dewi-ny-je in [17353]({{L31}})",
+    "links": [
+     [
+      "17353",
+      "{{L31}}"
+     ]
+    ]
+   },
+   {
+    "title": "A filament with a bed temperature of 0 slices",
+    "rest": "by @ianalexis in [18109]({{L32}}) — a filament whose bed temperature is 0, which is how an unheated bed is set up, stopped the plate from slicing on printers other than Bambu Lab.",
+    "links": [
+     [
+      "18109",
+      "{{L32}}"
+     ]
+    ]
+   },
+   {
+    "title": "The printer screen shows the bed temperature, not a formula name",
+    "rest": "by @dexxiez in [15067]({{L33}}) — non-Bambu printers were sent the name of the bed temperature formula where the temperature belonged, so the printer's own screen showed text instead of a number.",
+    "links": [
+     [
+      "15067",
+      "{{L33}}"
+     ]
+    ]
+   },
+   {
+    "title": "Indented custom G-code counts toward the estimates",
+    "rest": "by @JnRDesign in [17993]({{L34}})",
+    "links": [
+     [
+      "17993",
+      "{{L34}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Prime Tower & Multi-Material",
+  "prose": [],
+  "items": [
+   {
+    "title": "The prime tower stays where you put it on a center-origin bed",
+    "rest": "by @ianalexis in [18219]({{L35}})",
+    "links": [
+     [
+      "18219",
+      "{{L35}}"
+     ]
+    ]
+   },
+   {
+    "title": "The prime tower filament estimate is right on MMU3 printers",
+    "rest": "by @MhzDev in [18260]({{L36}})",
+    "links": [
+     [
+      "18260",
+      "{{L36}}"
+     ]
+    ]
+   },
+   {
+    "title": "Prime tower volume is counted against the right filament on a toolchanger",
+    "rest": "by @anselor in [18097]({{L37}})",
+    "links": [
+     [
+      "18097",
+      "{{L37}}"
+     ]
+    ]
+   },
+   {
+    "title": "Support-only filaments go on the X2D's Bowden nozzle",
+    "rest": "by @raistlin7447 in [18154]({{L38}})",
+    "links": [
+     [
+      "18154",
+      "{{L38}}"
+     ]
+    ]
+   },
+   {
+    "title": "The filament mapping popup takes a slot for a nozzle 1 filament",
+    "rest": "by @ghzserg in [18224]({{L39}}) — on a printer agent with one extruder, the mapping popup offered no slot for the first filament, so the mapping could not be completed.",
+    "links": [
+     [
+      "18224",
+      "{{L39}}"
+     ]
+    ]
+   },
+   {
+    "title": "Every filament on the command line uses its own settings",
+    "rest": "by @raistlin7447 in [17779]({{L40}})",
+    "links": [
+     [
+      "17779",
+      "{{L40}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Presets & Projects",
+  "prose": [],
+  "items": [
+   {
+    "title": "Your filament presets stay yours when a project reopens",
+    "rest": "by @FartmanAndBurps in [18277]({{L41}})",
+    "links": [
+     [
+      "18277",
+      "{{L41}}"
+     ]
+    ]
+   },
+   {
+    "title": "A bundled printer can be saved in the Connection dialog",
+    "rest": "by @Noisyfox in [18257]({{L42}})",
+    "links": [
+     [
+      "18257",
+      "{{L42}}"
+     ]
+    ]
+   },
+   {
+    "title": "The delete button appears for your presets, not the system ones",
+    "rest": "by @raistlin7447 in [18357]({{L43}})",
+    "links": [
+     [
+      "18357",
+      "{{L43}}"
+     ]
+    ]
+   },
+   {
+    "title": "A saved printer keeps its own model",
+    "rest": "by @mmalpartida in [17969]({{L44}}) and [18132]({{L45}})",
+    "links": [
+     [
+      "17969",
+      "{{L44}}"
+     ],
+     [
+      "18132",
+      "{{L45}}"
+     ]
+    ]
+   },
+   {
+    "title": "Closing the setup wizard no longer locks OrcaSlicer in Stealth mode",
+    "rest": "by @tommasobbianchi in [15265]({{L46}})",
+    "links": [
+     [
+      "15265",
+      "{{L46}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Interface Fixes",
+  "prose": [],
+  "items": [
+   {
+    "title": "A height range deletes, and a grouped dropdown opens on your selection",
+    "rest": "by @ianalexis in [18226]({{L47}})",
+    "links": [
+     [
+      "18226",
+      "{{L47}}"
+     ]
+    ]
+   },
+   {
+    "title": "Canvas number fields take a comma or a point",
+    "rest": "by @raistlin7447 in [18188]({{L48}})",
+    "links": [
+     [
+      "18188",
+      "{{L48}}"
+     ]
+    ]
+   },
+   {
+    "title": "Sketch dimensions take decimals in comma languages",
+    "rest": "by @jmichelsen in [18163]({{L49}})",
+    "links": [
+     [
+      "18163",
+      "{{L49}}"
+     ]
+    ]
+   },
+   {
+    "title": "Color Painting shows filaments added in the sidebar",
+    "rest": "by @yw4z in [17903]({{L50}})",
+    "links": [
+     [
+      "17903",
+      "{{L50}}"
+     ]
+    ]
+   },
+   {
+    "title": "The texture displacement preview lets you see your strokes",
+    "rest": "by @yw4z in [17928]({{L51}})",
+    "links": [
+     [
+      "17928",
+      "{{L51}}"
+     ]
+    ]
+   },
+   {
+    "title": "Thumbnails of a painted object keep their colors",
+    "rest": "by @yw4z in [18037]({{L52}})",
+    "links": [
+     [
+      "18037",
+      "{{L52}}"
+     ]
+    ]
+   },
+   {
+    "title": "The floating sidebar's close button works",
+    "rest": "by @yw4z in [18050]({{L53}}) — clicking the close button on the undocked sidebar did nothing; it docks the sidebar again.",
+    "links": [
+     [
+      "18050",
+      "{{L53}}"
+     ]
+    ]
+   },
+   {
+    "title": "Objects list tooltips show on Linux",
+    "rest": "by @JnRDesign in [18205]({{L54}}) — the icons in the Objects list had no tooltips on Linux.",
+    "links": [
+     [
+      "18205",
+      "{{L54}}"
+     ]
+    ]
+   },
+   {
+    "title": "Cutting one copy leaves the others as they were",
+    "rest": "by @Noisyfox in [17995]({{L55}})",
+    "links": [
+     [
+      "17995",
+      "{{L55}}"
+     ]
+    ]
+   },
+   {
+    "title": "Layers keep their filament colors when a change pauses",
+    "rest": "by @JnRDesign in [18185]({{L56}})",
+    "links": [
+     [
+      "18185",
+      "{{L56}}"
+     ]
+    ]
+   },
+   {
+    "title": "Klipper start G-code that restores its state previews at the right height",
+    "rest": "by @JnRDesign in [18006]({{L57}})",
+    "links": [
+     [
+      "18006",
+      "{{L57}}"
+     ]
+    ]
+   },
+   {
+    "title": "Non-Latin filament names read correctly on Windows",
+    "rest": "by @Noisyfox in [18033]({{L58}})",
+    "links": [
+     [
+      "18033",
+      "{{L58}}"
+     ]
+    ]
+   },
+   {
+    "title": "Windows tooltips follow a theme switch",
+    "rest": "by @kisslorand in [18160]({{L59}}) — a tooltip already on screen kept the old theme's colors after switching between light and dark on Windows.",
+    "links": [
+     [
+      "18160",
+      "{{L59}}"
+     ]
+    ]
+   },
+   {
+    "title": "The calibration group box stops painting over its controls",
+    "rest": "by @gaishnik94-ship-it in [18008]({{L60}}) — on Windows, the group box on the Calibration tab painted over the controls inside it.",
+    "links": [
+     [
+      "18008",
+      "{{L60}}"
+     ]
+    ]
+   },
+   {
+    "title": "The settings dialog stays above the main window on Windows",
+    "rest": "by @anselor in [18003]({{L61}}) — the main window could come forward over the open settings dialog, which then could not be reached without moving it.",
+    "links": [
+     [
+      "18003",
+      "{{L61}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Linux & macOS",
+  "prose": [],
+  "items": [
+   {
+    "title": "macOS stops rewriting what you type into G-code fields",
+    "rest": "by @raistlin7447 and @FawwazLawal in [18094]({{L62}}) and [17976]({{L63}})",
+    "links": [
+     [
+      "18094",
+      "{{L62}}"
+     ],
+     [
+      "17976",
+      "{{L63}}"
+     ]
+    ]
+   },
+   {
+    "title": "macOS dialogs stay above the main window after Cmd+Tab",
+    "rest": "by @pytrck in [18231]({{L64}})",
+    "links": [
+     [
+      "18231",
+      "{{L64}}"
+     ]
+    ]
+   },
+   {
+    "title": "Save As opens in the project folder on Linux",
+    "rest": "by @juusma-a11y in [15447]({{L65}}) — Save As opened in the log folder on Linux instead of the folder the project came from.",
+    "links": [
+     [
+      "15447",
+      "{{L65}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Printer Connectivity & Cloud",
+  "prose": [],
+  "items": [
+   {
+    "title": "Creality K-series printers accept LAN sends and prints again",
+    "rest": "by @tofuliang in [18138]({{L66}})",
+    "links": [
+     [
+      "18138",
+      "{{L66}}"
+     ]
+    ]
+   },
+   {
+    "title": "The Moonraker agent starts prints on more Klipper printers",
+    "rest": "by @ghzserg in [18247]({{L67}})",
+    "links": [
+     [
+      "18247",
+      "{{L67}}"
+     ]
+    ]
+   },
+   {
+    "title": "A Moonraker fallback start prints the plate you chose",
+    "rest": "by @FartmanAndBurps in [18276]({{L68}})",
+    "links": [
+     [
+      "18276",
+      "{{L68}}"
+     ]
+    ]
+   },
+   {
+    "title": "The AMS slot dialog lists filaments on non-Bambu printer agents",
+    "rest": "by @ghzserg in [18259]({{L69}})",
+    "links": [
+     [
+      "18259",
+      "{{L69}}"
+     ]
+    ]
+   },
+   {
+    "title": "The Device tab keeps its printer when two agents share a host",
+    "rest": "by @bloodf in [17788]({{L70}})",
+    "links": [
+     [
+      "17788",
+      "{{L70}}"
+     ]
+    ]
+   },
+   {
+    "title": "A custom camera stops when the Device tab is hidden",
+    "rest": "by @shauneccles in [18316]({{L71}})",
+    "links": [
+     [
+      "18316",
+      "{{L71}}"
+     ]
+    ]
+   },
+   {
+    "title": "The QIDI external spool is recognized on current firmware",
+    "rest": "by @RF47 in [18336]({{L72}})",
+    "links": [
+     [
+      "18336",
+      "{{L72}}"
+     ]
+    ]
+   },
+   {
+    "title": "QIDI Box slots match a filament's own preset",
+    "rest": "by @skylarmb in [17901]({{L73}})",
+    "links": [
+     [
+      "17901",
+      "{{L73}}"
+     ]
+    ]
+   },
+   {
+    "title": "Toolchange retraction overrides unlock when retraction is zero",
+    "rest": "by @FartmanAndBurps in [18278]({{L74}})",
+    "links": [
+     [
+      "18278",
+      "{{L74}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🖨️ Printer & Filament Profiles",
+  "prose": [],
+  "items": []
+ },
+ {
+  "level": 2,
+  "title": "New Filament Profiles",
+  "prose": [],
+  "items": [
+   {
+    "title": "PrintaLot PLA Flex for Bambu Lab printers",
+    "rest": "by @sirjassam in [18110]({{L75}})",
+    "links": [
+     [
+      "18110",
+      "{{L75}}"
+     ]
+    ]
+   },
+   {
+    "title": "PrintaLot PETG-CF for Bambu Lab printers and the QIDI Q2",
+    "rest": "by @sirjassam and @ianalexis in [18071]({{L76}}) and [18149]({{L77}})",
+    "links": [
+     [
+      "18071",
+      "{{L76}}"
+     ],
+     [
+      "18149",
+      "{{L77}}"
+     ]
+    ]
+   },
+   {
+    "title": "PrintaLot PP for Bambu Lab 0.4 mm printers",
+    "rest": "by @sirjassam in [18070]({{L78}}) — profiles for the 0.4 mm nozzle variants.",
+    "links": [
+     [
+      "18070",
+      "{{L78}}"
+     ]
+    ]
+   },
+   {
+    "title": "PrintaLot Sensaflex, and TPS as a filament type",
+    "rest": "by @ianalexis in [18221]({{L79}})",
+    "links": [
+     [
+      "18221",
+      "{{L79}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Profile Updates & Fixes",
+  "prose": [],
+  "items": [
+   {
+    "title": "Prusa profiles match PrusaSlicer",
+    "rest": "by @raistlin7447 and @MhzDev in [17909]({{L80}}), [18151]({{L81}}), [18254]({{L82}}) and [18331]({{L83}})",
+    "links": [
+     [
+      "17909",
+      "{{L80}}"
+     ],
+     [
+      "18151",
+      "{{L81}}"
+     ],
+     [
+      "18254",
+      "{{L82}}"
+     ],
+     [
+      "18331",
+      "{{L83}}"
+     ]
+    ]
+   },
+   {
+    "title": "The Sovol Zero start purge stays on the bed",
+    "rest": "by @rpcyan586 in [18360]({{L84}})",
+    "links": [
+     [
+      "18360",
+      "{{L84}}"
+     ]
+    ]
+   },
+   {
+    "title": "The Snapmaker U1's generic 0.2 mm filaments use 0.2 mm flow limits",
+    "rest": "by @lablans in [17760]({{L85}})",
+    "links": [
+     [
+      "17760",
+      "{{L85}}"
+     ]
+    ]
+   },
+   {
+    "title": "The QIDI Q2 passes the chamber temperature to PRINT_START",
+    "rest": "by @ianalexis in [18157]({{L86}}) — the filament's **Chamber temperature** had no effect on a Q2, because the profile never passed it to the printer's start macro.",
+    "links": [
+     [
+      "18157",
+      "{{L86}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🗪 Localization",
+  "prose": [
+   "* Translation catalogs refreshed for 2.5.4, by @raistlin7447 in [709d84e]({{L87}})"
+  ],
+  "items": []
+ },
+ {
+  "level": 1,
+  "title": "❤️ Support OrcaSlicer",
+  "prose": [
+   "<a href=\"{{L88}}\">{{I1}}</a>",
+   "<a href=\"{{L89}}\">{{I2}}</a>"
+  ],
+  "items": []
+ }
+]

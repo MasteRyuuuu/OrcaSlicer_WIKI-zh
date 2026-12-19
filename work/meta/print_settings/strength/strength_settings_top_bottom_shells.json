@@ -49,28 +49,6 @@
 {
 "label": "Mode",
 "target": "option_mode",
-"value": "`Advanced`."
-},
-{
-"label": "Variables",
-"target": "built_in_placeholders_variables",
-"value": "`top_color_penetration_layers`, `bottom_color_penetration_layers`."
-},
-{
-"label": "Type",
-"target": "option_type#integer-float-percentage",
-"value": "`Integer`."
-},
-{
-"label": "CLI Example",
-"target": "cli_mode#setting-overrides",
-"value": "`--top-color-penetration-layers=1` (same pattern for the other variables above)."
-}
-],
-[
-{
-"label": "Mode",
-"target": "option_mode",
 "value": "`Simple`."
 },
 {
@@ -300,11 +278,6 @@
 },
 {
 "indent": 0,
-"anchor": "paint-penetration-layers",
-"en": "Paint Penetration Layers"
-},
-{
-"indent": 0,
 "anchor": "surface-density",
 "en": "Surface Density"
 },
@@ -386,11 +359,6 @@
 "#shell-thickness",
 "strength_settings_infill",
 "#shell-layers",
-"prepare_color_painting",
-"#shell-layers",
-"#shell-layers",
-"#shell-thickness",
-"strength_settings_infill",
 "quality_settings_wall_generator#classic",
 "quality_settings_wall_generator#arachne",
 "strength_settings_patterns#monotonic-line",
@@ -467,13 +435,6 @@
 "raw": "Shell Thickness",
 "id": "shell-thickness",
 "alt": "shell-thickness"
-},
-{
-"level": 2,
-"en": "Paint Penetration Layers",
-"raw": "Paint Penetration Layers",
-"id": "paint-penetration-layers",
-"alt": "paint-penetration-layers"
 },
 {
 "level": 2,

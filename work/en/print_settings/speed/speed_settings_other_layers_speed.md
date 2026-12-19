@@ -57,9 +57,9 @@ The resulting speed is still limited by the filament's [Max volumetric speed]({{
 These speeds have no volumetric version and apply over the resulting speeds:
 
 - [Small perimeters]({{L18}}) and [Small tree support perimeters]({{L19}}): a percentage applies to the resulting outer wall or support speed, while an absolute value stays in mm/s.
-- [Overhang speeds]({{L20}}) and [Scarf joint speed]({{L21}}): they slow down the resulting wall speed.
-- [Ironing speed]({{L22}}): ironing extrudes a small fraction of a full line, so a flow target would give meaningless speeds.
-- [Travel speed]({{L23}}) and [Skirt speed]({{L24}}): travel does not extrude, and the skirt speed overrides the feature speed.
+- [Overhang speeds]({{L20}}) and [Scarf joint speed]({{L21}}): they slow down the resulting wall speed. With [Allow overhang speeds above wall speed]({{L22}}), overhang speeds can also raise it, up to the volumetric speed limits.
+- [Ironing speed]({{L23}}): ironing extrudes a small fraction of a full line, so a flow target would give meaningless speeds.
+- [Travel speed]({{L24}}) and [Skirt speed]({{L25}}): travel does not extrude, and the skirt speed overrides the feature speed.
 
 > [!NOTE]
 > Calibration prints ignore this option and use the speeds the calibration sets.
@@ -67,32 +67,32 @@ These speeds have no volumetric version and apply over the resulting speeds:
 ## Outer wall
 
 {{M2}}
-Speed of the outer wall, which is the outermost, visible wall. It is usually printed slower than the [inner wall]({{L25}}) to get better quality and good layer adhesion.
-This setting is also limited by [Machine / Motion ability / Resonance avoidance speed settings]({{L26}}) and by the filament's [Max external volumetric speed]({{L27}}). [Resonance avoidance]({{L28}}) never raises it above that limit or the [Max volumetric speed]({{L29}}).  
-It can be excluded from the [layer cooling slowdown]({{L30}}) with [Don't slow down outer walls]({{L31}}).  
-With [Volumetric speeds]({{L32}}) enabled, it is set as a volumetric speed instead, 50% by default.
+Speed of the outer wall, which is the outermost, visible wall. It is usually printed slower than the [inner wall]({{L26}}) to get better quality and good layer adhesion.
+This setting is also limited by [Machine / Motion ability / Resonance avoidance speed settings]({{L27}}) and by the filament's [Max external volumetric speed]({{L28}}). [Resonance avoidance]({{L29}}) never raises it above that limit or the [Max volumetric speed]({{L30}}).  
+It can be excluded from the [layer cooling slowdown]({{L31}}) with [Don't slow down outer walls]({{L32}}).  
+With [Volumetric speeds]({{L33}}) enabled, it is set as a volumetric speed instead, 50% by default.
 
 ## Inner wall
 
 {{M3}}
-Speed of the inner walls, which are printed faster than the outer wall to reduce print time. Their flow is still recommended to stay well below the [maximum volumetric speed]({{L33}}) to ensure good layer adhesion and reduce internal stresses in the material.  
-With [Volumetric speeds]({{L34}}) enabled, it is set as a volumetric speed instead, 100% by default.
+Speed of the inner walls, which are printed faster than the outer wall to reduce print time. Their flow is still recommended to stay well below the [maximum volumetric speed]({{L34}}) to ensure good layer adhesion and reduce internal stresses in the material.  
+With [Volumetric speeds]({{L35}}) enabled, it is set as a volumetric speed instead, 100% by default.
 
 ## Small perimeters
 
 {{M4}}
-Speed of walls with a theoretical radius <= [small perimeters threshold]({{L35}}).
+Speed of walls with a theoretical radius <= [small perimeters threshold]({{L36}}).
 Any shape (not only circles) will be considered as a small perimeter.
 
-If expressed as a percentage (for example: 80%), it will be calculated on the [outer wall speed]({{L36}}), which with [Volumetric speeds]({{L37}}) is the speed resulting from the outer wall volumetric speed.
+If expressed as a percentage (for example: 80%), it will be calculated on the [outer wall speed]({{L37}}), which with [Volumetric speeds]({{L38}}) is the speed resulting from the outer wall volumetric speed.
 
 > [!NOTE]
-> The default is 50% of the [outer wall speed]({{L38}}).
+> The default is 50% of the [outer wall speed]({{L39}}).
 
 ### Small perimeters threshold
 
 {{M5}}
-**Radius** in millimeters below which the speed of perimeters will be reduced to the [small perimeters speed]({{L39}}).  
+**Radius** in millimeters below which the speed of perimeters will be reduced to the [small perimeters speed]({{L40}}).  
 A perimeter is considered small when:
 
 $$
@@ -106,65 +106,65 @@ For example, if the threshold is set to 5 mm, then the perimeter length must be 
 - A Cube of 5mm x 5mm will have a perimeter length of 20 mm, which is less than the threshold, so it will be considered a small perimeter.
 
 > [!NOTE]
-> Zero will disable [small perimeters speed]({{L40}}), and walls will use their regular speed, such as the [outer wall speed]({{L41}}).
+> Zero will disable [small perimeters speed]({{L41}}), and walls will use their regular speed, such as the [outer wall speed]({{L42}}).
 
 ## Sparse infill
 
 {{M6}}
-Speed of [sparse infill]({{L42}}) which is printed faster than solid infill to reduce print time.  
-If you are using your [Infill Pattern]({{L43}}) as an aesthetic feature, you may want to set it closer to the [outer wall speed]({{L44}}) to get better quality.  
-With [Volumetric speeds]({{L45}}) enabled, it is set as a volumetric speed instead, 100% by default.
+Speed of [sparse infill]({{L43}}) which is printed faster than solid infill to reduce print time.  
+If you are using your [Infill Pattern]({{L44}}) as an aesthetic feature, you may want to set it closer to the [outer wall speed]({{L45}}) to get better quality.  
+With [Volumetric speeds]({{L46}}) enabled, it is set as a volumetric speed instead, 100% by default.
 
 ## Internal solid infill
 
 {{M7}}
 Speed of internal solid infill, which fills the interior of the model with solid layers.  
-This is typically set faster than the [top surface speed]({{L46}}) to optimize print time, while still ensuring adequate strength and layer adhesion. Adjusting this speed can help balance print quality and efficiency, especially for models requiring strong internal structures.  
-Solid infill is also considered when [infill % is set to 100%]({{L47}}).  
-With [Volumetric speeds]({{L48}}) enabled, it is set as a volumetric speed instead, 100% by default.
+This is typically set faster than the [top surface speed]({{L47}}) to optimize print time, while still ensuring adequate strength and layer adhesion. Adjusting this speed can help balance print quality and efficiency, especially for models requiring strong internal structures.  
+Solid infill is also considered when [infill % is set to 100%]({{L48}}).  
+With [Volumetric speeds]({{L49}}) enabled, it is set as a volumetric speed instead, 100% by default.
 
 ## Top surface
 
 {{M8}}
-Speed of the [topmost solid layers]({{L49}}) of the print. This is usually set similar to the [outer wall speed]({{L50}}) to achieve a smoother and higher-quality finish on visible surfaces. Lower speeds help minimize surface defects and improve the appearance of the final printed object.  
-Unless the surface is [ironed]({{L51}}), it is also limited by the filament's [Max external volumetric speed]({{L52}}).  
-With [Volumetric speeds]({{L53}}) enabled, it is set as a volumetric speed instead, 50% by default.
+Speed of the [topmost solid layers]({{L50}}) of the print. This is usually set similar to the [outer wall speed]({{L51}}) to achieve a smoother and higher-quality finish on visible surfaces. Lower speeds help minimize surface defects and improve the appearance of the final printed object.  
+Unless the surface is [ironed]({{L52}}), it is also limited by the filament's [Max external volumetric speed]({{L53}}).  
+With [Volumetric speeds]({{L54}}) enabled, it is set as a volumetric speed instead, 50% by default.
 
 ## Gap infill
 
 {{M9}}
-Speed of [gap infill]({{L54}}), which is used to fill small gaps or holes in the print.  
-With [Volumetric speeds]({{L55}}) enabled, it is set as a volumetric speed instead, 50% by default.
+Speed of [gap infill]({{L55}}), which is used to fill small gaps or holes in the print.  
+With [Volumetric speeds]({{L56}}) enabled, it is set as a volumetric speed instead, 50% by default.
 
 ## Ironing speed
 
 {{M10}}
-[Ironing]({{L56}}) and [Support Ironing]({{L57}}) speed, typically slower than the top surface speed to ensure a smooth finish.  
-Each filament can replace this speed with its own Ironing speed in its [setting overrides]({{L58}}).
+[Ironing]({{L57}}) and [Support Ironing]({{L58}}) speed, typically slower than the top surface speed to ensure a smooth finish.  
+Each filament can replace this speed with its own Ironing speed in its [setting overrides]({{L59}}).
 
 ## Support
 
 {{M11}}
-Speed at which [support]({{L59}}) material is printed. Slower speeds help ensure that supports are stable and effective during the print process.  
-With [Volumetric speeds]({{L60}}) enabled, it is set as a volumetric speed instead, 100% by default.
+Speed at which [support]({{L60}}) material is printed. Slower speeds help ensure that supports are stable and effective during the print process.  
+With [Volumetric speeds]({{L61}}) enabled, it is set as a volumetric speed instead, 100% by default.
 
 ## Support interface
 
 {{M12}}
-Speed for the support interface layers, which are the layers directly contacting the model. This is usually set even slower than the main [support speed]({{L61}}) to maximize surface quality where the support meets the model and to make support removal easier.  
-With [Volumetric speeds]({{L62}}) enabled, it is set as a volumetric speed instead, 50% by default.
+Speed for the support interface layers, which are the layers directly contacting the model. This is usually set even slower than the main [support speed]({{L62}}) to maximize surface quality where the support meets the model and to make support removal easier.  
+With [Volumetric speeds]({{L63}}) enabled, it is set as a volumetric speed instead, 50% by default.
 
 ## Small tree support perimeters
 
 {{M13}}
 
-Same as [Small perimeters]({{L63}}), but for supports.  
-This separate setting affects the speed of support extrusions whose length is within the [small support perimeters threshold]({{L64}}).  
-If expressed as a percentage (for example: 80%), it will be calculated on the [support]({{L65}}) or [support interface]({{L66}}) speed, which with [Volumetric speeds]({{L67}}) is the speed resulting from their volumetric speed.  
-The default is 50% of the [support]({{L68}}) or [support interface]({{L69}}) speed.
+Same as [Small perimeters]({{L64}}), but for supports.  
+This separate setting affects the speed of support extrusions whose length is within the [small support perimeters threshold]({{L65}}).  
+If expressed as a percentage (for example: 80%), it will be calculated on the [support]({{L66}}) or [support interface]({{L67}}) speed, which with [Volumetric speeds]({{L68}}) is the speed resulting from their volumetric speed.  
+The default is 50% of the [support]({{L69}}) or [support interface]({{L70}}) speed.
 
 ### Small tree support perimeters threshold
 
 {{M14}}
-Sets the threshold below which the [small support perimeters]({{L70}}) speed is applied. Like the [small perimeters threshold]({{L71}}), it is a radius: a support extrusion is considered small when its length is <= 2π × threshold.  
+Sets the threshold below which the [small support perimeters]({{L71}}) speed is applied. Like the [small perimeters threshold]({{L72}}), it is a radius: a support extrusion is considered small when its length is <= 2π × threshold.  
 The default threshold is 0 mm, which disables it.

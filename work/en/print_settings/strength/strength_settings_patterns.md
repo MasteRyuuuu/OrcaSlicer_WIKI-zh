@@ -797,6 +797,12 @@ Tightens the gyroid wave along the Z (vertical) axis at low infill density to sh
 
 Fills the area with progressively smaller versions of the outer contour, creating a concentric pattern. Ideal for 100% infill or flexible prints.
 
+> [!IMPORTANT]
+> NEW FEATURE: **Square corners and loops that follow the hole on solid surfaces**  
+> Available in: [Nightly builds]({{L188}}).
+
+On solid surfaces, the loops follow the shape of the surface: square inner corners, like those of a frame, stay square, and on most surfaces with one hole the loops blend from the shape of the edge into that of the hole. Elsewhere they use variable line widths, as in the [Arachne]({{L189}}) wall generator, to fill the gaps that fixed-width loops would leave.
+
 - **Strength**
     - **Horizontal (X-Y):** Low {{I254}}
     - **Vertical (Z):** Normal {{I255}}
@@ -808,17 +814,17 @@ Fills the area with progressively smaller versions of the outer contour, creatin
     - **Slicing Time:** Normal-Low {{I259}}
     - **G-code Size:** High {{I260}}
 - **Extra:**
-    - **[Multiline]({{L188}}):** [Classic]({{L189}})
+    - **[Multiline]({{L190}}):** [Classic]({{L191}})
         - **2 lines:** Print Time Normal-High {{I261}} (18% Slower over single line)
         - **3 lines:** Print Time High {{I262}} (25% Slower over single line)
-    - **[Symmetric infill Y axis]({{L190}}):** No
-    - **[Smooth Factor]({{L191}}):** Yes
+    - **[Symmetric infill Y axis]({{L192}}):** No
+    - **[Smooth Factor]({{L193}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L192}})**
-    - **[Solid Infill]({{L193}})**
-    - **[Surface]({{L194}})**
-    - **[Ironing]({{L195}})**
-    - **[Support Interface]({{L196}})**
+    - **[Sparse Infill]({{L194}})**
+    - **[Solid Infill]({{L195}})**
+    - **[Surface]({{L196}})**
+    - **[Ironing]({{L197}})**
+    - **[Support Interface]({{L198}})**
 
 {{I263}}
 
@@ -826,20 +832,20 @@ Fills the area with progressively smaller versions of the outer contour, creatin
 
 > [!IMPORTANT]
 > NEW FEATURE: **Contour Concentric**  
-> Available in: [Nightly builds]({{L197}}).
+> Available in: [Nightly builds]({{L199}}).
 
-Version of [Concentric]({{L198}}) that follows only the outer contour of the surface. Its loops keep the shape of the outside: they stop at a hole and continue on its other side, instead of bending around it.  
+Version of [Concentric]({{L200}}) that follows only the outer contour of the surface. Its loops keep the shape of the outside: they stop at a hole and continue on its other side, instead of bending around it.  
 On a surface without holes, it prints the same as Concentric.
 
-On top and bottom surfaces, the order of the loops is set by [Fill Order]({{L199}}) and [Global Fill]({{L200}}).
+On top and bottom surfaces, the order of the loops is set by [Fill Order]({{L201}}) and [Global Fill]({{L202}}).
 
 > [!NOTE]
-> Where the edge of a hole runs parallel to the loops, a gap narrower than one line can remain. [Apply gap fill]({{L201}}) closes it.
+> Where the edge of a hole runs parallel to the loops, a gap narrower than one line can remain. [Apply gap fill]({{L203}}) closes it.
 
 - **Strength**
     - **Horizontal (X-Y):** Low {{I264}}
     - **Vertical (Z):** Normal {{I265}}
-- **Density Calculation:** Same as [Concentric]({{L202}}).
+- **Density Calculation:** Same as [Concentric]({{L204}}).
     - **Material Usage:** Normal {{I266}}
     - **Print Time:** Normal-Low {{I267}}
         - **Material/Time (Higher better):** Normal {{I268}}
@@ -847,31 +853,32 @@ On top and bottom surfaces, the order of the loops is set by [Fill Order]({{L199
     - **Slicing Time:** Normal-Low {{I269}}
     - **G-code Size:** Normal {{I270}}
 - **Extra:**
-    - **[Multiline]({{L203}}):** N/A
-    - **[Symmetric infill Y axis]({{L204}}):** N/A
-    - **[Smooth Factor]({{L205}}):** N/A
+    - **[Multiline]({{L205}}):** N/A
+    - **[Symmetric infill Y axis]({{L206}}):** N/A
+    - **[Smooth Factor]({{L207}}):** N/A
 - **Applies to:**
-    - **[Solid Infill]({{L206}})**
-    - **[Surface]({{L207}})**
+    - **[Solid Infill]({{L208}})**
+    - **[Surface]({{L209}})**
 
-| [Concentric]({{L208}}) | Contour Concentric |
+| [Concentric]({{L210}}) | Contour Concentric |
 |---|---|
 | {{I271}} | {{I272}} |
 
 ## Spiral Inset
 
-Version of [Concentric]({{L209}}) that joins its loops into one continuous spiral: each loop is cut short and runs straight into the next loop inside it, instead of being printed as a separate closed loop.
+Version of [Concentric]({{L211}}) that joins its loops into one continuous spiral: each loop is cut short and runs straight into the next loop inside it, instead of being printed as a separate closed loop.
 
 The outer end of the spiral is at a convex corner of the outer loop, preferably one close to a right angle, and each loop inside it continues from the point nearest to the end of the loop outside it.  
 The step from one loop to the next is extruded, not traveled. When the next loop cannot be reached with a short step inside the surface (it belongs to another island, is more than four loop spacings away, or the step would cross a hole or a notch), the spiral ends and a new one starts.
 
-On solid top and bottom surfaces, the loops use variable line widths, as in the [Arachne]({{L210}}) wall generator, to fill the gaps that fixed-width loops would leave. Internal solid infill, support interfaces and surfaces below 100% density use fixed-width loops, and a short line into the center fills the small hole the innermost loop can leave there.  
-On top and bottom surfaces, the direction of the spiral is set by [Fill Order]({{L211}}).
+On solid top and bottom surfaces, the loops use variable line widths, as in the [Arachne]({{L212}}) wall generator, to fill the gaps that fixed-width loops would leave. A surface with square inner corners, like a frame, keeps them square, and a surface with one hole gets loops that blend from the shape of its edge into that of the hole, so either can print as one spiral.  
+Internal solid infill, support interfaces and surfaces below 100% density use fixed-width loops, and a short line into the center fills the small hole the innermost loop can leave there.  
+On top and bottom surfaces, the direction of the spiral is set by [Fill Order]({{L213}}).
 
 - **Strength**
     - **Horizontal (X-Y):** Low {{I273}}
     - **Vertical (Z):** Normal {{I274}}
-- **Density Calculation:** Same as [Concentric]({{L212}}).
+- **Density Calculation:** Same as [Concentric]({{L214}}).
     - **Material Usage:** Normal {{I275}}
     - **Print Time:** Normal-Low {{I276}}
         - **Material/Time (Higher better):** Normal {{I277}}
@@ -879,13 +886,13 @@ On top and bottom surfaces, the direction of the spiral is set by [Fill Order]({
     - **Slicing Time:** Low {{I278}}
     - **G-code Size:** Normal-Low {{I279}}
 - **Extra:**
-    - **[Multiline]({{L213}}):** N/A
-    - **[Symmetric infill Y axis]({{L214}}):** N/A
-    - **[Smooth Factor]({{L215}}):** N/A
+    - **[Multiline]({{L215}}):** N/A
+    - **[Symmetric infill Y axis]({{L216}}):** N/A
+    - **[Smooth Factor]({{L217}}):** N/A
 - **Applies to:**
-    - **[Solid Infill]({{L216}})**
-    - **[Surface]({{L217}})**
-    - **[Support Interface]({{L218}})**
+    - **[Solid Infill]({{L218}})**
+    - **[Surface]({{L219}})**
+    - **[Support Interface]({{L220}})**
 
 ## Hilbert Curve
 
@@ -903,15 +910,15 @@ Print speed is very low due to the complexity of the path, which can lead to lon
     - **Slicing Time:** Normal-High {{I285}}
     - **G-code Size:** High {{I286}}
 - **Extra:**
-    - **[Multiline]({{L219}}):** [Classic]({{L220}})
+    - **[Multiline]({{L221}}):** [Classic]({{L222}})
         - **2 lines:** Print Time High {{I287}} (20% Faster over single line)
         - **3 lines:** Print Time Normal-High {{I288}} (31% Faster over single line)
-    - **[Symmetric infill Y axis]({{L221}}):** No
-    - **[Smooth Factor]({{L222}}):** Yes
+    - **[Symmetric infill Y axis]({{L223}}):** No
+    - **[Smooth Factor]({{L224}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L223}})**
-    - **[Solid Infill]({{L224}})**
-    - **[Surface]({{L225}})**
+    - **[Sparse Infill]({{L225}})**
+    - **[Solid Infill]({{L226}})**
+    - **[Surface]({{L227}})**
 
 {{I289}}
 
@@ -930,15 +937,15 @@ Spiral pattern that fills the area with concentric arcs, creating a smooth and c
     - **Slicing Time:** Normal-High {{I295}}
     - **G-code Size:** Extra-High {{I296}}
 - **Extra:**
-    - **[Multiline]({{L226}}):** [Classic]({{L227}})
+    - **[Multiline]({{L228}}):** [Classic]({{L229}})
         - **2 lines:** Print Time Low {{I297}} (3% Faster over single line)
         - **3 lines:** Print Time Low {{I298}} (7% Faster over single line)
-    - **[Symmetric infill Y axis]({{L228}}):** No
-    - **[Smooth Factor]({{L229}}):** No
+    - **[Symmetric infill Y axis]({{L230}}):** No
+    - **[Smooth Factor]({{L231}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L230}})**
-    - **[Solid Infill]({{L231}})**
-    - **[Surface]({{L232}})**
+    - **[Sparse Infill]({{L232}})**
+    - **[Solid Infill]({{L233}})**
+    - **[Surface]({{L234}})**
 
 {{I299}}
 
@@ -957,14 +964,14 @@ Aesthetic pattern with low strength and high print time.
     - **Slicing Time:** Normal {{I305}}
     - **G-code Size:** Low {{I306}}
 - **Extra:**
-    - **[Multiline]({{L233}}):** [Classic]({{L234}})
+    - **[Multiline]({{L235}}):** [Classic]({{L236}})
         - **2 lines:** Print Time Normal {{I307}} (4% Faster over single line)
         - **3 lines:** Print Time Normal-Low {{I308}} (9% Faster over single line)
-    - **[Symmetric infill Y axis]({{L235}}):** No
-    - **[Smooth Factor]({{L236}}):** Yes
+    - **[Symmetric infill Y axis]({{L237}}):** No
+    - **[Smooth Factor]({{L238}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L237}})**
-    - **[Solid Infill]({{L238}})**
-    - **[Surface]({{L239}})**
+    - **[Sparse Infill]({{L239}})**
+    - **[Solid Infill]({{L240}})**
+    - **[Surface]({{L241}})**
 
 {{I309}}

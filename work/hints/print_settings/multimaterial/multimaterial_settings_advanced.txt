@@ -12,7 +12,6 @@ G travel = 空驶
 G support = 支撑
 G extruder = 挤出机
 G cooling = 冷却
-  maximum width of a segmented region = 分段区域的最大宽度
   interlocking depth of a segmented region = 分段区域的互锁深度
   apply cyclic order to first layer = 对首层应用循环顺序
   first layer filament sequence = 首层耗材丝打印顺序

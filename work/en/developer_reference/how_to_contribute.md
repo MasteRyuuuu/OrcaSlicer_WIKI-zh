@@ -111,13 +111,13 @@ Porting a fix or feature from PrusaSlicer, Bambu Studio or another fork is welco
 ### Performance
 
 - **Measure before and after** on the same machine. Name the models and settings you used and how you measured, and repeat each measurement a few times.
-- **Show that the output did not change.** Compare the G-code from before and after your change, or explain every difference.
+- **Show that the output did not change.** Compare the G-code from before and after your change, or explain every difference. The [`check-gcode` label]({{L23}}) compares it for every printer preset, but only on a cube, so also compare a few real models.
 - **Be careful with shared state.** Much of the slicing code runs in parallel with TBB.
 
 ### Refactors
 
 - **Say what the refactor makes possible.**
-- **Don't change behavior.** Say how you checked, for example by comparing G-code from before and after.
+- **Don't change behavior.** Say how you checked, for example by comparing G-code from before and after. The [`check-gcode` label]({{L24}}) does part of this for you.
 - **Keep refactors separate** from fixes and features, and keep each step small.
 
 ### GUI Changes
@@ -125,14 +125,14 @@ Porting a fix or feature from PrusaSlicer, Bambu Studio or another fork is welco
 - **Post before and after screenshots early**, and say which platforms you tested on. Reviewers decide from the screenshots whether they want the change, often before they read the code. Windows, macOS and Linux often behave differently. GUI code has no automated tests, so screenshots or a short recording are the evidence.
 - **Use OrcaSlicer's own widgets**, such as `TextInput`, `ComboBox`, `SpinInput`, `CheckBox`, `RadioGroup` and `DialogButtons`, so the UI looks the same everywhere.
 - **Scale sizes for high-DPI screens**, and check that your change looks right in dark mode.
-- **Write each message as one translatable string** with placeholders, never as joined fragments. See "Writing translatable strings in the source" in [AGENTS.md]({{L23}}).
+- **Write each message as one translatable string** with placeholders, never as joined fragments. See "Writing translatable strings in the source" in [AGENTS.md]({{L25}}).
 - **Add the `UI/UX` label.** GUI testers watch this label. Add it to any change they should try, even if the layout does not change.
 
-The [orca-wxwidgets skill]({{L24}}) has detailed notes on how wxWidgets behaves in OrcaSlicer on each platform.
+The [orca-wxwidgets skill]({{L26}}) has detailed notes on how wxWidgets behaves in OrcaSlicer on each platform.
 
 ### Printer Profiles
 
-Read [How to create profiles]({{L25}}) first. The most common problems:
+Read [How to create profiles]({{L27}}) first. The most common problems:
 
 - **Bump the `version` in `resources/profiles/<Vendor>.json`** for every vendor you change. Without it, users don't receive your update. CI does not check this, so reviewers have to.
 - **Run `scripts/check_profile.sh`** (or `.bat`) before you push.
@@ -140,18 +140,18 @@ Read [How to create profiles]({{L25}}) first. The most common problems:
 - **Keep the existing format.** Profile JSON uses tabs for indentation. Edit files in place and keep the key order.
 - **Say how you tested it.** CI doesn't build test versions for PRs that change only profiles, so describe what you sliced and printed with the profile.
 
-The [orca-profiles skill]({{L26}}) has notes on creating and changing profiles, and on fixing profile check failures.
+The [orca-profiles skill]({{L28}}) has notes on creating and changing profiles, and on fixing profile check failures.
 
 ### Translations
 
-Read the [Localization and translation guide]({{L27}}) and use the [Localization glossary]({{L28}}) for recurring terms. The editing rules are in the "Localization & translations" section of [AGENTS.md]({{L29}}). The most important ones:
+Read the [Localization and translation guide]({{L29}}) and use the [Localization glossary]({{L30}}) for recurring terms. The editing rules are in the "Localization & translations" section of [AGENTS.md]({{L31}}). The most important ones:
 
 - **Only edit `msgstr`.** To fix the English text, change the string in the source code, not in a `.po` file.
 - **Keep every placeholder** (`%s`, `%d`, `%1%`) and every `\n` exactly as in the `msgid`.
 - **Don't re-wrap or reorder entries** you didn't change.
 - **If you change a term, change it everywhere** in the language, so a setting and its tooltip use the same word.
 
-The [orca-translations skill]({{L30}}) has scripts to find untranslated entries and check a catalog.
+The [orca-translations skill]({{L32}}) has scripts to find untranslated entries and check a catalog.
 
 ### Build, CI and Dependencies
 
@@ -161,14 +161,14 @@ The [orca-translations skill]({{L30}}) has scripts to find untranslated entries 
 
 ### Tests
 
-Test-only PRs are welcome. [tests/AGENTS.md]({{L31}}) explains where a test goes and how to write it, and [How to run tests]({{L32}}) explains how to build and run the tests.
+Test-only PRs are welcome. [tests/AGENTS.md]({{L33}}) explains where a test goes and how to write it, and [How to run tests]({{L34}}) explains how to build and run the tests.
 
 - **Show that the test can fail.** Break the behavior it checks, or revert the fix it was written for, and confirm that the test fails.
 - **Keep tests fast and reliable.** They run on every platform for every PR, so a slow or flaky test slows down everyone.
 
 ### Documentation
 
-- **User documentation is in this wiki**, which has its own repository. See [How to contribute to the wiki]({{L33}}).
+- **User documentation is in this wiki**, which has its own repository. See [How to contribute to the wiki]({{L35}}).
 - **Put design documents for developers in `docs/HLSD/`** in the main repository. Describe the design as it is now, not the history of how it got there.
 
 ## After You Open the PR
@@ -186,13 +186,26 @@ Test-only PRs are welcome. [tests/AGENTS.md]({{L31}}) explains where a test goes
 
 Fixing a failing check is part of the PR, so please read the errors. If you're stuck, ask in the PR.
 
-- **clang-tidy checks "include what you use".** Include the header for every symbol you use. Because of the precompiled header, a local build can succeed with a missing include. Run `scripts/run_clang_tidy.sh` (`scripts\run_clang_tidy.ps1` on Windows) to find them. See [How to run the clang-tidy check]({{L34}}).
+- **clang-tidy checks "include what you use".** Include the header for every symbol you use. Because of the precompiled header, a local build can succeed with a missing include. Run `scripts/run_clang_tidy.sh` (`scripts\run_clang_tidy.ps1` on Windows) to find them. See [How to run the clang-tidy check]({{L36}}).
 - **CI builds treat compiler warnings as errors.** A clean build with one compiler doesn't mean the others are clean.
 - **If this is your first PR,** CI waits until a maintainer approves the run. If the review asks for changes, a maintainer may approve the run only after you push them.
 
+### Comparing the Sliced G-code
+
+Add the `check-gcode` label to a PR (`/bot add-label check-gcode`) to see whether it changes the G-code OrcaSlicer writes. CI slices the same scenes with the PR's build and with the latest build of the base branch, and posts a comment that lists every slice whose G-code changed.
+
+What it slices: a 10 mm cube on every printer preset we ship, each with that printer's own default process and filament. The cube changes to a second filament partway up, with a pause and a custom G-code on the way, so the start, end, pause and filament-change G-code, the prime tower and each preset's speeds, temperatures, retraction and fan settings all appear in the output.
+
+Read the result with that in mind:
+
+- **A listed difference is real.** The PR changed the G-code for those presets. Explain each one in the PR, or fix it.
+- **"No difference" covers only the cubes.** A cube has straight walls and nothing else, so changes to overhangs, bridges, supports, curved or thin walls, gap fill or seams on round shapes do not show up. For those, slice your own models before and after your change, as described in [Performance]({{L37}}) and [Refactors]({{L38}}).
+
+The comment is posted when the PR's build finishes. A PR into a branch other than `main` or a `release/*` branch, or a PR that changes no file CI builds, gets a comment saying why there is no comparison.
+
 ### Waiting for Review
 
-Reviewers are volunteers, and a first response can take a while. While you wait, there are [other ways to help]({{L35}}).
+Reviewers are volunteers, and a first response can take a while. While you wait, there are [other ways to help]({{L39}}).
 
 A reviewer may ask for changes, push a fix to your branch, or prefer a different approach, sometimes another PR. This is a normal part of review, and it happens to maintainers too. Maintainers have the final say, because they keep maintaining the code after it is merged. Likes and reactions on a PR are not a reason to merge it.
 
@@ -200,14 +213,14 @@ If you can't continue with a PR, please say so in a comment. Someone else may be
 
 ### If Your PR Is Closed
 
-We may close a PR that doesn't meet this guide. Reviewers don't review PRs that were never tested, don't explain the change, mix unrelated changes, rewrite working code, port unmerged code from another fork, or duplicate another PR. See [PRs we don't review]({{L36}}) in CONTRIBUTING.md.
+We may close a PR that doesn't meet this guide. Reviewers don't review PRs that were never tested, don't explain the change, mix unrelated changes, rewrite working code, port unmerged code from another fork, or duplicate another PR. See [PRs we don't review]({{L40}}) in CONTRIBUTING.md.
 
-You're welcome to open a new PR once it meets this guide. See [If your PR is closed]({{L37}}) in CONTRIBUTING.md.
+You're welcome to open a new PR once it meets this guide. See [If your PR is closed]({{L41}}) in CONTRIBUTING.md.
 
 ## Other Ways to Help
 
-- **Test open PRs.** For PRs that change code, CI builds test versions you can download. See [Download Pull Requests Artifacts for Testing]({{L38}}). Post what you tested, on which OS and printer, and whether it worked. Reporting that something fails is just as useful as reporting that it works.
-- **Report bugs.** See [Opening an Issue]({{L39}}).
+- **Test open PRs.** For PRs that change code, CI builds test versions you can download. See [Download Pull Requests Artifacts for Testing]({{L42}}). Post what you tested, on which OS and printer, and whether it worked. Reporting that something fails is just as useful as reporting that it works.
+- **Report bugs.** See [Opening an Issue]({{L43}}).
 - **Reproduce bug reports.** Confirm the bug on the latest nightly build, and attach screenshots and a project file (`.3mf`) that reproduces it.
 - **Review PRs.** You don't need write access to review. Read the change, try it, and say what you checked.
-- **Translations, profiles and the wiki.** See [Printer Profiles]({{L40}}), [Translations]({{L41}}) and [How to contribute to the wiki]({{L42}}).
+- **Translations, profiles and the wiki.** See [Printer Profiles]({{L44}}), [Translations]({{L45}}) and [How to contribute to the wiki]({{L46}}).

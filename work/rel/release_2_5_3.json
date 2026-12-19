@@ -1,0 +1,715 @@
+[
+ {
+  "level": 1,
+  "title": "V2.5.3",
+  "prose": [
+   "This is the OrcaSlicer V2.5.3 release, a maintenance update on top of 2.5.2. Thank you to everyone who reported problems with 2.5.2!",
+   "It fixes crashes on the Calibration tab, in the Move gizmo and when slicing after a printer switch, and a G-code export that could hang with **Staggered inner seams**. Assemblies with one large flat part among many small ones slice quickly again instead of taking half an hour or more, and Bambu Lab print time estimates with **Arc fitting** on are accurate again.",
+   "Viewing a G-code file no longer sets the flush multiplier to 1, which made every later multicolor print purge several times as much. The **Prusa MK4S MMU3** and the **Anycubic Kobra 3 Max V2** have profiles, and the Flashforge Creator 5 and 5 Pro can run their firmware's flow calibration before a print.",
+   "**If you print on an IDEX or IQEX printer**, tools are now numbered from T1, like the filaments in the sidebar, and **Tool 0 Position** is renamed **Tool 1 Position**. See **Interface Fixes** below."
+  ],
+  "items": []
+ },
+ {
+  "level": 2,
+  "title": "Downloads",
+  "prose": [
+   "| Platform | File | | --- | --- | | Windows installer (x64) | [OrcaSlicer_Windows_Installer_V2.5.3_x64.exe]({{L1}}) | | Windows installer (ARM64) | [OrcaSlicer_Windows_Installer_V2.5.3_arm64.exe]({{L2}}) | | Windows portable (x64) | [OrcaSlicer_Windows_V2.5.3_x64_portable.zip]({{L3}}) | | Windows portable (ARM64) | [OrcaSlicer_Windows_V2.5.3_arm64_portable.zip]({{L4}}) | | macOS (Apple Silicon and Intel) | [OrcaSlicer_Mac_universal_V2.5.3.dmg]({{L5}}) | | Linux AppImage (x86_64) | [OrcaSlicer_Linux_AppImage_Ubuntu2404_V2.5.3.AppImage]({{L6}}) | | Linux AppImage (aarch64) | [OrcaSlicer_Linux_AppImage_Ubuntu2404_aarch64_V2.5.3.AppImage]({{L7}}) | | Linux Flatpak (x86_64) | [OrcaSlicer-Linux-flatpak_V2.5.3_x86_64.flatpak]({{L8}}) | | Linux Flatpak (aarch64) | [OrcaSlicer-Linux-flatpak_V2.5.3_aarch64.flatpak]({{L9}}) | | Windows debug symbols (for developers) | [Debug_PDB_V2.5.3_for_developers_only.7z]({{L10}}) |"
+  ],
+  "items": []
+ },
+ {
+  "level": 1,
+  "title": "🌊 New Features & Improvements",
+  "prose": [],
+  "items": [
+   {
+    "title": "Flow calibration for the Flashforge Creator 5 and 5 Pro",
+    "rest": "by @ghzserg in [17237]({{L11}})",
+    "links": [
+     [
+      "17237",
+      "{{L11}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🛠️ Bug Fixes",
+  "prose": [],
+  "items": []
+ },
+ {
+  "level": 2,
+  "title": "Crashes & Hangs",
+  "prose": [],
+  "items": [
+   {
+    "title": "No crash on the Calibration tab with a multi-nozzle printer",
+    "rest": "by @raistlin7447 in [17817]({{L12}})",
+    "links": [
+     [
+      "17817",
+      "{{L12}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash selecting several instances of one object with the Move gizmo",
+    "rest": "by @kisslorand in [17642]({{L13}})",
+    "links": [
+     [
+      "17642",
+      "{{L13}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash slicing after a printer switch leaves fewer filaments",
+    "rest": "by @raistlin7447 in [17774]({{L14}})",
+    "links": [
+     [
+      "17774",
+      "{{L14}}"
+     ]
+    ]
+   },
+   {
+    "title": "No hang exporting G-code with Staggered inner seams on a sharp corner",
+    "rest": "by @HanifKoh in [17731]({{L15}})",
+    "links": [
+     [
+      "17731",
+      "{{L15}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash slicing some projects with adaptive layer height",
+    "rest": "by @thelegendtubaguy in [17592]({{L16}})",
+    "links": [
+     [
+      "17592",
+      "{{L16}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Slicing & Print Quality",
+  "prose": [],
+  "items": [
+   {
+    "title": "Viewing a G-code file keeps the flush multiplier",
+    "rest": "by @SoftFever in [97d9881]({{L17}})",
+    "links": [
+     [
+      "97d9881",
+      "{{L17}}"
+     ]
+    ]
+   },
+   {
+    "title": "Assemblies with one large part slice quickly again",
+    "rest": "by @hammams in [17967]({{L18}})",
+    "links": [
+     [
+      "17967",
+      "{{L18}}"
+     ]
+    ]
+   },
+   {
+    "title": "A lift on top surfaces only ignores the first travel",
+    "rest": "by @HanifKoh in [17949]({{L19}})",
+    "links": [
+     [
+      "17949",
+      "{{L19}}"
+     ]
+    ]
+   },
+   {
+    "title": "Embossed text stays on every copy in Bambu Studio projects",
+    "rest": "by @KuzuriAo in [17942]({{L20}}) — text shared by rotated or scaled copies of an object in a Bambu Studio project loads on the model instead of floating off it.",
+    "links": [
+     [
+      "17942",
+      "{{L20}}"
+     ]
+    ]
+   },
+   {
+    "title": "Multicolor copies slice in Print by object",
+    "rest": "by @Noisyfox in [17918]({{L21}})",
+    "links": [
+     [
+      "17918",
+      "{{L21}}"
+     ]
+    ]
+   },
+   {
+    "title": "Travel back to the wipe tower starts from where the head is",
+    "rest": "by @HanifKoh in [17930]({{L22}})",
+    "links": [
+     [
+      "17930",
+      "{{L22}}"
+     ]
+    ]
+   },
+   {
+    "title": "Bambu Lab print time estimates are accurate again with Arc fitting on",
+    "rest": "by @thelegendtubaguy in [17591]({{L23}})",
+    "links": [
+     [
+      "17591",
+      "{{L23}}"
+     ]
+    ]
+   },
+   {
+    "title": "Spiral vase works on a model painted with one filament",
+    "rest": "by @gazi-faysal-jubayer in [17073]({{L24}}) — on a multi-nozzle printer, a model painted all over with one filament other than the first was refused with a spiral vase error. Fixes #17072.",
+    "links": [
+     [
+      "17073",
+      "{{L24}}"
+     ]
+    ]
+   },
+   {
+    "title": "A single-extruder multi-material print keeps the slicer's nozzle temperature",
+    "rest": "by @oliverzein in [14763]({{L25}})",
+    "links": [
+     [
+      "14763",
+      "{{L25}}"
+     ]
+    ]
+   },
+   {
+    "title": "Custom G-codes and the wipe tower follow a plate that is moved",
+    "rest": "by @yw4z in [17569]({{L26}})",
+    "links": [
+     [
+      "17569",
+      "{{L26}}"
+     ]
+    ]
+   },
+   {
+    "title": "Overhang speeds are measured against the layer below",
+    "rest": "by @valerii-bokhan in [16861]({{L27}})",
+    "links": [
+     [
+      "16861",
+      "{{L27}}"
+     ]
+    ]
+   },
+   {
+    "title": "A 0.2 mm nozzle at 0.2 mm layers slices again",
+    "rest": "by @thelegendtubaguy in [17643]({{L28}})",
+    "links": [
+     [
+      "17643",
+      "{{L28}}"
+     ]
+    ]
+   },
+   {
+    "title": "Arrange keeps objects clear of a compacted prime tower",
+    "rest": "by @Art-Porto in [17304]({{L29}})",
+    "links": [
+     [
+      "17304",
+      "{{L29}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Command Line",
+  "prose": [],
+  "items": [
+   {
+    "title": "The command line keeps every object when the bed size changes",
+    "rest": "by @raistlin7447 in [17897]({{L30}})",
+    "links": [
+     [
+      "17897",
+      "{{L30}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Interface Fixes",
+  "prose": [],
+  "items": [
+   {
+    "title": "Ctrl and the wheel resize the Texture displacement brush",
+    "rest": "by @yw4z in [17926]({{L31}}) — in **Texture displacement**, Ctrl and the mouse wheel change the brush size instead of zooming, and Cmd works on macOS as the tooltips say.",
+    "links": [
+     [
+      "17926",
+      "{{L31}}"
+     ]
+    ]
+   },
+   {
+    "title": "Plate Settings follows the plate picked in the 3D view",
+    "rest": "by @anselor in [17838]({{L32}}) — clicking a plate in the 3D view left **Plate Settings** on the previous plate until you clicked it in the object list too.",
+    "links": [
+     [
+      "17838",
+      "{{L32}}"
+     ]
+    ]
+   },
+   {
+    "title": "IDEX and IQEX tools are numbered from 1 like the filaments",
+    "rest": "by @thelegendtubaguy in [16959]({{L33}})",
+    "links": [
+     [
+      "16959",
+      "{{L33}}"
+     ]
+    ]
+   },
+   {
+    "title": "A part's own feature filament counts on the plate",
+    "rest": "by @raistlin7447 in [17778]({{L34}})",
+    "links": [
+     [
+      "17778",
+      "{{L34}}"
+     ]
+    ]
+   },
+   {
+    "title": "The first right-click after a Shift pan works in Touchpad camera mode",
+    "rest": "by @Noisyfox in [17846]({{L35}}) — with **Camera style** set to **Touchpad**, the first right-click after a Shift pan did nothing. Fixes #17844.",
+    "links": [
+     [
+      "17846",
+      "{{L35}}"
+     ]
+    ]
+   },
+   {
+    "title": "A right-button pan or rotation keeps your selection",
+    "rest": "by @yw4z in [17432]({{L36}}) — ending a right-button pan or rotation over an object no longer selects it and drops what you had picked.",
+    "links": [
+     [
+      "17432",
+      "{{L36}}"
+     ]
+    ]
+   },
+   {
+    "title": "Shift-drag no longer starts a rectangle selection in Measure and Assemble",
+    "rest": "by @Noisyfox in [17533]({{L37}}) — Shift-dragging in either gizmo started a selection box that could interrupt a measurement, while Shift still picks a point.",
+    "links": [
+     [
+      "17533",
+      "{{L37}}"
+     ]
+    ]
+   },
+   {
+    "title": "A Thai interface shows Thai text",
+    "rest": "by @yw4z in [17818]({{L38}})",
+    "links": [
+     [
+      "17818",
+      "{{L38}}"
+     ]
+    ]
+   },
+   {
+    "title": "Slice all no longer lists a mixed filament as its own spool",
+    "rest": "by @raistlin7447 in [17767]({{L39}}) — on a dual-nozzle printer with custom filament grouping, the Slice all grouping dialog shows only physical filaments, as Slice plate does. Fixes #17712.",
+    "links": [
+     [
+      "17767",
+      "{{L39}}"
+     ]
+    ]
+   },
+   {
+    "title": "The IP and access code dialog stays on screen at high display scaling",
+    "rest": "by @raistlin7447 in [17763]({{L40}}) — at scaling around 300% the dialog opened with its title bar above the top of the screen and could not be dragged back. Fixes #17749.",
+    "links": [
+     [
+      "17763",
+      "{{L40}}"
+     ]
+    ]
+   },
+   {
+    "title": "The G-code preview no longer shows a stray Pressure Advance value",
+    "rest": "by @yw4z in [17746]({{L41}}) — G-code that sets no pressure advance showed an arbitrary number in the Pressure Advance view, which reads zero now.",
+    "links": [
+     [
+      "17746",
+      "{{L41}}"
+     ]
+    ]
+   },
+   {
+    "title": "The cloud login dialog stays on screen and can be resized",
+    "rest": "by @rblumen in [17721]({{L42}})",
+    "links": [
+     [
+      "17721",
+      "{{L42}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Presets & Projects",
+  "prose": [],
+  "items": [
+   {
+    "title": "Projects keep your presets' compatible printers",
+    "rest": "by @raistlin7447 in [17770]({{L43}}) and [17833]({{L44}})",
+    "links": [
+     [
+      "17770",
+      "{{L43}}"
+     ],
+     [
+      "17833",
+      "{{L44}}"
+     ]
+    ]
+   },
+   {
+    "title": "A sliced 3MF of all plates records every plate's filaments",
+    "rest": "by @raistlin7447 in [17815]({{L45}}) — exporting all sliced plates wrote filament ids and colors for the selected plate only. Fixes #17794.",
+    "links": [
+     [
+      "17815",
+      "{{L45}}"
+     ]
+    ]
+   },
+   {
+    "title": "Every printer in Export Preset Bundle can be ticked",
+    "rest": "by @thelegendtubaguy in [17830]({{L46}}) — with many printers installed, a scrollbar covered the bottom row of checkboxes. Fixes #17824.",
+    "links": [
+     [
+      "17830",
+      "{{L46}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Plugins",
+  "prose": [],
+  "items": [
+   {
+    "title": "No crash at startup with a plugin that reads your presets",
+    "rest": "by @raistlin7447 in [17873]({{L47}})",
+    "links": [
+     [
+      "17873",
+      "{{L47}}"
+     ]
+    ]
+   },
+   {
+    "title": "No crash on exit after a plugin's threads were slow to finish",
+    "rest": "by @HanifKoh in [17437]({{L48}}) — closing OrcaSlicer could crash when an earlier attempt to end a plugin's Python threads had timed out.",
+    "links": [
+     [
+      "17437",
+      "{{L48}}"
+     ]
+    ]
+   },
+   {
+    "title": "The plugin permission prompt names the process on Windows",
+    "rest": "by @peachismomo in [17697]({{L49}}) — the prompt named no process when a plugin started one, and the permission it granted did not cover the call it asked about.",
+    "links": [
+     [
+      "17697",
+      "{{L49}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Linux & macOS",
+  "prose": [],
+  "items": [
+   {
+    "title": "The AppImage starts without an English locale installed",
+    "rest": "by @raistlin7447 in [17816]({{L50}})",
+    "links": [
+     [
+      "17816",
+      "{{L50}}"
+     ]
+    ]
+   },
+   {
+    "title": "No frozen copy of Prepare after switching to Preview",
+    "rest": "by @Surfoo in [17739]({{L51}}) — on GNOME Wayland, switching tabs left a frozen image of the Prepare view in the corner of the window. Fixes #17189.",
+    "links": [
+     [
+      "17739",
+      "{{L51}}"
+     ]
+    ]
+   },
+   {
+    "title": "The main window opens maximized rather than fullscreen on X11",
+    "rest": "by @lamweilun in [17585]({{L52}}) — on Linux X11 under Cinnamon a window closed while maximized came back fullscreen, out of reach of an auto-hide panel. Fixes #17191.",
+    "links": [
+     [
+      "17585",
+      "{{L52}}"
+     ]
+    ]
+   },
+   {
+    "title": "The color picker fits its contents with text scaling on",
+    "rest": "by @yw4z in [17781]({{L53}})",
+    "links": [
+     [
+      "17781",
+      "{{L53}}"
+     ]
+    ]
+   },
+   {
+    "title": "OBJ import works on macOS with a comma decimal separator",
+    "rest": "by @stachon in [17851]({{L54}}) — on macOS 13.3 to 14.0 with a language that writes decimals with a comma, such as German, an imported OBJ came in broken or empty.",
+    "links": [
+     [
+      "17851",
+      "{{L54}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Printer Connectivity & Cloud",
+  "prose": [],
+  "items": [
+   {
+    "title": "Printer error dialog buttons send the error you see",
+    "rest": "by @HanifKoh in [17937]({{L55}})",
+    "links": [
+     [
+      "17937",
+      "{{L55}}"
+     ]
+    ]
+   },
+   {
+    "title": "Binding a printer by address connects to the printer you typed",
+    "rest": "by @peachismomo in [17857]({{L56}}) and [17876]({{L57}})",
+    "links": [
+     [
+      "17857",
+      "{{L56}}"
+     ],
+     [
+      "17876",
+      "{{L57}}"
+     ]
+    ]
+   },
+   {
+    "title": "Filament sync reads the gates on a Happy Hare printer",
+    "rest": "by @WeLizard in [14798]({{L58}}) — **Synchronize filament list from AMS** reported no filament on a Moonraker printer running Happy Hare even with spools in the gates.",
+    "links": [
+     [
+      "14798",
+      "{{L58}}"
+     ]
+    ]
+   },
+   {
+    "title": "Non-ASCII filenames survive an upload to a Flashforge printer",
+    "rest": "by @ghzserg in [17254]({{L59}}) — a name such as `Тест.gcode` reached the printer as `________.gcode` over the local API.",
+    "links": [
+     [
+      "17254",
+      "{{L59}}"
+     ]
+    ]
+   },
+   {
+    "title": "The Send dialog accepts a printer whose name differs from its model id",
+    "rest": "by @astechevolves in [17519]({{L60}})",
+    "links": [
+     [
+      "17519",
+      "{{L60}}"
+     ]
+    ]
+   },
+   {
+    "title": "Elegoo Link reaches a Centauri Carbon on a custom preset",
+    "rest": "by @thelegendtubaguy in [17587]({{L61}})",
+    "links": [
+     [
+      "17587",
+      "{{L61}}"
+     ]
+    ]
+   },
+   {
+    "title": "Print plate works on every plate of a Snapmaker U1",
+    "rest": "by @HanifKoh in [17664]({{L62}})",
+    "links": [
+     [
+      "17664",
+      "{{L62}}"
+     ]
+    ]
+   },
+   {
+    "title": "Upload and Print starts the print on a Creality Nebula Pad",
+    "rest": "by @Art-Porto in [17633]({{L63}})",
+    "links": [
+     [
+      "17633",
+      "{{L63}}"
+     ]
+    ]
+   },
+   {
+    "title": "A LAN Bambu printer keeps its connection when the cloud server connects",
+    "rest": "by @avanderkelen1 in [17769]({{L64}})",
+    "links": [
+     [
+      "17769",
+      "{{L64}}"
+     ]
+    ]
+   },
+   {
+    "title": "A Bambu Lab A2L can be added by IP and access code",
+    "rest": "by @raistlin7447 in [17902]({{L65}}) — the manual LAN setup only accepted 15-character serial numbers, and the A2L's has 18. Fixes #17899.",
+    "links": [
+     [
+      "17902",
+      "{{L65}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🖨️ Printer & Filament Profiles",
+  "prose": [],
+  "items": []
+ },
+ {
+  "level": 2,
+  "title": "New Printer Profiles",
+  "prose": [],
+  "items": [
+   {
+    "title": "Prusa MK4S MMU3",
+    "rest": "by @thelegendtubaguy in [17426]({{L66}})",
+    "links": [
+     [
+      "17426",
+      "{{L66}}"
+     ]
+    ]
+   },
+   {
+    "title": "Anycubic Kobra 3 Max V2",
+    "rest": "by @thelegendtubaguy in [17661]({{L67}})",
+    "links": [
+     [
+      "17661",
+      "{{L67}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "Profile Updates & Fixes",
+  "prose": [],
+  "items": [
+   {
+    "title": "The Elegoo Centauri Carbon 2 can pick its build plate",
+    "rest": "by @dessite in [17916]({{L68}}) — the profile offers plate selection and defaults to **Textured PEI Plate** instead of a plate the printer does not have, and a plate you already saved is kept.",
+    "links": [
+     [
+      "17916",
+      "{{L68}}"
+     ]
+    ]
+   },
+   {
+    "title": "QIDI Q2 and Q2C stop their fans after printing",
+    "rest": "by @thelegendtubaguy in [17663]({{L69}})",
+    "links": [
+     [
+      "17663",
+      "{{L69}}"
+     ]
+    ]
+   },
+   {
+    "title": "Three Creality CFS-C profiles park the filament change on the bed",
+    "rest": "by @Art-Porto in [17765]({{L70}})",
+    "links": [
+     [
+      "17765",
+      "{{L70}}"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "level": 1,
+  "title": "🗪 Localization",
+  "prose": [
+   "* All 22 languages translate every new string in 2.5.3, by @HanifKoh in [c5ff773]({{L71}})"
+  ],
+  "items": []
+ },
+ {
+  "level": 1,
+  "title": "❤️ Support OrcaSlicer",
+  "prose": [
+   "<a href=\"{{L72}}\">{{I16}}</a>",
+   "<a href=\"{{L73}}\">{{I17}}</a>"
+  ],
+  "items": []
+ }
+]

@@ -1,9 +1,9 @@
 {
   "repo": "https://github.com/OrcaSlicer/OrcaSlicer_WIKI.git",
   "branch": "main",
-  "commit": "a416e7dfee922545adb2049353003c2703ef1be1",
-  "date": "2026-12-10",
-  "subject": "Describe global fill and Contour Concentric (#457)",
+  "commit": "f65ec83039db239dd34b22e70b8d33d98de0b6c9",
+  "date": "2026-12-17",
+  "subject": "Document overhang speeds above the wall speed and the 0–10% speed (#466)",
   "po_repo": "https://github.com/OrcaSlicer/OrcaSlicer.git",
   "po_path": "localization/i18n/zh_CN/OrcaSlicer_zh_CN.po"
 }

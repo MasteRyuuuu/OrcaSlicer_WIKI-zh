@@ -52,9 +52,31 @@
 "value": "`Advanced`."
 },
 {
+"label": "Variable",
+"target": "built_in_placeholders_variables",
+"value": "`allow_overhang_speedup`."
+},
+{
+"label": "Type",
+"target": "option_type#list-types",
+"value": "`Boolean list`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--allow-overhang-speedup=1`."
+}
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
 "label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`overhang_1_4_speed`, `overhang_2_4_speed`, `overhang_3_4_speed`, `overhang_4_4_speed`."
+"value": "`overhang_0_4_speed`, `overhang_1_4_speed`, `overhang_2_4_speed`, `overhang_3_4_speed`, `overhang_4_4_speed`."
 },
 {
 "label": "Type",
@@ -64,7 +86,7 @@
 {
 "label": "CLI Example",
 "target": "cli_mode#setting-overrides",
-"value": "`--overhang-1-4-speed=20%` (same pattern for the other variables above)."
+"value": "`--overhang-0-4-speed=20%` (same pattern for the other variables above)."
 }
 ],
 [
@@ -104,6 +126,11 @@
 },
 {
 "indent": 4,
+"anchor": "allow-overhang-speeds-above-wall-speed",
+"en": "Allow overhang speeds above wall speed"
+},
+{
+"indent": 4,
 "anchor": "speed",
 "en": "Speed"
 },
@@ -115,17 +142,40 @@
 ]
 ],
 "img": [
-"![slow-down-for-curled-perimeters](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/speed/slow-down-for-curled-perimeters.png?raw=true)"
+"![slow-down-for-curled-perimeters](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/speed/slow-down-for-curled-perimeters.png?raw=true)",
+"![overhang-speedup-off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/speed/overhang-speedup-off.png?raw=true)",
+"![overhang-speedup-on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/speed/overhang-speedup-on.png?raw=true)"
 ],
 "link": [
+"#allow-overhang-speeds-above-wall-speed",
+"#speed",
 "speed_settings_advanced",
 "#speed",
 "#bridge-speed",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"#speed",
+"material_volumetric_speed_limitation#max-volumetric-speed",
+"material_volumetric_speed_limitation#max-external-volumetric-speed",
+"material_cooling#slow-printing-down-for-better-layer-cooling",
+"#slow-down-for-curled-perimeters",
+"#bridge-speed",
+"quality_settings_seam#scarf-joint-seam",
+"speed_settings_other_layers_speed#small-perimeters",
+"speed_settings_initial_layer_speed#number-of-slow-layers",
+"printer_motion_ability#resonance-avoidance",
+"printer_motion_ability#resonance-avoidance",
+"#speed",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
 "quality_settings_line_width",
+"quality_settings_precision#resolution",
+"quality_settings_wall_generator#arachne",
+"quality_settings_wall_generator#maximum-wall-deviation",
 "#slow-down-for-curled-perimeters",
 "#bridge-speed",
 "speed_settings_other_layers_speed#outer-wall",
 "speed_settings_other_layers_speed#inner-wall",
+"quality_settings_seam#scarf-joint-seam",
+"#allow-overhang-speeds-above-wall-speed",
 "speed_settings_other_layers_speed#volumetric-speeds",
 "material_volumetric_speed_limitation#max-external-volumetric-speed",
 "#slow-down-for-overhang",
@@ -154,6 +204,13 @@
 "raw": "Slow down for curled perimeters",
 "id": "slow-down-for-curled-perimeters",
 "alt": "slow-down-for-curled-perimeters"
+},
+{
+"level": 3,
+"en": "Allow overhang speeds above wall speed",
+"raw": "Allow overhang speeds above wall speed",
+"id": "allow-overhang-speeds-above-wall-speed",
+"alt": "allow-overhang-speeds-above-wall-speed"
 },
 {
 "level": 3,

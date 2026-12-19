@@ -233,6 +233,8 @@
 "link": [
 "material_volumetric_speed_limitation#max-volumetric-speed",
 "material_volumetric_speed_limitation#max-external-volumetric-speed",
+"speed_settings_overhang_speed#speed",
+"speed_settings_overhang_speed#allow-overhang-speeds-above-wall-speed",
 "vfa_calib",
 "input_shaping_calib",
 "https://www.klipper3d.org/Resonance_Compensation.html#technical-details",

@@ -293,6 +293,21 @@
 "indent": 4,
 "anchor": "flow-compensation-model",
 "en": "Flow Compensation Model"
+},
+{
+"indent": 8,
+"anchor": "editing-points",
+"en": "Editing points"
+},
+{
+"indent": 8,
+"anchor": "navigating-the-graph",
+"en": "Navigating the graph"
+},
+{
+"indent": 8,
+"anchor": "import-export-and-paste",
+"en": "Import, export and paste"
 }
 ]
 ],
@@ -306,7 +321,10 @@
 "![only-one-wall-threshold](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/only-one-wall-threshold.png?raw=true)",
 "![avoid-crossing-walls](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/avoid-crossing-walls.png?raw=true)",
 "![flow-compensation-model](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model.png?raw=true)",
-"![flow-compensation-model-graph](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-graph.png?raw=true)"
+"![flow-compensation-model-graph](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-graph.png?raw=true)",
+"![flow-compensation-model-set](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-set.png?raw=true)",
+"![flow-compensation-model-editor](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-editor.png?raw=true)",
+"![flow-compensation-model-editor-error](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/Wall-Order/flow-compensation-model-editor-error.png?raw=true)"
 ],
 "link": [
 "others_settings_brim#outer",
@@ -349,7 +367,8 @@
 "strength_settings_patterns#aligned-rectilinear",
 "strength_settings_patterns#monotonic",
 "strength_settings_patterns#monotonic-line",
-"https://github.com/Alexander-T-Moss/Small-Area-Flow-Comp"
+"https://github.com/Alexander-T-Moss/Small-Area-Flow-Comp",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds"
 ],
 "url": [],
 "headings": [
@@ -457,6 +476,27 @@
 "raw": "Flow Compensation Model",
 "id": "flow-compensation-model",
 "alt": "flow-compensation-model"
+},
+{
+"level": 4,
+"en": "Editing points",
+"raw": "Editing points",
+"id": "editing-points",
+"alt": "editing-points"
+},
+{
+"level": 4,
+"en": "Navigating the graph",
+"raw": "Navigating the graph",
+"id": "navigating-the-graph",
+"alt": "navigating-the-graph"
+},
+{
+"level": 4,
+"en": "Import, export and paste",
+"raw": "Import, export and paste",
+"id": "import-export-and-paste",
+"alt": "import-export-and-paste"
 }
 ],
 "src": "print_settings/quality/quality_settings_wall_and_surfaces.md"

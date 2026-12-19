@@ -40,37 +40,32 @@ Entries that cannot be used are dropped and the rest of the sequence still appli
 {{M4}}
 Forces the generation of solid shells between adjacent materials/volumes. Useful for multi-extruder prints with translucent materials or manual soluble support material.
 
-## Maximum Width of Segmented Region
-
-{{M5}}
-Maximum width of a segmented region. Zero disables this feature. Ignored when [Interlocking Beam]({{L2}}) is enabled.
-
 ## Interlocking depth of Segmented Region
 
-{{M6}}
-Interlocking depth of a segmented region. On every other layer, the painted region reaches only this deep into the model instead of the [Maximum Width of Segmented Region]({{L3}}), so consecutive layers interlock. Zero disables this feature. Hidden and ignored when [Interlocking Beam]({{L4}}) is enabled.
+{{M5}}
+Interlocking depth of a segmented region. On every other layer, the painted region reaches only this deep into the model instead of the [Maximum Width of Segmented Region]({{L2}}), so consecutive layers interlock. Zero disables this feature. Hidden and ignored when [Interlocking Beam]({{L3}}) is enabled.
 
 ## Interlocking Beam Width
 
-{{M7}}
+{{M6}}
 The width of the interlocking structure beams.
 
 ## Interlocking Direction
 
-{{M8}}
+{{M7}}
 Orientation of the interlocking beams.
 
 ## Interlocking Beam Layers
 
-{{M9}}
+{{M8}}
 The height of the beams of the interlocking structure, measured in number of layers. Fewer layers are stronger, but more prone to defects.
 
 ## Interlocking Depth
 
-{{M10}}
+{{M9}}
 The distance from the boundary between filaments to generate interlocking structure, measured in cells. Too few cells will result in poor adhesion.
 
 ## Interlocking Boundary Avoidance
 
-{{M11}}
+{{M10}}
 The distance from the outside of a model where interlocking structures will not be generated, measured in cells.

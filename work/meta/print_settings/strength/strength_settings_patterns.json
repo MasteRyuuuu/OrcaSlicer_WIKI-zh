@@ -732,6 +732,8 @@
 "strength_settings_infill#sparse-infill-smooth-factor",
 "#adaptive-density",
 "strength_settings_infill#sparse-infill-density",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"quality_settings_wall_generator#arachne",
 "strength_settings_infill#fill-multiline",
 "strength_settings_infill#classic-strategy",
 "strength_settings_infill#symmetric-infill-y-axis",

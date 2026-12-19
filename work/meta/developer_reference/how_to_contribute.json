@@ -105,6 +105,11 @@
 },
 {
 "indent": 4,
+"anchor": "comparing-the-sliced-g-code",
+"en": "Comparing the Sliced G-code"
+},
+{
+"indent": 4,
 "anchor": "waiting-for-review",
 "en": "Waiting for Review"
 },
@@ -144,6 +149,8 @@
 "#documentation",
 "#tests",
 "how_to_wiki",
+"#comparing-the-sliced-g-code",
+"#comparing-the-sliced-g-code",
 "https://github.com/OrcaSlicer/OrcaSlicer/blob/main/AGENTS.md",
 "https://github.com/OrcaSlicer/OrcaSlicer/blob/main/.claude/skills/orca-wxwidgets/SKILL.md",
 "how_to_create_profiles",
@@ -156,6 +163,8 @@
 "how_to_test",
 "how_to_wiki",
 "clang_tidy",
+"#performance",
+"#refactors",
 "#other-ways-to-help",
 "https://github.com/OrcaSlicer/OrcaSlicer/blob/main/CONTRIBUTING.md#prs-we-dont-review",
 "https://github.com/OrcaSlicer/OrcaSlicer/blob/main/CONTRIBUTING.md#if-your-pr-is-closed",
@@ -313,6 +322,13 @@
 "raw": "CI Checks",
 "id": "ci-checks",
 "alt": "ci-checks"
+},
+{
+"level": 3,
+"en": "Comparing the Sliced G-code",
+"raw": "Comparing the Sliced G-code",
+"id": "comparing-the-sliced-g-code",
+"alt": "comparing-the-sliced-g-code"
 },
 {
 "level": 3,
