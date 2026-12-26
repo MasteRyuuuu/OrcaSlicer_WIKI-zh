@@ -241,6 +241,7 @@
 "strength_settings_top_bottom_shells#surface-pattern",
 "#align-directions-to-model",
 "#relative-bridge-angle",
+"quality_settings_bridging#bridge-pattern",
 "strength_settings_infill#internal-solid-infill",
 "strength_settings_infill",
 "quality_settings_layer_height",

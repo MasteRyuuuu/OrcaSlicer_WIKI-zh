@@ -54,7 +54,29 @@
 {
 "label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`thick_bridges`, `thick_internal_bridges`."
+"value": "`bridge_pattern`, `cantilever_bridge_pattern`, `bridge_fill_order`, `bridge_global_fill`."
+},
+{
+"label": "Type",
+"target": "option_type",
+"value": "`bridge_pattern` (Choice: auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `cantilever_bridge_pattern` (Choice: same, auto, rectilinear, onewayrectilinear, contourconcentric, spiralinset, wave, wavezigzag), `bridge_fill_order` (Choice: default, outward, inward), `bridge_global_fill` (Boolean)."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--bridge-pattern=auto` (`bridge_pattern` shown; other variables above follow their own type)."
+}
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
+"label": "Variables",
+"target": "built_in_placeholders_variables",
+"value": "`thick_bridges`, `thick_internal_bridges`, `thick_wave_bridges`."
 },
 {
 "label": "Type",
@@ -163,6 +185,31 @@
 },
 {
 "indent": 0,
+"anchor": "bridge-pattern",
+"en": "Bridge pattern"
+},
+{
+"indent": 4,
+"anchor": "cantilever-bridges",
+"en": "Cantilever bridges"
+},
+{
+"indent": 4,
+"anchor": "waves",
+"en": "Waves"
+},
+{
+"indent": 4,
+"anchor": "bridge-fill-order",
+"en": "Bridge fill order"
+},
+{
+"indent": 4,
+"anchor": "bridge-global-fill",
+"en": "Bridge global fill"
+},
+{
+"indent": 0,
 "anchor": "thick-bridges",
 "en": "Thick bridges"
 },
@@ -184,6 +231,28 @@
 ]
 ],
 "img": [
+"![bridge-pattern-rectilinear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-rectilinear.png?raw=true)",
+"![bridge-pattern-contour-concentric](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-contour-concentric.png?raw=true)",
+"![bridge-pattern-spiral-inset](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-spiral-inset.png?raw=true)",
+"![bridge-pattern-two-way](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-two-way.png?raw=true)",
+"![bridge-pattern-one-way](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-way.png?raw=true)",
+"![bridge-pattern-one-sided-ledge](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-ledge.png?raw=true)",
+"![bridge-pattern-one-sided-cap](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-cap.png?raw=true)",
+"![bridge-pattern-one-sided-hole](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-one-sided-hole.png?raw=true)",
+"![bridge-pattern-counterbore-rectilinear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-counterbore-rectilinear.png?raw=true)",
+"![bridge-pattern-counterbore-auto](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-counterbore-auto.png?raw=true)",
+"![bridge-counterbore-partially-rectilinear](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-rectilinear.png?raw=true)",
+"![bridge-counterbore-partially-contour-concentric](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-contour-concentric.png?raw=true)",
+"![bridge-counterbore-partially-wave](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-wave.png?raw=true)",
+"![bridge-counterbore-partially-one-way](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-one-way.png?raw=true)",
+"![bridge-counterbore-partially-spiral-inset](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-spiral-inset.png?raw=true)",
+"![bridge-counterbore-partially-wave-zig-zag](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially-wave-zig-zag.png?raw=true)",
+"![bridge-pattern-wave](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-wave.png?raw=true)",
+"![bridge-pattern-wave-zig-zag](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-wave-zig-zag.png?raw=true)",
+"![bridge-pattern-inward](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-inward.png?raw=true)",
+"![bridge-pattern-outward](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-outward.png?raw=true)",
+"![bridge-pattern-global-fill-off](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-global-fill-off.png?raw=true)",
+"![bridge-pattern-global-fill-on](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-pattern-global-fill-on.png?raw=true)",
 "![thick-bridges](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/thick-bridges.png?raw=true)",
 "![bridge-counterbore-none](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-none.png?raw=true)",
 "![bridge-counterbore-partially](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/bridging/bridge-counterbore-partially.gif?raw=true)",
@@ -191,7 +260,29 @@
 ],
 "link": [
 "material_flow_ratio_and_pressure_advance#flow-ratio",
-"#flow-ratio"
+"#flow-ratio",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"#waves",
+"#cantilever-bridges",
+"support_settings_support",
+"strength_settings_patterns#rectilinear",
+"strength_settings_advanced#bridge-infill-direction",
+"strength_settings_patterns#contour-concentric",
+"strength_settings_patterns#spiral-inset",
+"#waves",
+"#bridge-density",
+"#bridge-counterbore-hole",
+"#thick-bridges",
+"#thick-bridges",
+"quality_settings_line_width",
+"#flow-ratio",
+"#bridge-density",
+"speed_settings_overhang_speed#bridge-speed",
+"quality_settings_wall_and_surfaces#walls-printing-order",
+"https://github.com/dennisklappe/OrcaSlicer-WaveOverhangs",
+"strength_settings_top_bottom_shells#fill-order",
+"strength_settings_top_bottom_shells#global-fill",
+"#waves"
 ],
 "url": [],
 "headings": [
@@ -215,6 +306,41 @@
 "raw": "Bridge density",
 "id": "bridge-density",
 "alt": "bridge-density"
+},
+{
+"level": 2,
+"en": "Bridge pattern",
+"raw": "Bridge pattern",
+"id": "bridge-pattern",
+"alt": "bridge-pattern"
+},
+{
+"level": 3,
+"en": "Cantilever bridges",
+"raw": "Cantilever bridges",
+"id": "cantilever-bridges",
+"alt": "cantilever-bridges"
+},
+{
+"level": 3,
+"en": "Waves",
+"raw": "Waves",
+"id": "waves",
+"alt": "waves"
+},
+{
+"level": 3,
+"en": "Bridge fill order",
+"raw": "Bridge fill order",
+"id": "bridge-fill-order",
+"alt": "bridge-fill-order"
+},
+{
+"level": 3,
+"en": "Bridge global fill",
+"raw": "Bridge global fill",
+"id": "bridge-global-fill",
+"alt": "bridge-global-fill"
 },
 {
 "level": 2,

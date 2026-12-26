@@ -379,3 +379,11 @@ OrcaSlicer 关键术语的跨语言参考，用于让每种语言内部的翻译
 - **Chamber**——标签以及 `Chamber temperature` 中都用 *Caisson*。不再使用 *Chambre*。
 - **Gizmo**——在所有小工具字符串中都用 *gizmo*（`Entering Cut gizmo` → *Entrée dans le gizmo Couper*），而不用 *outil*。
 - **颜色名称**——CSS 和 Orca 调色板中的名称要翻译（*Bleu ciel*、*Vert forêt*）。RAL 名称遵循官方的法语 RAL 名称，名词在前（*Bleu vert*、*Rouge pourpre*）。
+
+### 加利西亚语（gl）
+
+- **规范**——采用 RAG 官方拼写，并沿用加利西亚语本地化社区（[Proxecto Trasno]({{L11}})）的软件术语：*ficheiro*、*cartafol*、*gardar*、*amosar* / *agochar*、*xanela*、*lapela*、*complemento*（插件）。
+- **语体**——按钮和菜单项用不定式（*Gardar*、*Exportar G-code*）；提示消息用 *vostede* 称呼用户（*Seleccione*、*Prema*）。问句和感叹句只用句末标点（不用 *¿* / *¡*）。
+- **Bed / Plate**——热床用 *Cama*，打印板用 *Placa*（*Placa fría*、*Enviar á placa*）；可拆卸的打印板片材用 *placa de impresión*。
+- **Support**——*Soporte* 只用于打印支撑；"support"作动词时（打印机支持某项功能）用 *admitir* / *compatibilidade*。
+- **键盘按键**——使用加利西亚地区所用西班牙语键盘上印的名称：*Supr*、*RePág*、*AvPág*、*Intro*、*Retroceso*、*Inicio*、*Fin*；*Ctrl*、*Shift*、*Alt*、*Esc*、*Tab* 保持原样。

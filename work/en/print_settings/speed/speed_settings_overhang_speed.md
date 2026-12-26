@@ -108,4 +108,10 @@ The internal bridge speed can be set in mm/s or as a percentage of the external 
 With [Volumetric speeds]({{L30}}) enabled, both are set as volumetric speeds instead, 25% for external and 40% for internal bridges by default.  
 The external bridge speed is also limited by the filament's [Max external volumetric speed]({{L31}}).
 
-When [Slow down for overhang]({{L32}}) is enabled and [Slow down for curled perimeters]({{L33}}) is disabled, the external bridge speed also applies to overhang walls supported by less than 13% of their line width: their speed blends from the 75–100% [overhang speed]({{L34}}) to the external bridge speed as the support drops to 0%.
+The wave bridge speed is for the external bridges printed as [waves]({{L32}}), and only shows when a bridge can print that way. It can be set in mm/s (default 2 mm/s) or as a percentage of the external bridge speed, also with Volumetric speeds enabled. Each line of a wave has to cool before the next one holds on to it, so waves need a much lower speed than other bridges.
+
+> [!IMPORTANT]
+> NEW FEATURE: **Wave bridge speed**  
+> Available in: [Nightly builds]({{L33}}).
+
+When [Slow down for overhang]({{L34}}) is enabled and [Slow down for curled perimeters]({{L35}}) is disabled, the external bridge speed also applies to overhang walls supported by less than 13% of their line width: their speed blends from the 75–87% [overhang speed]({{L36}}) to the external bridge speed as the support drops to 0%.

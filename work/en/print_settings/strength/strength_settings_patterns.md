@@ -859,26 +859,27 @@ On top and bottom surfaces, the order of the loops is set by [Fill Order]({{L201
 - **Applies to:**
     - **[Solid Infill]({{L208}})**
     - **[Surface]({{L209}})**
+    - **[External Bridges]({{L210}})**
 
-| [Concentric]({{L210}}) | Contour Concentric |
+| [Concentric]({{L211}}) | Contour Concentric |
 |---|---|
 | {{I271}} | {{I272}} |
 
 ## Spiral Inset
 
-Version of [Concentric]({{L211}}) that joins its loops into one continuous spiral: each loop is cut short and runs straight into the next loop inside it, instead of being printed as a separate closed loop.
+Version of [Concentric]({{L212}}) that joins its loops into one continuous spiral: each loop is cut short and runs straight into the next loop inside it, instead of being printed as a separate closed loop.
 
 The outer end of the spiral is at a convex corner of the outer loop, preferably one close to a right angle, and each loop inside it continues from the point nearest to the end of the loop outside it.  
 The step from one loop to the next is extruded, not traveled. When the next loop cannot be reached with a short step inside the surface (it belongs to another island, is more than four loop spacings away, or the step would cross a hole or a notch), the spiral ends and a new one starts.
 
-On solid top and bottom surfaces, the loops use variable line widths, as in the [Arachne]({{L212}}) wall generator, to fill the gaps that fixed-width loops would leave. A surface with square inner corners, like a frame, keeps them square, and a surface with one hole gets loops that blend from the shape of its edge into that of the hole, so either can print as one spiral.  
+On solid top and bottom surfaces, the loops use variable line widths, as in the [Arachne]({{L213}}) wall generator, to fill the gaps that fixed-width loops would leave. A surface with square inner corners, like a frame, keeps them square, and a surface with one hole gets loops that blend from the shape of its edge into that of the hole, so either can print as one spiral.  
 Internal solid infill, support interfaces and surfaces below 100% density use fixed-width loops, and a short line into the center fills the small hole the innermost loop can leave there.  
-On top and bottom surfaces, the direction of the spiral is set by [Fill Order]({{L213}}).
+On top and bottom surfaces, the direction of the spiral is set by [Fill Order]({{L214}}).
 
 - **Strength**
     - **Horizontal (X-Y):** Low {{I273}}
     - **Vertical (Z):** Normal {{I274}}
-- **Density Calculation:** Same as [Concentric]({{L214}}).
+- **Density Calculation:** Same as [Concentric]({{L215}}).
     - **Material Usage:** Normal {{I275}}
     - **Print Time:** Normal-Low {{I276}}
         - **Material/Time (Higher better):** Normal {{I277}}
@@ -886,13 +887,14 @@ On top and bottom surfaces, the direction of the spiral is set by [Fill Order]({
     - **Slicing Time:** Low {{I278}}
     - **G-code Size:** Normal-Low {{I279}}
 - **Extra:**
-    - **[Multiline]({{L215}}):** N/A
-    - **[Symmetric infill Y axis]({{L216}}):** N/A
-    - **[Smooth Factor]({{L217}}):** N/A
+    - **[Multiline]({{L216}}):** N/A
+    - **[Symmetric infill Y axis]({{L217}}):** N/A
+    - **[Smooth Factor]({{L218}}):** N/A
 - **Applies to:**
-    - **[Solid Infill]({{L218}})**
-    - **[Surface]({{L219}})**
-    - **[Support Interface]({{L220}})**
+    - **[Solid Infill]({{L219}})**
+    - **[Surface]({{L220}})**
+    - **[External Bridges]({{L221}})**
+    - **[Support Interface]({{L222}})**
 
 ## Hilbert Curve
 
@@ -910,15 +912,15 @@ Print speed is very low due to the complexity of the path, which can lead to lon
     - **Slicing Time:** Normal-High {{I285}}
     - **G-code Size:** High {{I286}}
 - **Extra:**
-    - **[Multiline]({{L221}}):** [Classic]({{L222}})
+    - **[Multiline]({{L223}}):** [Classic]({{L224}})
         - **2 lines:** Print Time High {{I287}} (20% Faster over single line)
         - **3 lines:** Print Time Normal-High {{I288}} (31% Faster over single line)
-    - **[Symmetric infill Y axis]({{L223}}):** No
-    - **[Smooth Factor]({{L224}}):** Yes
+    - **[Symmetric infill Y axis]({{L225}}):** No
+    - **[Smooth Factor]({{L226}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L225}})**
-    - **[Solid Infill]({{L226}})**
-    - **[Surface]({{L227}})**
+    - **[Sparse Infill]({{L227}})**
+    - **[Solid Infill]({{L228}})**
+    - **[Surface]({{L229}})**
 
 {{I289}}
 
@@ -937,15 +939,15 @@ Spiral pattern that fills the area with concentric arcs, creating a smooth and c
     - **Slicing Time:** Normal-High {{I295}}
     - **G-code Size:** Extra-High {{I296}}
 - **Extra:**
-    - **[Multiline]({{L228}}):** [Classic]({{L229}})
+    - **[Multiline]({{L230}}):** [Classic]({{L231}})
         - **2 lines:** Print Time Low {{I297}} (3% Faster over single line)
         - **3 lines:** Print Time Low {{I298}} (7% Faster over single line)
-    - **[Symmetric infill Y axis]({{L230}}):** No
-    - **[Smooth Factor]({{L231}}):** No
+    - **[Symmetric infill Y axis]({{L232}}):** No
+    - **[Smooth Factor]({{L233}}):** No
 - **Applies to:**
-    - **[Sparse Infill]({{L232}})**
-    - **[Solid Infill]({{L233}})**
-    - **[Surface]({{L234}})**
+    - **[Sparse Infill]({{L234}})**
+    - **[Solid Infill]({{L235}})**
+    - **[Surface]({{L236}})**
 
 {{I299}}
 
@@ -964,14 +966,14 @@ Aesthetic pattern with low strength and high print time.
     - **Slicing Time:** Normal {{I305}}
     - **G-code Size:** Low {{I306}}
 - **Extra:**
-    - **[Multiline]({{L235}}):** [Classic]({{L236}})
+    - **[Multiline]({{L237}}):** [Classic]({{L238}})
         - **2 lines:** Print Time Normal {{I307}} (4% Faster over single line)
         - **3 lines:** Print Time Normal-Low {{I308}} (9% Faster over single line)
-    - **[Symmetric infill Y axis]({{L237}}):** No
-    - **[Smooth Factor]({{L238}}):** Yes
+    - **[Symmetric infill Y axis]({{L239}}):** No
+    - **[Smooth Factor]({{L240}}):** Yes
 - **Applies to:**
-    - **[Sparse Infill]({{L239}})**
-    - **[Solid Infill]({{L240}})**
-    - **[Surface]({{L241}})**
+    - **[Sparse Infill]({{L241}})**
+    - **[Solid Infill]({{L242}})**
+    - **[Surface]({{L243}})**
 
 {{I309}}

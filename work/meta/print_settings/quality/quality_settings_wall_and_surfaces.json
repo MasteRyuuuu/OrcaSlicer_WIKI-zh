@@ -69,6 +69,28 @@
 {
 "label": "Mode",
 "target": "option_mode",
+"value": "`Expert`."
+},
+{
+"label": "Variable",
+"target": "built_in_placeholders_variables",
+"value": "`first_layer_infill_first`."
+},
+{
+"label": "Type",
+"target": "option_type#boolean",
+"value": "`Boolean`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--first-layer-infill-first=1`."
+}
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
 "value": "`Advanced`."
 },
 {
@@ -255,6 +277,11 @@
 "en": "Print infill first"
 },
 {
+"indent": 8,
+"anchor": "print-infill-first-on-first-layer",
+"en": "Print infill first on first layer"
+},
+{
 "indent": 0,
 "anchor": "wall-loop-direction",
 "en": "Wall loop direction"
@@ -344,9 +371,13 @@
 "strength_settings_infill#apply-gap-fill",
 "strength_settings_infill",
 "strength_settings_top_bottom_shells",
+"#print-infill-first-on-first-layer",
 "quality_settings_precision#precise-wall",
 "#innerouterinner",
 "strength_settings_infill#infill-wall-overlap",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"#print-infill-first",
+"strength_settings_top_bottom_shells#global-fill",
 "#narrow-walls",
 "https://github.com/OrcaSlicer/OrcaSlicer/pull/12669",
 "quality_settings_overhangs#reverse-on-even",
@@ -420,6 +451,13 @@
 "raw": "Print infill first",
 "id": "print-infill-first",
 "alt": "print-infill-first"
+},
+{
+"level": 4,
+"en": "Print infill first on first layer",
+"raw": "Print infill first on first layer",
+"id": "print-infill-first-on-first-layer",
+"alt": "print-infill-first-on-first-layer"
 },
 {
 "level": 2,

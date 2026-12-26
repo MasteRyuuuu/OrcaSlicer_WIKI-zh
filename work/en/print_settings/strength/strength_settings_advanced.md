@@ -20,6 +20,8 @@ Otherwise the provided angle will be used according to:
 - The absolute coordinates + Model rotation: If [Align directions to model]({{L5}}) is enabled
 - The optimal automatic angle + this value: If [Relative Bridge Angle]({{L6}}) is enabled
 
+Only the Rectilinear and One-way Rectilinear [bridge patterns]({{L7}}) of external bridges use this angle. The loops and waves of the others ignore it.
+
 > [!NOTE]
 > Use 180° for zero absolute angle.
 
@@ -36,13 +38,13 @@ A small angle (<10°) is recommended to improve bridge coverage in closed shapes
 ## Minimum sparse infill threshold
 
 {{M4}}
-Sparse infill areas smaller than the threshold value (in mm²) are replaced by [internal solid infill]({{L7}}).
+Sparse infill areas smaller than the threshold value (in mm²) are replaced by [internal solid infill]({{L8}}).
 This setting helps to ensure that small areas of sparse infill do not compromise the strength of the print. It is particularly useful for models with intricate designs or small features where sparse infill may not provide sufficient support.
 
 ## Infill Combination
 
 {{M5}}
-Automatically combine [sparse infill]({{L8}}) of several layers so they print together, reducing print time. Walls are still printed with the original [layer height]({{L9}}).
+Automatically combine [sparse infill]({{L9}}) of several layers so they print together, reducing print time. Walls are still printed with the original [layer height]({{L10}}).
 
 {{I5}}
 
@@ -59,7 +61,7 @@ Use either absolute mm values (e.g., 0.32mm for a 0.4mm nozzle) or percentages (
 ## Detect narrow internal solid infill
 
 {{M7}}
-This option auto-detects narrow internal solid infill areas. If enabled, the [concentric pattern]({{L10}}) will be used in those areas to speed up printing. Otherwise, they use the selected [internal solid infill]({{L11}}) pattern (for example, the [rectilinear pattern]({{L12}})).
+This option auto-detects narrow internal solid infill areas. If enabled, the [concentric pattern]({{L11}}) will be used in those areas to speed up printing. Otherwise, they use the selected [internal solid infill]({{L12}}) pattern (for example, the [rectilinear pattern]({{L13}})).
 
 ## Ensure vertical shell thickness
 

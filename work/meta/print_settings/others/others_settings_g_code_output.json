@@ -170,6 +170,28 @@
 {
 "label": "Variable",
 "target": "built_in_placeholders_variables",
+"value": "`gcode_overhangs`."
+},
+{
+"label": "Type",
+"target": "option_type#boolean",
+"value": "`Boolean`."
+},
+{
+"label": "CLI Example",
+"target": "cli_mode#setting-overrides",
+"value": "`--gcode-overhangs=1`."
+}
+],
+[
+{
+"label": "Mode",
+"target": "option_mode",
+"value": "`Advanced`."
+},
+{
+"label": "Variable",
+"target": "built_in_placeholders_variables",
 "value": "`filename_format`."
 },
 {
@@ -240,6 +262,11 @@
 },
 {
 "indent": 0,
+"anchor": "overhang-metadata",
+"en": "Overhang metadata"
+},
+{
+"indent": 0,
 "anchor": "filename-format",
 "en": "Filename Format"
 },
@@ -250,7 +277,13 @@
 }
 ]
 ],
-"img": [],
+"img": [
+"![overhang_preview_angle](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_angle.png?raw=true)",
+"![overhang_preview_percentage](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_percentage.png?raw=true)",
+"![overhang_preview_infill](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_infill.png?raw=true)",
+"![overhang_preview_supports_visible](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_supports_visible.png?raw=true)",
+"![overhang_preview_supports_hidden](https://github.com/OrcaSlicer/OrcaSlicer_WIKI/blob/main/images/overhangs/overhang_preview_supports_hidden.png?raw=true)"
+],
 "link": [
 "printer_extruder_retraction#length",
 "printer_extruder_retraction#retraction-speed",
@@ -263,6 +296,8 @@
 "strength_settings_infill#anchor",
 "printer_basic_information_advanced#use-relative-e-distances",
 "calibration_guide",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
+"#verbose-g-code",
 "built_in_placeholders_variables#file-name-template",
 "built_in_placeholders_variables#extrusion-roles",
 "material_advanced#change-extrusion-role-g-code",
@@ -326,6 +361,27 @@
 "raw": "Outline Tolerance",
 "id": "outline-tolerance",
 "alt": "outline-tolerance"
+},
+{
+"level": 2,
+"en": "Overhang metadata",
+"raw": "Overhang metadata",
+"id": "overhang-metadata",
+"alt": "overhang-metadata"
+},
+{
+"level": 3,
+"en": "Reading the colors",
+"raw": "Reading the colors",
+"id": "reading-the-colors",
+"alt": "reading-the-colors"
+},
+{
+"level": 3,
+"en": "Gray lines and supports",
+"raw": "Gray lines and supports",
+"id": "gray-lines-and-supports",
+"alt": "gray-lines-and-supports"
 },
 {
 "level": 2,

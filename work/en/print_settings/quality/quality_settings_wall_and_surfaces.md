@@ -54,7 +54,7 @@ For example, a tube with 0.5mm walls and 3 wall loops, with Arachne:
 ### Print infill first
 
 {{M2}}
-When this option is enabled, the [infill]({{L16}}) and [top/bottom shells]({{L17}}) are printed first, followed by the walls. The first layer always prints the walls first, for better bed adhesion. This can be useful for some overhangs where the infill can support the walls.
+When this option is enabled, the [infill]({{L16}}) and [top/bottom shells]({{L17}}) are printed first, followed by the walls. The first layer prints the walls first, for better bed adhesion, unless [Print infill first on first layer]({{L18}}) is enabled. This can be useful for some overhangs where the infill can support the walls.
 
 {{I4}}
 
@@ -62,60 +62,72 @@ When this option is enabled, the [infill]({{L16}}) and [top/bottom shells]({{L17
 
 {{I5}}
 
-When using this option, it is recommended to use the [Precise Wall]({{L18}}), [Inner/Outer/Inner]({{L19}}) wall printing order or reduce [Infill/Wall Overlap]({{L20}}) to avoid the infill pushing out the external wall.
+When using this option, it is recommended to use the [Precise Wall]({{L19}}), [Inner/Outer/Inner]({{L20}}) wall printing order or reduce [Infill/Wall Overlap]({{L21}}) to avoid the infill pushing out the external wall.
+
+#### Print infill first on first layer
+
+{{M3}}
+
+> [!IMPORTANT]
+> NEW FEATURE: **Print infill first on first layer**  
+> Available in: [Nightly builds]({{L22}}).
+
+Applies [Print infill first]({{L23}}) to the first layer too. When disabled, the first layer prints its walls first, so their edge is laid on a clean bed before the bottom surface pushes against it.
+
+Enable it with [Global fill]({{L24}}) on the bottom surface: its travels cross the holes, and walls already printed around them can get dragged over or oozed on.
 
 ## Wall loop direction
 
-{{M3}}
+{{M4}}
 The direction in which the **contour** wall loops are extruded when looking down from the top.  
 Holes are printed in the opposite direction to the contour to maintain alignment with layers whose contour polygons are incomplete and change direction, also partially forming the contour of a hole.
-A hole whose outer wall touches the contour's with nothing between them, like a [narrow wall]({{L21}}) 2 lines wide, runs with the contour instead, so both walls are laid side by side in the same direction.
-Check [PR 12669]({{L22}}) for more details about reversing hole direction.
+A hole whose outer wall touches the contour's with nothing between them, like a [narrow wall]({{L25}}) 2 lines wide, runs with the contour instead, so both walls are laid side by side in the same direction.
+Check [PR 12669]({{L26}}) for more details about reversing hole direction.
 
-The usage of [Reverse on even]({{L23}}) will reverse wall direction based on this setting.
+The usage of [Reverse on even]({{L27}}) will reverse wall direction based on this setting.
 
 > [!NOTE]
 > This option will be disabled if spiral vase mode is enabled.
 
 ## Surface flow ratio
 
-{{M4}}
+{{M5}}
 The Flow ratio (`print_flow_ratio`) scales all extrusion flow of the object proportionally.
 
-The top and bottom surface flow ratios affect the amount of material for [top or bottom solid infill]({{L24}}). You can decrease them slightly to get a smoother surface finish.  
-The actual top or bottom surface flow used is calculated by multiplying this value by the [filament flow ratio]({{L25}}), and if set, the object's flow ratio.
+The top and bottom surface flow ratios affect the amount of material for [top or bottom solid infill]({{L28}}). You can decrease them slightly to get a smoother surface finish.  
+The actual top or bottom surface flow used is calculated by multiplying this value by the [filament flow ratio]({{L29}}), and if set, the object's flow ratio.
 
 Other flow ratios, such as ratios for the first layer (does not affect brims and skirts), outer and inner walls, overhang perimeters, sparse infill, internal solid infill, gap fill, support, and support interfaces, can also be adjusted after enabling the "Set other flow ratios" option.
 
 > [!TIP]
-> Before using a value other than 1, it is recommended to [calibrate the flow ratio]({{L26}}) to ensure that the flow ratio is set correctly for your printer and filament.
+> Before using a value other than 1, it is recommended to [calibrate the flow ratio]({{L30}}) to ensure that the flow ratio is set correctly for your printer and filament.
 
 ## Only one wall
 
-{{M5}}
-`Simple` [Variables]({{L27}}): `only_one_wall_first_layer`, `only_one_wall_top`.  
-`Advanced` [Variable]({{L28}}): `only_one_wall_bottom`.  
 {{M6}}
-Use only one wall on flat surfaces, to give more space to the [top infill pattern]({{L29}}).
-Especially useful in small features, like letters, where the top surface is very small and [concentric pattern]({{L30}}) from walls would not cover it properly.
+`Simple` [Variables]({{L31}}): `only_one_wall_first_layer`, `only_one_wall_top`.  
+`Advanced` [Variable]({{L32}}): `only_one_wall_bottom`.  
+{{M7}}
+Use only one wall on flat surfaces, to give more space to the [top infill pattern]({{L33}}).
+Especially useful in small features, like letters, where the top surface is very small and [concentric pattern]({{L34}}) from walls would not cover it properly.
 
 {{I6}}
 
 > [!IMPORTANT]
 > NEW FEATURE: **Only one wall on bottom surfaces**  
-> Available in: [Nightly builds]({{L31}}).
+> Available in: [Nightly builds]({{L35}}).
 
-*Only one wall on bottom surfaces* does the same for the bottom surfaces above the first layer, giving the space to the [bottom surface pattern]({{L32}}): the underside of a part or a ledge printed on [supports]({{L33}}), such as parts stacked with support interfaces between them. Enable *Only one wall on first layer* as well for the first layer.  
-The walls are generated before the supports, so overhangs and bridges printed without supports lose their inner walls too. Overhanging slopes keep them: the strip each of their layers steps out by is narrower than the [threshold]({{L34}}).
+*Only one wall on bottom surfaces* does the same for the bottom surfaces above the first layer, giving the space to the [bottom surface pattern]({{L36}}): the underside of a part or a ledge printed on [supports]({{L37}}), such as parts stacked with support interfaces between them. Enable *Only one wall on first layer* as well for the first layer.  
+The walls are generated before the supports, so overhangs and bridges printed without supports lose their inner walls too. Overhanging slopes keep them: the strip each of their layers steps out by is narrower than the [threshold]({{L38}}).
 
-Each option needs the shell it acts on, so they are only available when the matching [Shell Layers]({{L35}}) is greater than 0: without a top shell there is no top surface for the top option to act on, and the same applies to the bottom options and the bottom shell.
+Each option needs the shell it acts on, so they are only available when the matching [Shell Layers]({{L39}}) is greater than 0: without a top shell there is no top surface for the top option to act on, and the same applies to the bottom options and the bottom shell.
 
 > [!TIP]
-> See [Surface Expansion and Only One Wall]({{L36}}) for how the inner walls are handled over an expanded top surface when using more than one wall.
+> See [Surface Expansion and Only One Wall]({{L40}}) for how the inner walls are handled over an expanded top surface when using more than one wall.
 
 ### Threshold
 
-{{M7}}
+{{M8}}
 If a top surface has to be printed and it's partially covered by another layer, it won't be considered as a top layer where its width is below this value. This can be useful to keep *Only one wall on top surfaces* from triggering on surfaces that should be covered only by walls.  
 *Only one wall on bottom surfaces* uses the same threshold for the bottom surfaces, which keeps the walls of overhanging slopes.  
 This value can be in mm or a % of the inner wall line width.
@@ -127,7 +139,7 @@ This value can be in mm or a % of the inner wall line width.
 
 ## Avoid crossing walls
 
-{{M8}}
+{{M9}}
 This option instructs the slicer to avoid crossing perimeters (walls) during travel moves.  
 Instead of traveling directly through a wall, the print head will detour around it, which can significantly reduce surface defects and stringing.
 
@@ -138,7 +150,7 @@ Highly recommended for detailed or aesthetic prints.
 
 ### Max detour length
 
-{{M9}}
+{{M10}}
 Defines the maximum distance the printer is allowed to detour to avoid crossing a wall.
 Can be set as:
 
@@ -150,7 +162,7 @@ Use this setting to balance print time and wall quality: longer detours mean few
 
 ## Small area flow compensation
 
-{{M10}}
+{{M11}}
 Enables adaptive flow control for small infill areas.
 This feature helps address extrusion problems that often occur in small regions of solid infill, such as the tops of narrow letters or fine features.  
 In these cases, standard extrusion flow may be too much for the available space, leading to over-extrusion or poor surface quality.
@@ -159,9 +171,9 @@ In these cases, standard extrusion flow may be too much for the available space,
 
 It works by dynamically adjusting the extrusion flow based on the length of the extrusion path, ensuring more precise material deposition in small spaces.
 
-The compensation only applies to internal solid infill, top surfaces and first layer bottom surfaces, and only when that surface uses the [Rectilinear]({{L37}}), [Aligned Rectilinear]({{L38}}), [Monotonic]({{L39}}) or [Monotonic line]({{L40}}) pattern.
+The compensation only applies to internal solid infill, top surfaces and first layer bottom surfaces, and only when that surface uses the [Rectilinear]({{L41}}), [Aligned Rectilinear]({{L42}}), [Monotonic]({{L43}}) or [Monotonic line]({{L44}}) pattern.
 
-This is a native implementation of @Alexander-T-Moss's [Small Area Flow Compensation]({{L41}}).
+This is a native implementation of @Alexander-T-Moss's [Small Area Flow Compensation]({{L45}}).
 
 ### Flow Compensation Model
 
@@ -196,7 +208,7 @@ An empty model is valid and applies no compensation.
 
 > [!IMPORTANT]
 > NEW FEATURE: **Flow Compensation Model editor**  
-> Available in: [Nightly builds]({{L42}}).
+> Available in: [Nightly builds]({{L46}}).
 
 Click **Set ...** next to *Flow Compensation Model* to open the editor. The button is available when *Small area flow compensation* is enabled.
 

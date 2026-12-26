@@ -65,9 +65,51 @@ Controls the precision of the exclude-object outlines simplified via the Douglas
 * **When to adjust:** If your printer has a limited CPU capacity and you are printing a full plate with many objects, highly detailed outlines can generate very large arrays. Processing these lines or running macros that iterate over them (such as KAMP adaptive meshing) can cause Klipper to trigger a `Timer too close` error.
 * **Recommendation:** Raising this value to `0.2 mm` - `0.4 mm` significantly reduces the total number of points and prevents printer timeouts, with a negligible impact on outline precision. Setting it to `0` retains every point of the convex hull.
 
-## Filename Format
+## Overhang metadata
 
 {{M8}}
+
+> [!IMPORTANT]
+> NEW FEATURE: **Overhang view in Preview**  
+> Available in: [Nightly builds]({{L12}}).
+
+In **Advanced** mode, open **Process > Others > G-code output** and enable **Overhang metadata**. Slice the plate again, then select **Overhang** from the color scheme menu in **Preview**. If the option is missing from the menu, check that the G-code contains overhang comments. You can reopen a file that contains them even with the setting turned off.
+
+The setting is off by default. It adds comments only for **walls, top and bottom surfaces, and external bridges**, even when [Verbose G-code]({{L13}}) is off. This can increase slicing time and file size. The printer commands stay the same.
+
+### Reading the colors
+
+By default, the legend shows angles from 0° to 90° on a linear scale. On an outer wall, 0° means vertical and 90° means horizontal. In the yellow band halfway up this bowl, the wall extends 0.2 mm outward per 0.2 mm layer. That gives an angle of **45°**.
+
+{{I1}}
+
+Turn on **Show as percentage** to see how much of the line width is unsupported. The same band reads **50%** because the 0.2 mm offset is half the 0.4 mm outer wall width. With a different line width or layer height, the same angle can give a different percentage. The scale stops at 100%, even if a wall extends farther than one line width.
+
+{{I2}}
+
+**Show as logarithmic scale** makes small differences near 0 easier to see. It works in both units.
+
+OrcaSlicer compares walls with the outline of the layer below. An inner wall shows the angle of its own outer edge, which can differ from the angle of the model surface. For very wide lines, Preview may limit the displayed width. The angle calculation still uses the full width.
+
+For top and bottom surfaces and external bridges, OrcaSlicer checks how much of the line width extends over gaps between walls and fills printed on the layer below. A fully unsupported section reads 90° or 100%. On a flat top surface, small colored spots near the walls mark such gaps. Measured lines on the first layer or the first object layer above a raft read 0.
+
+A single G-code move can change color along its length. With **Arc fitting** enabled, each segment used to draw an arc shows the largest overhang on that segment. This can make a short overhang look longer. The position marker and line properties show the largest value for the entire G-code line.
+
+### Gray lines and supports
+
+Gray means **N/A**. OrcaSlicer skips overhang measurements for sparse and internal solid infill, internal bridges, gap fill, ironing, supports, skirts, brims and the wipe tower. In this cross-section, the gray gyroid infill has no reading. The dark blue walls around it have a reading close to 0°.
+
+{{I3}}
+
+Turn on **Hide supports** to inspect the underside of a model. This hides support material, transitions and interfaces only in the **Overhang** view. The option is off by default. You can switch it on and off without slicing again. Supports are excluded from the overhang calculation either way.
+
+| Supports visible (default) | Hide supports enabled |
+| --- | --- |
+| {{I4}} | {{I5}} |
+
+## Filename Format
+
+{{M9}}
 Define a filename template for exported G-code. Templates may include tokens like project name, date, or other metadata to produce consistent and informative filenames on export.
 
 For example:
@@ -77,13 +119,13 @@ For example:
 This can be used to generate filenames like `OrcaCube_PLA_1h15m.gcode`.
 
 > [!TIP]
-> Check [File Name Template]({{L12}}) for available tokens and their meanings.
+> Check [File Name Template]({{L14}}) for available tokens and their meanings.
 
 ## Change extrusion role G-code
 
-{{M9}}
-This G-code is inserted when the [extrusion role]({{L13}}) is changed.  
-This is the process version of the **Change extrusion role G-code** that is also available in the [Material settings]({{L14}}) and [Printer settings]({{L15}}), and it runs after both of them.
+{{M10}}
+This G-code is inserted when the [extrusion role]({{L15}}) is changed.  
+This is the process version of the **Change extrusion role G-code** that is also available in the [Material settings]({{L16}}) and [Printer settings]({{L17}}), and it runs after both of them.
 
 > [!TIP]
-> Read the [Printer settings]({{L16}}) for more details and examples.
+> Read the [Printer settings]({{L18}}) for more details and examples.

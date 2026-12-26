@@ -411,6 +411,7 @@
 "#fill-order",
 "quality_settings_wall_and_surfaces#avoid-crossing-walls",
 "quality_settings_wall_and_surfaces#print-infill-first",
+"quality_settings_wall_and_surfaces#print-infill-first-on-first-layer",
 "quality_settings_wall_and_surfaces#print-infill-first"
 ],
 "url": [],

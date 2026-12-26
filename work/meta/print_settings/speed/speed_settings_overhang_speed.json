@@ -98,12 +98,12 @@
 {
 "label": "Variables",
 "target": "built_in_placeholders_variables",
-"value": "`bridge_speed`, `internal_bridge_speed`, `bridge_volumetric_flow`, `internal_bridge_volumetric_flow`."
+"value": "`bridge_speed`, `internal_bridge_speed`, `bridge_volumetric_flow`, `internal_bridge_volumetric_flow`, `wave_bridge_speed`."
 },
 {
 "label": "Type",
 "target": "option_type",
-"value": "`bridge_speed` (Float list), `internal_bridge_speed` (Float or Percentage list), `bridge_volumetric_flow` (Float or Percentage list), `internal_bridge_volumetric_flow` (Float or Percentage list)."
+"value": "`bridge_speed` (Float list), `internal_bridge_speed` (Float or Percentage list), `bridge_volumetric_flow` (Float or Percentage list), `internal_bridge_volumetric_flow` (Float or Percentage list), `wave_bridge_speed` (Float or Percentage list)."
 },
 {
 "label": "CLI Example",
@@ -178,6 +178,8 @@
 "#allow-overhang-speeds-above-wall-speed",
 "speed_settings_other_layers_speed#volumetric-speeds",
 "material_volumetric_speed_limitation#max-external-volumetric-speed",
+"quality_settings_bridging#waves",
+"https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds",
 "#slow-down-for-overhang",
 "#slow-down-for-curled-perimeters",
 "#speed"

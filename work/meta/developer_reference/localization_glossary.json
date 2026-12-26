@@ -64,7 +64,8 @@
 "https://github.com/OrcaSlicer/OrcaSlicer/pull/15119",
 "https://github.com/OrcaSlicer/OrcaSlicer/pull/15309",
 "https://github.com/OrcaSlicer/OrcaSlicer/pull/15309",
-"https://github.com/OrcaSlicer/OrcaSlicer_WIKI/pull/396"
+"https://github.com/OrcaSlicer/OrcaSlicer_WIKI/pull/396",
+"https://trasno.gal"
 ],
 "url": [],
 "headings": [
@@ -123,6 +124,13 @@
 "raw": "French (fr)",
 "id": "french-fr",
 "alt": "french-fr"
+},
+{
+"level": 3,
+"en": "Galician (gl)",
+"raw": "Galician (gl)",
+"id": "galician-gl",
+"alt": "galician-gl"
 }
 ],
 "src": "developer_reference/localization_glossary.md"

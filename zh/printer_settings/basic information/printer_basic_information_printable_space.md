@@ -126,14 +126,16 @@ Orca 还在自定义 G-code 中支持 `curr_bed_type` 变量。
 
 {{C2}}
 
-可用的热床类型有：
+`curr_bed_type` 保存的是热床类型的内部名称，其中有三种与热床类型列表中显示的名称不同：
 
-- 光滑低温打印热床（Smooth Cool Plate）
-- 光滑高温打印热床（Smooth High Temp Plate）
-- 纹理低温打印热床（Textured Cool Plate）
-- 纹理 PEI 热床（Textured PEI Plate）
-- 工程材料热床（Engineering Plate）
-- 低温打印热床（SuperTack）（Cool Plate (SuperTack)）
+| 热床类型列表 | `curr_bed_type` |
+| --- | --- |
+| 低温打印热床（SuperTack）（Cool Plate (SuperTack)） | `Supertack Plate` |
+| 光滑低温打印热床（Smooth Cool Plate） | `Cool Plate` |
+| 纹理低温打印热床（Textured Cool Plate） | `Textured Cool Plate` |
+| 工程材料热床（Engineering Plate） | `Engineering Plate` |
+| 光滑高温打印热床（Smooth High Temp Plate） | `High Temp Plate` |
+| 纹理 PEI 热床（Textured PEI Plate） | `Textured PEI Plate` |
 
 ## 最佳对象位置
 
